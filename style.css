@@ -204,3 +204,50 @@ footer a:hover {
         font-size: 0.9rem;
     }
 }
+
+/* Assignment setup pages */
+.setup h4 {
+    color: #002654;
+    margin: 1rem 0 0.5rem;
+}
+
+.setup ol,
+.setup ul {
+    padding-left: 1.5rem;
+}
+
+.setup li {
+    margin-bottom: 1rem;
+}
+
+.setup .tip {
+    margin-top: 1rem;
+}
+
+.setup img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0.75rem 0;
+    border-radius: 6px;
+}
+
+.setup img.medium {
+    max-width: min(100%, 480px);
+}
+
+.setup img.small {
+    max-width: min(100%, 280px);
+}
+
+.setup .back,
+.setup .intro {
+    margin-bottom: 1.5rem;
+}
+
+code {
+    background: #f1f3f5;
+    border-radius: 3px;
+    padding: 0.1rem 0.3rem;
+    font-size: 0.9em;
+}
