@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Configuration des devoirs - MATH60230 : Méthodologie de la finance empirique</title>
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+
+  <body>
+    <div class="container setup">
+      <header>
+        <h1>Configuration des devoirs</h1>
+        <p class="subtitle">MATH60230 : Méthodologie de la finance empirique</p>
+      </header>
+      <p class="back"><a href="../../index.html">← Page d'accueil du cours</a></p>
+      <p class="intro">Instructions de configuration pour les devoirs, avec des solutions aux problèmes courants.</p>
+      <div class="content-block">
+        <h3 id="initial">Configuration initiale</h3>
+        <ol>
+          <li>Créez un compte <a href="https://github.com/">GitHub</a> et indiquez votre nom d'utilisateur dans le formulaire ZoneCours (sous Travaux), afin de recevoir une invitation à l'organisation GitHub du cours. L'invitation arrive par courriel : vous devez l'accepter avant de pouvoir commencer les devoirs.</li>
+          <li>Installez Python et Visual Studio Code en suivant le <a href="../../notes/python/install/">guide d'installation</a> (en anglais).</li>
+          <li>Installez <a href="https://github.com/apps/desktop">GitHub Desktop</a>.</li>
+        </ol>
+        <p class="tip">Dans le guide d'installation, l'environnement d'essai « sandbox » peut montrer des fichiers qui ne sont pas créés chez vous. C'est normal : les versions récentes d'uv se comportent différemment.</p>
+        <p class="tip">Sur un Mac Intel, le téléchargement par défaut de VS Code peut être la mauvaise version. Choisissez la bonne sur la <a href="https://code.visualstudio.com/download">page de téléchargement détaillée</a>.</p>
+      </div>
+      <div class="content-block">
+        <h3 id="accept">Accepter et télécharger un devoir</h3>
+        <ol>
+          <li>Allez sur <a href="https://classroom50.org/">Classroom 50</a>. À votre première visite, connectez-vous avec votre compte GitHub.
+            <img src="../img/classroom-org.png" alt="L'organisation hec-math60230 et son bouton Open" /></li>
+          <li>Ouvrez la classe et cliquez sur « View assignments ».
+            <img src="../img/classroom-card.png" alt="La carte du cours avec le bouton View assignments" /></li>
+          <li>Chaque devoir disponible a un bouton « Accept assignment ».
+            <img src="../img/assignment-list.png" alt="Liste des devoirs avec le bouton Accept assignment" /></li>
+          <li>Sur la page suivante, cliquez de nouveau sur « Accept assignment ».
+            <img src="../img/accept-assignment.png" alt="Deuxième bouton Accept assignment" class="medium" /></li>
+          <li>Votre propre copie privée du devoir est créée sur GitHub. Quand elle est prête, cliquez sur « Open repository ».
+            <img src="../img/open-repository.png" alt="Bouton Open repository" class="medium" /></li>
+          <li>Sur GitHub, cliquez sur « Code », puis sur « Open with GitHub Desktop ».
+            <img src="../img/open-with-desktop.png" alt="Menu Code avec Open with GitHub Desktop" /></li>
+          <li>Clonez le dépôt, ce qui en fait une copie liée sur votre ordinateur. Vérifiez que le chemin local n'est <strong>pas</strong> dans iCloud, OneDrive ou Dropbox.
+            <img src="../img/clone-local-path.png" alt="Fenêtre de clonage montrant le chemin local" class="medium" /></li>
+          <li>Ouvrez le devoir dans Visual Studio Code.
+            <img src="../img/open-in-vscode.png" alt="Bouton Open in Visual Studio Code de GitHub Desktop" /></li>
+        </ol>
+      </div>
+      <div class="content-block">
+        <h3 id="environment">Configurer l'environnement</h3>
+        <p>Pour chaque devoir, après le clonage, exécutez <code>uv sync</code> dans le terminal de VS Code. Cette commande crée l'environnement et installe la bonne version de Python ainsi que toutes les bibliothèques nécessaires au devoir.</p>
+        <h4>Problèmes courants</h4>
+        <ul>
+          <li><strong>uv est introuvable.</strong> Vérifiez qu'uv est installé (<a href="https://docs.astral.sh/uv/getting-started/installation/">instructions d'installation</a>). S'il l'est, fermez puis rouvrez VS Code.</li>
+          <li><strong>uv signale une erreur sous Windows.</strong> Certains étudiants l'ont réglée avec <code>uv sync -n</code>.</li>
+          <li><strong>uv ne trouve pas le projet.</strong> Vous avez probablement ouvert le mauvais dossier. Faites Fichier → Ouvrir le dossier et choisissez le dossier du dépôt du devoir lui-même, pas un dossier parent. Le bouton « Open in Visual Studio Code » de GitHub Desktop ouvre le bon dossier.</li>
+          <li><strong>VS Code n'utilise pas le nouvel environnement.</strong> Ouvrez un fichier <code>.py</code> et regardez la version de Python en bas à droite. Ce doit être 3.14 ; sinon, cliquez dessus et choisissez l'environnement du dossier <code>.venv</code>.
+            <img src="../img/python-version.png" alt="Version de Python dans la barre d'état de VS Code" class="small" /></li>
+        </ul>
+        <p class="tip">Ne modifiez pas la version de Python dans <code>pyproject.toml</code> : la correction automatique utilise les versions fournies avec le devoir.</p>
+      </div>
+      <div class="content-block">
+        <h3 id="tests">Configurer les tests</h3>
+        <p>Si le panneau « Testing », à gauche, indique qu'aucun test n'a été trouvé, cliquez sur « Configure Python Tests », choisissez « pytest », puis « . Root directory ».</p>
+        <img src="../img/configure-tests.png" alt="Bouton Configure Python Tests" class="small" />
+        <img src="../img/select-pytest.png" alt="Choix de pytest" />
+        <img src="../img/select-root.png" alt="Choix du dossier racine" />
+      </div>
+      <div class="content-block">
+        <h3 id="submit">Remettre sur GitHub</h3>
+        <p>Pour remettre votre travail, validez d'abord vos modifications avec un <strong>commit</strong> (un instantané sur votre ordinateur), puis envoyez-les sur GitHub avec un <strong>push</strong> (« Sync Changes » dans VS Code ou « Push origin » dans GitHub Desktop). Votre travail est corrigé automatiquement après chaque push.</p>
+        <h4>Dans VS Code</h4>
+        <ol>
+          <li>Ouvrez le panneau « Source Control ».
+            <img src="../img/source-control.png" alt="Icône Source Control dans la barre latérale" class="medium" /></li>
+          <li>Ajoutez vos modifications (bouton +), écrivez un message, puis cliquez sur « Commit ».
+            <img src="../img/commit.png" alt="Ajout, message et bouton Commit, numérotés" /></li>
+          <li>Cliquez sur « Sync Changes » pour envoyer votre commit sur GitHub.
+            <img src="../img/sync-changes.png" alt="Bouton Sync Changes" /></li>
+        </ol>
+      </div>
+    </div>
+  </body>
+</html>

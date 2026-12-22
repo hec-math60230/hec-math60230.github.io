@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Assignment setup - MATH60230A: Empirical Finance</title>
+    <link rel="stylesheet" href="../../style.css" />
+  </head>
+
+  <body>
+    <div class="container setup">
+      <header>
+        <h1>Assignment setup</h1>
+        <p class="subtitle">MATH60230A: Empirical Finance</p>
+      </header>
+      <p class="back"><a href="../../index.html">← Course home page</a></p>
+      <p class="intro">Setup instructions for the assignments, with solutions to common problems.</p>
+      <div class="content-block">
+        <h3 id="initial">Initial setup</h3>
+        <ol>
+          <li>Create a <a href="https://github.com/">GitHub</a> account and submit your username in the ZoneCours form (under assignments), so that you can be invited to the course's GitHub organization. You will receive an invitation by email, which you must accept before you can start the assignments.</li>
+          <li>Install Python and Visual Studio Code by following the <a href="../../notes/python/install/">installation guide</a>.</li>
+          <li>Install <a href="https://github.com/apps/desktop">GitHub Desktop</a>.</li>
+        </ol>
+        <p class="tip">In the installation guide, the example "sandbox" environment may show files that are not created on your computer. This is normal: recent versions of uv behave differently.</p>
+        <p class="tip">On Intel Macs, the default VS Code download can be the wrong version. Pick the right one on the <a href="https://code.visualstudio.com/download">detailed download page</a>.</p>
+      </div>
+      <div class="content-block">
+        <h3 id="accept">Accepting and downloading an assignment</h3>
+        <ol>
+          <li>Go to <a href="https://classroom50.org/">Classroom 50</a>. On your first visit, log in with your GitHub account.
+            <img src="../img/classroom-org.png" alt="The hec-math60230 organization with its Open button" /></li>
+          <li>Open the class and click "View assignments".
+            <img src="../img/classroom-card.png" alt="The course card with the View assignments button" /></li>
+          <li>Each available assignment has an "Accept assignment" button.
+            <img src="../img/assignment-list.png" alt="Assignment list with the Accept assignment button" /></li>
+          <li>On the next page, click "Accept assignment" again.
+            <img src="../img/accept-assignment.png" alt="Second Accept assignment button" class="medium" /></li>
+          <li>Your own private copy of the assignment is created on GitHub. When it is ready, click "Open repository".
+            <img src="../img/open-repository.png" alt="Open repository button" class="medium" /></li>
+          <li>On GitHub, click "Code", then "Open with GitHub Desktop".
+            <img src="../img/open-with-desktop.png" alt="Code menu with Open with GitHub Desktop" /></li>
+          <li>Clone the repository, which makes a linked copy on your computer. Make sure the local path is <strong>not</strong> inside iCloud, OneDrive or Dropbox.
+            <img src="../img/clone-local-path.png" alt="Clone dialog showing the local path" class="medium" /></li>
+          <li>Open the assignment in Visual Studio Code.
+            <img src="../img/open-in-vscode.png" alt="GitHub Desktop button Open in Visual Studio Code" /></li>
+        </ol>
+      </div>
+      <div class="content-block">
+        <h3 id="environment">Setting up the environment</h3>
+        <p>For every assignment, after cloning, run <code>uv sync</code> in the VS Code terminal. This creates the environment and installs the right Python version and all the libraries the assignment needs.</p>
+        <h4>Common problems</h4>
+        <ul>
+          <li><strong>uv is not found.</strong> Check that uv is installed (<a href="https://docs.astral.sh/uv/getting-started/installation/">installation instructions</a>). If it is, close and reopen VS Code.</li>
+          <li><strong>uv reports an error on Windows.</strong> Some students fixed it with <code>uv sync -n</code>.</li>
+          <li><strong>uv does not find the project.</strong> You probably opened the wrong folder. Use File → Open Folder and pick the folder of the assignment repository itself, not a parent folder. The "Open in Visual Studio Code" button in GitHub Desktop opens the right one.</li>
+          <li><strong>VS Code does not use the new environment.</strong> Open a <code>.py</code> file and check the Python version at the bottom right. It should be 3.14; if not, click it and select the environment in <code>.venv</code>.
+            <img src="../img/python-version.png" alt="Python version shown in the VS Code status bar" class="small" /></li>
+        </ul>
+        <p class="tip">Do not change the Python version in <code>pyproject.toml</code>: the automatic grading uses the versions provided with the assignment.</p>
+      </div>
+      <div class="content-block">
+        <h3 id="tests">Setting up the tests</h3>
+        <p>If the Testing panel on the left says that no tests were found, click "Configure Python Tests", choose "pytest", then ". Root directory".</p>
+        <img src="../img/configure-tests.png" alt="Configure Python Tests button" class="small" />
+        <img src="../img/select-pytest.png" alt="Choosing pytest" />
+        <img src="../img/select-root.png" alt="Choosing the root directory" />
+      </div>
+      <div class="content-block">
+        <h3 id="submit">Submitting to GitHub</h3>
+        <p>To submit, first <strong>commit</strong> your changes (a snapshot on your computer), then <strong>push</strong> them to GitHub ("Sync Changes" in VS Code or "Push origin" in GitHub Desktop). Your work is graded automatically after each push.</p>
+        <h4>In VS Code</h4>
+        <ol>
+          <li>Open the Source Control panel.
+            <img src="../img/source-control.png" alt="Source Control icon in the side bar" class="medium" /></li>
+          <li>Stage your changes (the + button), write a commit message, then click "Commit".
+            <img src="../img/commit.png" alt="Stage, message and Commit button, numbered" /></li>
+          <li>Click "Sync Changes" to send your commit to GitHub.
+            <img src="../img/sync-changes.png" alt="Sync Changes button" /></li>
+        </ol>
+      </div>
+    </div>
+  </body>
+</html>
