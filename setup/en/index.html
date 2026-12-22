@@ -79,6 +79,42 @@
             <img src="../img/sync-changes.png" alt="Sync Changes button" /></li>
         </ol>
       </div>
+      <div class="content-block">
+        <h3 id="command-line">Doing everything from the command line</h3>
+        <p>This is optional: it replaces the steps above that use the Classroom 50 website, GitHub Desktop and the VS Code buttons. You still need your GitHub account, the invitation to the course organization, and Python with uv.</p>
+        <h4>First time only</h4>
+        <p>Install <a href="https://git-scm.com/downloads">Git</a> and the <a href="https://cli.github.com/">GitHub CLI</a>, then add the Classroom 50 student extension and log in:</p>
+        <pre><code>gh extension install foundation50/gh-student
+gh student login</code></pre>
+        <p>If Git does not know who you are yet, set your name and email:</p>
+        <pre><code>git config --global user.name "Your Name"
+git config --global user.email "you@example.com"</code></pre>
+        <h4>Accept and download an assignment</h4>
+        <p>Replace <code>assignment1</code> with the assignment you want (<code>assignment2</code>, and so on). The first command creates your private repository and prints the <code>git clone</code> command to run.</p>
+        <pre><code>gh student accept hec-math60230 h2027 assignment1
+git clone https://github.com/hec-math60230/h2027-assignment1-&lt;username&gt;.git
+cd h2027-assignment1-&lt;username&gt;</code></pre>
+        <p>Do not clone into iCloud, OneDrive or Dropbox.</p>
+        <h4>Work and test</h4>
+        <pre><code>uv sync
+uv run pytest</code></pre>
+        <h4>Submit</h4>
+        <p>Add the files you changed, commit and push. Every push is graded.</p>
+        <pre><code>git status
+git add question1.py
+git commit -m "Answer question 1"
+git push</code></pre>
+        <p><code>gh student submit</code> does the same in one step.</p>
+        <h4>See your score</h4>
+        <p>Wait a minute or two, then open the latest release of your repository:</p>
+        <pre><code>gh run list
+gh release view --web</code></pre>
+        <h4>Term project (teams)</h4>
+        <p><strong>Only one team member</strong> accepts the project, then invites each teammate:</p>
+        <pre><code>gh student accept hec-math60230 h2027 term-project
+gh student invite hec-math60230/h2027-term-project-&lt;founder-username&gt; &lt;teammate-username&gt;</code></pre>
+        <p>The teammates accept the GitHub invitation they receive, then clone the same repository. They do not run <code>accept</code>.</p>
+      </div>
     </div>
   </body>
 </html>

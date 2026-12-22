@@ -79,6 +79,42 @@
             <img src="../img/sync-changes.png" alt="Bouton Sync Changes" /></li>
         </ol>
       </div>
+      <div class="content-block">
+        <h3 id="command-line">Tout faire en ligne de commande</h3>
+        <p>Cette méthode est facultative : elle remplace les étapes ci-dessus qui utilisent le site Classroom 50, GitHub Desktop et les boutons de VS Code. Il vous faut toujours votre compte GitHub, l'invitation à l'organisation du cours, ainsi que Python avec uv.</p>
+        <h4>La première fois seulement</h4>
+        <p>Installez <a href="https://git-scm.com/downloads">Git</a> et l'<a href="https://cli.github.com/">interface en ligne de commande de GitHub</a>, puis ajoutez l'extension étudiante de Classroom 50 et connectez-vous :</p>
+        <pre><code>gh extension install foundation50/gh-student
+gh student login</code></pre>
+        <p>Si Git ne vous connaît pas encore, indiquez votre nom et votre courriel :</p>
+        <pre><code>git config --global user.name "Votre nom"
+git config --global user.email "vous@example.com"</code></pre>
+        <h4>Accepter et télécharger un devoir</h4>
+        <p>Remplacez <code>assignment1</code> par le devoir voulu (<code>assignment2</code>, etc.). La première commande crée votre dépôt privé et affiche la commande <code>git clone</code> à exécuter.</p>
+        <pre><code>gh student accept hec-math60230 h2027 assignment1
+git clone https://github.com/hec-math60230/h2027-assignment1-&lt;nom-utilisateur&gt;.git
+cd h2027-assignment1-&lt;nom-utilisateur&gt;</code></pre>
+        <p>Ne clonez pas dans iCloud, OneDrive ou Dropbox.</p>
+        <h4>Travailler et tester</h4>
+        <pre><code>uv sync
+uv run pytest</code></pre>
+        <h4>Remettre</h4>
+        <p>Ajoutez les fichiers modifiés, faites un commit, puis un push. Chaque push est corrigé.</p>
+        <pre><code>git status
+git add question1.py
+git commit -m "Réponse à la question 1"
+git push</code></pre>
+        <p><code>gh student submit</code> fait la même chose en une seule étape.</p>
+        <h4>Voir votre note</h4>
+        <p>Attendez une minute ou deux, puis ouvrez la plus récente <em>release</em> de votre dépôt :</p>
+        <pre><code>gh run list
+gh release view --web</code></pre>
+        <h4>Travail de session (équipes)</h4>
+        <p><strong>Un seul membre de l'équipe</strong> accepte le projet, puis invite chaque coéquipier :</p>
+        <pre><code>gh student accept hec-math60230 h2027 term-project
+gh student invite hec-math60230/h2027-term-project-&lt;nom-du-fondateur&gt; &lt;nom-du-coéquipier&gt;</code></pre>
+        <p>Les coéquipiers acceptent l'invitation reçue de GitHub, puis clonent le même dépôt. Ils n'exécutent pas <code>accept</code>.</p>
+      </div>
     </div>
   </body>
 </html>
