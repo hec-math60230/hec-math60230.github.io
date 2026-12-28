@@ -6,11 +6,11 @@
 <script src="lecture07_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="lecture07_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="lecture07_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="lecture07_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="lecture07_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Vincent Grégoire">
-  <title>MATH60230 - Lecture 7</title>
+  <title>Lecture 7: Linear Regression</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -178,7 +178,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">MATH60230 - Lecture 7</h1>
+  <h1 class="title">Lecture 7: Linear Regression</h1>
+  <p class="subtitle">MATH60230 - Empirical Finance</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -289,7 +290,7 @@ y = \left[\begin{array}{c}y_1\\ y_2\\ \vdots\\ y_{T-1}\\ y_T \end{array} \right]
 <h2>Example</h2>
 <p>Regressing NVDA on the 3 factors of <span class="citation" data-cites="fama1993common">Fama and French (<a href="#/references" role="doc-biblioref" onclick="">1993</a>)</span></p>
 <p><span class="math display">r_{\text{NVDA},t}-r_{f,t} = \alpha + \beta_1(r_{\text{M},t}-r_{f,t}) + \beta_2SMB_t + \beta_3HML_t + \varepsilon_t</span></p>
-<div id="b170e791" class="cell" data-execution_count="1">
+<div id="338aa296" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display" data-execution_count="1">
 <div>
 <style scoped="">
@@ -404,7 +405,7 @@ y = \left[\begin{array}{c}y_1\\ y_2\\ \vdots\\ y_{T-1}\\ y_T \end{array} \right]
 <section id="univariate-regression" class="slide level2">
 <h2>Univariate Regression</h2>
 <div style="font-size: 75%;">
-<div id="c5119284" class="cell" data-fontoptions="Scale=0.55" data-execution_count="2">
+<div id="d3dd8de9" class="cell" data-fontoptions="Scale=0.55" data-execution_count="2">
 <div class="cell-output cell-output-display" data-execution_count="2">
 <table class="simpletable caption-top">
 <caption>OLS Regression Results</caption>
@@ -429,13 +430,13 @@ y = \left[\begin{array}{c}y_1\\ y_2\\ \vdots\\ y_{T-1}\\ y_T \end{array} \right]
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Date:</th>
-<td>Thu, 13 Aug 2026</td>
+<td>Mon, 28 Dec 2026</td>
 <th data-quarto-table-cell-role="th">Prob (F-statistic):</th>
 <td>3.65e-20</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Time:</th>
-<td>17:25:11</td>
+<td>17:03:22</td>
 <th data-quarto-table-cell-role="th">Log-Likelihood:</th>
 <td>560.91</td>
 </tr>
@@ -535,7 +536,7 @@ y = \left[\begin{array}{c}y_1\\ y_2\\ \vdots\\ y_{T-1}\\ y_T \end{array} \right]
 </section>
 <section id="univariate-regression-1" class="slide level2" data-transition="fade-out slide-in">
 <h2>Univariate Regression</h2>
-<div id="97feb85b" class="cell" data-execution_count="3">
+<div id="2d53ca18" class="cell" data-execution_count="3">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -547,7 +548,7 @@ y = \left[\begin{array}{c}y_1\\ y_2\\ \vdots\\ y_{T-1}\\ y_T \end{array} \right]
 </section>
 <section id="univariate-regression-2" class="slide level2" data-transition="fade-in slide-out">
 <h2>Univariate Regression</h2>
-<div id="a4c1d914" class="cell" data-execution_count="4">
+<div id="83f2339e" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -559,7 +560,7 @@ y = \left[\begin{array}{c}y_1\\ y_2\\ \vdots\\ y_{T-1}\\ y_T \end{array} \right]
 </section>
 <section id="residuals" class="slide level2">
 <h2>Residuals</h2>
-<div id="c8ad7a1c" class="cell" data-execution_count="5">
+<div id="0fc0ca51" class="cell" data-execution_count="5">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -571,7 +572,7 @@ y = \left[\begin{array}{c}y_1\\ y_2\\ \vdots\\ y_{T-1}\\ y_T \end{array} \right]
 </section>
 <section id="impact-of-outliers" class="slide level2" data-transition="fade-out slide-in">
 <h2>Impact of Outliers</h2>
-<div id="b31e902e" class="cell" data-execution_count="6">
+<div id="68420546" class="cell" data-execution_count="6">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -583,7 +584,7 @@ y = \left[\begin{array}{c}y_1\\ y_2\\ \vdots\\ y_{T-1}\\ y_T \end{array} \right]
 </section>
 <section id="impact-of-outliers-1" class="slide level2" data-transition="fade-in slide-out">
 <h2>Impact of Outliers</h2>
-<div id="e520e0b0" class="cell" data-execution_count="7">
+<div id="7c636d44" class="cell" data-execution_count="7">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -597,7 +598,7 @@ y = \left[\begin{array}{c}y_1\\ y_2\\ \vdots\\ y_{T-1}\\ y_T \end{array} \right]
 
 <h3 id="multivariate-regression">Multivariate Regression</h3>
 <div style="font-size: 67%;">
-<div id="e06d2a1c" class="cell" data-execution_count="8">
+<div id="e47ed0ba" class="cell" data-execution_count="8">
 <div class="cell-output cell-output-display" data-execution_count="8">
 <table class="simpletable caption-top">
 <caption>OLS Regression Results</caption>
@@ -622,13 +623,13 @@ y = \left[\begin{array}{c}y_1\\ y_2\\ \vdots\\ y_{T-1}\\ y_T \end{array} \right]
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">Date:</th>
-<td>Thu, 13 Aug 2026</td>
+<td>Mon, 28 Dec 2026</td>
 <th data-quarto-table-cell-role="th">Prob (F-statistic):</th>
 <td>1.63e-25</td>
 </tr>
 <tr class="odd">
 <th data-quarto-table-cell-role="th">Time:</th>
-<td>17:25:12</td>
+<td>17:03:23</td>
 <th data-quarto-table-cell-role="th">Log-Likelihood:</th>
 <td>578.28</td>
 </tr>
@@ -1079,7 +1080,7 @@ E\left(  e_{t}|X_{t}\right) =0
 <li><p><strong>Flat</strong> <span class="math inline">\omega\left(  j\right) =1\left(  j\leq l\right)</span>: Due to <span class="citation" data-cites="hansen1980forward">Hansen and Hodrick (<a href="#/references" role="doc-biblioref" onclick="">1980</a>)</span>. Popular correction for overlapping forecast errors. Choose <span class="math inline">l=h-1</span>; <span class="math inline">\operatorname{Cov} (  \widehat{\beta})_{HAC}</span> might not be PSD</p></li>
 <li><p><strong>Bartlett</strong> <span class="math inline">\omega\left(  j\right) =1-\frac{j}{l+1}</span>: Due to <span class="citation" data-cites="newey1987simple">Newey and West (<a href="#/references" role="doc-biblioref" onclick="">1987</a>)</span>. The most popular general-purpose choice <span class="math inline">\Longrightarrow \operatorname{Cov}(  \widehat{\beta})_{HAC}</span> always PSD</p></li>
 </ul>
-<div id="7f142229" class="cell" data-execution_count="9">
+<div id="baa7e9d9" class="cell" data-execution_count="9">
 <div class="cell-output cell-output-display">
 <div>
 <figure>

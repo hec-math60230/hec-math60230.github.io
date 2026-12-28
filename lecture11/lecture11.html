@@ -10,7 +10,7 @@
   <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Vincent Grégoire">
-  <title>MATH60230: Lecture 11</title>
+  <title>Lecture 11: Resampling and Replication</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -241,7 +241,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">MATH60230: Lecture 11</h1>
+  <h1 class="title">Lecture 11: Resampling and Replication</h1>
+  <p class="subtitle">MATH60230 - Empirical Finance</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -431,7 +432,7 @@ Vincent Grégoire
 
 </div>
 <p>Consider a small sample (<span class="math inline">n = 30</span>) where we estimate <span class="math inline">Y = \alpha + \beta X + \varepsilon</span>.</p>
-<div id="5c78c4d4" class="cell" data-execution_count="1">
+<div id="25dd93ef" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="" aria-label="2"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
 <span id="cb1-3"><a href="" aria-label="3"></a></span>
@@ -454,7 +455,7 @@ Asymptotic p-value (H₀: β=0): 0.0154</code></pre>
 </section>
 <section id="example-bootstrap-confidence-interval" class="slide level2">
 <h2>Example: Bootstrap Confidence Interval</h2>
-<div id="32c3ab41" class="cell" data-execution_count="2">
+<div id="7eec37f1" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a>B <span class="op">=</span> <span class="dv">10_000</span></span>
 <span id="cb3-2"><a href="" aria-label="2"></a>boot_betas <span class="op">=</span> np.empty(B)</span>
 <span id="cb3-3"><a href="" aria-label="3"></a></span>
@@ -475,7 +476,7 @@ Bootstrap p-value (H₀: β=0): 0.0132</code></pre>
 </section>
 <section id="example-randomization-inference" class="slide level2">
 <h2>Example: Randomization Inference</h2>
-<div id="d7506471" class="cell" data-execution_count="3">
+<div id="edac8968" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a>N_shuffles <span class="op">=</span> <span class="dv">10_000</span></span>
 <span id="cb5-2"><a href="" aria-label="2"></a>shuffle_betas <span class="op">=</span> np.empty(N_shuffles)</span>
 <span id="cb5-3"><a href="" aria-label="3"></a></span>
@@ -498,7 +499,7 @@ Bootstrap p-value (H₀: β=0): 0.0132</code></pre>
 </section>
 <section id="example-comparing-the-distributions" class="slide level2">
 <h2>Example: Comparing the Distributions</h2>
-<div id="42cd6b98" class="cell" data-execution_count="4">
+<div id="a524faae" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
@@ -1191,19 +1192,19 @@ PPV = \frac{\left(  1-\beta^{n}\right)  \cdot R}{\left(  1-\beta^{n}\right)  \cd
 </div>
 </section>
 <section id="excel-with-python" class="slide level2">
-<h2>Excel with Python</h2>
+<h2>Excel with python</h2>
 <div style="height: 2em;">
 
 </div>
 <ul>
 <li><p>You can read and write Excel files with pandas.</p></li>
-<li><p>You can also <strong>use</strong> Excel with Python:</p>
+<li><p>You can also <strong>use</strong> Excel with python:</p>
 <ul>
-<li><a href="https://www.xlwings.org/">xlwings</a>: Control Excel with Python</li>
-<li><a href="https://www.pyxll.com/">PyXLL</a>: Write Excell add-ins in Python. ($$$)</li>
+<li><a href="https://www.xlwings.org/">xlwings</a>: Control Excel with python</li>
+<li><a href="https://www.pyxll.com/">PyXLL</a>: Write Excell add-ins in python. ($$$)</li>
 </ul></li>
 <li><p>Book (O’Reilly): <a href="https://learning.oreilly.com/library/view/python-for-excel/9781492080992/">Python for Excel</a></p></li>
-<li><p><a href="https://support.microsoft.com/en-us/office/introduction-to-python-in-excel-55643c2e-ff56-4168-b1ce-9428c8308545">Python official in Excel</a></p></li>
+<li><p><a href="https://support.microsoft.com/en-us/office/introduction-to-python-in-excel-55643c2e-ff56-4168-b1ce-9428c8308545">python official in Excel</a></p></li>
 </ul>
 </section>
 <section id="podcasts" class="slide level2">

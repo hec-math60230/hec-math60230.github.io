@@ -6,13 +6,13 @@
 <script src="seance03_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="seance03_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="seance03_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="seance03_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="seance03_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="seance03_files/libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="seance03_files/libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Vincent Grégoire">
-  <title>MATH60230 - Séance 3</title>
+  <title>Séance 3&nbsp;: Données financières et pandas</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -224,7 +224,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">MATH60230 - Séance 3</h1>
+  <h1 class="title">Séance 3&nbsp;: Données financières et pandas</h1>
+  <p class="subtitle">MATH60230 - Finance empirique</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -340,7 +341,7 @@ Vincent Grégoire
 <section id="pandas" class="slide level2">
 <h2>pandas</h2>
 <ul>
-<li><a href="https://pandas.pydata.org/">pandas</a> est un outil d’analyse et de manipulation de données open source rapide, puissant, flexible et facile à utiliser, construit sur le langage de programmation Python.</li>
+<li><a href="https://pandas.pydata.org/">pandas</a> est un outil d’analyse et de manipulation de données open source rapide, puissant, flexible et facile à utiliser, construit sur le langage de programmation python.</li>
 <li>Développé à l’origine par Wes McKinney alors qu’il travaillait chez AQR Capital Management.</li>
 </ul>
 <div class="quarto-figure quarto-figure-center">
@@ -395,7 +396,7 @@ Vincent Grégoire
 <li><a href="https://code.visualstudio.com/docs/datascience/data-wrangler">Data Wrangler</a> est une extension VS Code qui fournit une interface utilisateur pour le nettoyage et la transformation des données.</li>
 <li>Il peut charger à partir d’un fichier ou d’un DataFrame pandas actif.</li>
 <li>Il fournit une interface visuelle pour filtrer, trier et transformer les données.</li>
-<li>Il peut générer du code Python pour reproduire les transformations.</li>
+<li>Il peut générer du code python pour reproduire les transformations.</li>
 </ul>
 <p>Voir ma vidéo sur <a href="https://youtu.be/tSY7wXv5W-Q">Data Wrangler <i class="fa-brands fa-youtube" aria-label="youtube"></i></a> pour une démo.</p>
 </section>
@@ -463,13 +464,13 @@ Vincent Grégoire
 <section id="fonctions" class="slide level2">
 <h2>Fonctions</h2>
 <ul>
-<li>En Python, tout (presque) est un objet, y compris les fonctions.</li>
+<li>En python, tout (presque) est un objet, y compris les fonctions.</li>
 <li>Cela signifie que vous pouvez passer une fonction comme paramètre à une autre fonction.</li>
 </ul>
 </section>
 <section id="détour-estimation-des-dérivées" class="slide level2">
 <h2>Détour : Estimation des dérivées</h2>
-<div id="17ed3670" class="cell" data-execution_count="1">
+<div id="f42d632a" class="cell" data-execution_count="1">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -481,7 +482,7 @@ Vincent Grégoire
 </section>
 <section id="estimation-des-dérivées" class="slide level2">
 <h2>Estimation des dérivées</h2>
-<div id="49515275" class="cell" data-execution_count="2">
+<div id="991a624f" class="cell" data-execution_count="2">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
@@ -494,14 +495,14 @@ Vincent Grégoire
 <section id="estimer-les-dérivées-numériquement" class="slide level2">
 <h2>Estimer les dérivées numériquement</h2>
 <p>Considérons une fonction pour estimer la dérivée d’une autre fonction:</p>
-<div id="15f9d171" class="cell" data-execution_count="3">
+<div id="f6bda37b" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="kw">def</span> deriv(func, x, delta<span class="op">=</span><span class="fl">0.1</span>):</span>
 <span id="cb3-2"><a href="" aria-label="2"></a>    y1 <span class="op">=</span> func(x <span class="op">+</span> delta <span class="op">/</span> <span class="dv">2</span>)</span>
 <span id="cb3-3"><a href="" aria-label="3"></a>    y2 <span class="op">=</span> func(x <span class="op">-</span> delta <span class="op">/</span> <span class="dv">2</span>)</span>
 <span id="cb3-4"><a href="" aria-label="4"></a>    <span class="cf">return</span> (y1 <span class="op">-</span> y2) <span class="op">/</span> delta</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Supposons que nous ayons une fonction qui calcule le carré d’un nombre:</p>
-<div id="5efd6014" class="cell" data-execution_count="4">
+<div id="aebbf10e" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a><span class="kw">def</span> square(x):</span>
 <span id="cb4-2"><a href="" aria-label="2"></a>    <span class="cf">return</span> x <span class="op">**</span> <span class="dv">2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -509,13 +510,13 @@ Vincent Grégoire
 <section id="exemple-2" class="slide level2">
 <h2>Exemple (2)</h2>
 <p>Vous pouvez maintenant passer <code>square</code> comme argument à <code>deriv</code>&nbsp;:</p>
-<div id="88b1121c" class="cell" data-execution_count="5">
+<div id="619c39af" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a>deriv(square, <span class="dv">4</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>7.999999999999119</code></pre>
 </div>
 </div>
-<div id="af1d2d88" class="cell" data-execution_count="6">
+<div id="81941e10" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-label="1"></a>deriv(square, <span class="dv">10</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>20.000000000024443</code></pre>
@@ -529,13 +530,13 @@ Vincent Grégoire
 <li>Pour les fonctions simples, les définir correctement avec <code>def</code> peut être exagéré.</li>
 <li>À la place, nous utilisons des fonctions <em>lambda</em> (fonctions anonymes) :</li>
 </ul>
-<div id="a9da3de5" class="cell" data-execution_count="7">
+<div id="5bd53955" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-label="1"></a>deriv(<span class="kw">lambda</span> x: x <span class="op">**</span> <span class="dv">2</span>, <span class="dv">4</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>7.999999999999119</code></pre>
 </div>
 </div>
-<div id="1d903bdd" class="cell" data-execution_count="8">
+<div id="1829eb64" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-label="1"></a>deriv(<span class="kw">lambda</span> x: x <span class="op">**</span> <span class="dv">3</span>, <span class="dv">5</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <pre><code>75.00000024995757</code></pre>

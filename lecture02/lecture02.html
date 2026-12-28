@@ -6,11 +6,11 @@
 <script src="lecture02_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="lecture02_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="lecture02_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="lecture02_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="lecture02_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Vincent Grégoire">
-  <title>MATH60230 - Lecture 2</title>
+  <title>Lecture 2: Reliable Code and AI Tools</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -206,7 +206,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">MATH60230 - Lecture 2</h1>
+  <h1 class="title">Lecture 2: Reliable Code and AI Tools</h1>
+  <p class="subtitle">MATH60230 - Empirical Finance</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -245,7 +246,7 @@ Vincent Grégoire
 </section>
 <section class="slide level2">
 
-<p>As long as you follow the Python syntax, your code will execute. However, you could still end up in situations like this one: <img data-src="https://imgs.xkcd.com/comics/code_quality.png" height="400"></p>
+<p>As long as you follow the python syntax, your code will execute. However, you could still end up in situations like this one: <img data-src="https://imgs.xkcd.com/comics/code_quality.png" height="400"></p>
 <p>Credits: <a href="https://xkcd.com/1513/">xkcd</a></p>
 </section>
 <section id="formatting-code" class="slide level2">
@@ -253,11 +254,11 @@ Vincent Grégoire
 <ul>
 <li>A <strong><em>style guide</em></strong> is a list of guidelines (beyond the syntax of the language) to ensure that your code is readable.
 <ul>
-<li>The official style guide for Python is <a href="https://www.python.org/dev/peps/pep-0008/">PEP 8</a>.</li>
+<li>The official style guide for python is <a href="https://www.python.org/dev/peps/pep-0008/">PEP 8</a>.</li>
 </ul></li>
 <li>A formatter is a program that <em>formats</em> your code, i.e.&nbsp;it modifies it to conform to a certain style.
 <ul>
-<li>The most popular formatters for Python are <a href="https://github.com/hhatto/autopep8">autopep8</a>, <a href="https://black.readthedocs.io/en/stable/">black</a>, and <a href="https://docs.astral.sh/ruff/">Ruff</a>.</li>
+<li>The most popular formatters for python are <a href="https://github.com/hhatto/autopep8">autopep8</a>, <a href="https://black.readthedocs.io/en/stable/">black</a>, and <a href="https://docs.astral.sh/ruff/">Ruff</a>.</li>
 <li>All can be integrated with VS Code to format your code on demand or on save.</li>
 <li>I recommend using <a href="https://docs.astral.sh/ruff/">Ruff</a>, by the same company as uv.</li>
 <li>Demo time!</li>
@@ -267,12 +268,12 @@ Vincent Grégoire
 <section id="documentingcommenting-code" class="slide level2">
 <h2>Documenting/commenting code</h2>
 <blockquote>
-<p>Code is more often read than written. - Guido van Rossum (creator of the Python language)</p>
+<p>Code is more often read than written. - Guido van Rossum (creator of the python language)</p>
 </blockquote>
 <ul>
 <li>Formatted code is nice, but it’s not always enough to make it readable.</li>
 <li>You should comment your code when appropriate.</li>
-<li>A comment is in Python is started with the <code>#</code> character.</li>
+<li>A comment is in python is started with the <code>#</code> character.</li>
 <li>It is also common to write multiline comments using <code>"""</code>, which actually creates a string</li>
 </ul>
 </section>
@@ -311,7 +312,7 @@ Vincent Grégoire
 <ul>
 <li>When you think you will reuse the code in the future (you future self will thank you)</li>
 <li>When you are part of a team or want to share your code with others.</li>
-<li>Documentation in Python is often generated with <a href="https://www.sphinx-doc.org/en/master/tutorial/index.html">Sphinx</a> or <a href="https://www.mkdocs.org/">mkdocs</a></li>
+<li>Documentation in python is often generated with <a href="https://www.sphinx-doc.org/en/master/tutorial/index.html">Sphinx</a> or <a href="https://www.mkdocs.org/">mkdocs</a></li>
 </ul>
 </section>
 <section id="testing-code" class="slide level2">
@@ -343,14 +344,14 @@ Vincent Grégoire
 </ul>
 <p>Useful links:</p>
 <ul>
-<li><a href="https://code.visualstudio.com/docs/python/debugging">Python debugging in VS Code</a></li>
+<li><a href="https://code.visualstudio.com/docs/python/debugging">python debugging in VS Code</a></li>
 <li><a href="https://www.youtube.com/watch?v=7qZBwhSlfOo">YouTube video</a></li>
 </ul>
 </section>
 <section id="exceptions" class="slide level2">
 <h2>Exceptions</h2>
-<p>Exceptions in Python arise when there is an error when the code is executed:</p>
-<div id="f4dea14d" class="cell" data-execution_count="1">
+<p>Exceptions in python arise when there is an error when the code is executed:</p>
+<div id="39372759" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="bu">print</span>(<span class="dv">5</span> <span class="op">/</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -367,7 +368,7 @@ Vincent Grégoire
 <section id="exceptions-2" class="slide level2">
 <h2>Exceptions (2)</h2>
 <p>You can <code>raise</code> your own exceptions to signal errors you detect in your code:</p>
-<div id="a2f2877f" class="cell" data-execution_count="2">
+<div id="ac6eec56" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a>error <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb4-2"><a href="" aria-label="2"></a><span class="cf">if</span> error:</span>
 <span id="cb4-3"><a href="" aria-label="3"></a>    <span class="cf">raise</span> <span class="pp">Exception</span>(<span class="st">"There was an error"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -388,7 +389,7 @@ Vincent Grégoire
 <section id="exceptions-3" class="slide level2">
 <h2>Exceptions (3)</h2>
 <p>Sometimes, it is useful to catch and handle exceptions:</p>
-<div id="eeaec5a7" class="cell" data-execution_count="3">
+<div id="f51f71fe" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a>x <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb5-2"><a href="" aria-label="2"></a><span class="cf">try</span>:</span>
 <span id="cb5-3"><a href="" aria-label="3"></a>    a <span class="op">=</span> <span class="dv">5</span> <span class="op">/</span> x</span>
@@ -415,7 +416,7 @@ All good!</code></pre>
 <section id="exceptions-5" class="slide level2">
 <h2>Exceptions (5)</h2>
 <p>It is best to be as specific as possible when catching exceptions:</p>
-<div id="b1dcc076" class="cell" data-execution_count="4">
+<div id="91c69ff7" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-label="1"></a>x <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb7-2"><a href="" aria-label="2"></a><span class="cf">try</span>:</span>
 <span id="cb7-3"><a href="" aria-label="3"></a>    a <span class="op">=</span> <span class="dv">5</span> <span class="op">/</span> x</span>
@@ -480,7 +481,7 @@ All good!</code></pre>
 <li>I really mean it. DO NOT TRUST LLMs.</li>
 </ul></li>
 </ul>
-<p><strong>In order to use them properly, you need to know enough Python to understand what is going on.</strong></p>
+<p><strong>In order to use them properly, you need to know enough python to understand what is going on.</strong></p>
 </section>
 <section id="practical-tips-for-empirical-finance-students" class="slide level2">
 <h2>Practical Tips for Empirical Finance Students</h2>
@@ -530,7 +531,7 @@ All good!</code></pre>
 <li>Reading and parsing files</li>
 <li>Objects and classes
 <ul>
-<li>In Python, everything is an object!</li>
+<li>In python, everything is an object!</li>
 </ul></li>
 </ul>
 

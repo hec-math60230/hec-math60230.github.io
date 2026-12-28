@@ -6,24 +6,30 @@
 <script src="lecture01_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="lecture01_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="lecture01_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="lecture01_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="lecture01_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="lecture01_files/libs/quarto-contrib/iconify-2.1.0/iconify-icon.min.js"></script>
 <link href="lecture01_files/libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="lecture01_files/libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.8.27">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Vincent Grégoire">
-  <title>Lecture 1: Introduction to Python</title>
+  <title>Lecture 1: Introduction to python</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
   <link rel="stylesheet" href="lecture01_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="lecture01_files/libs/revealjs/dist/reveal.css">
   <style>
-    code{white-space: pre-wrap;}
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -32,7 +38,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="lecture01_files/libs/revealjs/dist/theme/quarto-ee0ad5c3108285a2bd8b3f9804cbdb13.css">
+  <link rel="stylesheet" href="lecture01_files/libs/revealjs/dist/theme/quarto-c1ca8b9d746275e3d0b0d015dc4fd638.css">
   <link href="lecture01_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="lecture01_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="lecture01_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -137,13 +143,13 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">Lecture 1: Introduction to Python</h1>
+  <h1 class="title">Lecture 1: Introduction to python</h1>
   <p class="subtitle">MATH60230 - Empirical Finance</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Vincent Grégoire 
+Vincent Grégoire
 </div>
 <div class="quarto-title-author-email">
 <a href="mailto:vincent.gregoire@hec.ca">vincent.gregoire@hec.ca</a>
@@ -214,7 +220,7 @@ Vincent Grégoire
 <div style="font-size: 30px;">
 <ul>
 <li>Introduction and course outline.</li>
-<li>Introduction to Python.</li>
+<li>Introduction to python.</li>
 <li>Introduction to GitHub and GitHub Classroom.</li>
 <li>Assignment 1</li>
 </ul>
@@ -298,8 +304,8 @@ Vincent Grégoire
 <li>You need it for the MSc in Finance</li>
 </ul>
 <aside><ol class="aside-footnotes"><li id="fn1"><p>not absolutely necessary, but it helps</p></li></ol></aside></section>
-<section id="why-python" class="slide level2">
-<h2><iconify-icon role="img" inline="" icon="devicon:python" aria-label="Icon python from devicon Iconify.design set." title="Icon python from devicon Iconify.design set."></iconify-icon> Why Python?</h2>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792064657669636f6e20707974686f6e203e7d7d-why-python" class="slide level2">
+<h2><iconify-icon role="img" inline="" icon="devicon:python" aria-label="Icon python from devicon Iconify.design set." title="Icon python from devicon Iconify.design set."></iconify-icon> Why python?</h2>
 <ul>
 <li>General purpose programming language
 <ul>
@@ -310,7 +316,7 @@ Vincent Grégoire
 <li>Large community</li>
 <li>Lots of code online -&gt; LLMs know it well</li>
 </ul>
-<aside><ol class="aside-footnotes"><li id="fn2"><p>Overall, <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/">GitHub’s Octoverse 2025</a> ranks Python second on GitHub, behind TypeScript, but “Python remains dominant for AI and data science workloads.”</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn2"><p>Overall, <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/">GitHub’s Octoverse 2025</a> ranks python second on GitHub, behind TypeScript, but “Python remains dominant for AI and data science workloads.”</p></li></ol></aside></section>
 <section class="slide level2">
 
 <h3 id="what-is-it-very-good-for">👍 What is it very good for?</h3>
@@ -334,11 +340,11 @@ Vincent Grégoire
 </ul>
 </div>
 </section>
-<section id="installing-python" class="slide level2">
-<h2><iconify-icon role="img" inline="" icon="icon-park-outline:install" aria-label="Icon install from icon-park-outline Iconify.design set." title="Icon install from icon-park-outline Iconify.design set."></iconify-icon> Installing Python</h2>
-<p>To use <a href="https://www.python.org">Python</a>, you need:</p>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792069636f6e2d7061726b2d6f75746c696e6520696e7374616c6c3e7d7d-installing-python" class="slide level2">
+<h2><iconify-icon role="img" inline="" icon="icon-park-outline:install" aria-label="Icon install from icon-park-outline Iconify.design set." title="Icon install from icon-park-outline Iconify.design set."></iconify-icon> Installing python</h2>
+<p>To use <a href="https://www.python.org">python</a>, you need:</p>
 <ul>
-<li>The Python interpreter: to execute your code</li>
+<li>The python interpreter: to execute your code</li>
 <li>A package manager to manage librairies</li>
 <li>An editor</li>
 </ul>
@@ -354,14 +360,14 @@ Vincent Grégoire
 <div class="column" style="width:50%;">
 <h4 id="uv"><a href="https://docs.astral.sh/uv/">uv</a></h4>
 <ul>
-<li>Package manager for Python
+<li>Package manager for python
 <ul>
-<li>Installs and manages Python</li>
+<li>Installs and manages python</li>
 <li>Installs and manages third-party librairies</li>
 </ul></li>
 </ul>
 </div><div class="column" style="width:50%;">
-<h4 id="visual-studio-code"><iconify-icon role="img" inline="" icon="vscode-icons:file-type-vscode" aria-label="Icon file-type-vscode from vscode-icons Iconify.design set." title="Icon file-type-vscode from vscode-icons Iconify.design set."></iconify-icon> <a href="https://code.visualstudio.com/">Visual Studio Code</a></h4>
+<h4 id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679207673636f64652d69636f6e732066696c652d747970652d7673636f6465203e7d7d-visual-studio-code"><iconify-icon role="img" inline="" icon="vscode-icons:file-type-vscode" aria-label="Icon file-type-vscode from vscode-icons Iconify.design set." title="Icon file-type-vscode from vscode-icons Iconify.design set."></iconify-icon> <a href="https://code.visualstudio.com/">Visual Studio Code</a></h4>
 <ul>
 <li>One of the most popular editor</li>
 <li>Free, by Microsoft, <em>open-core</em></li>
@@ -376,7 +382,7 @@ Vincent Grégoire
 <div style="height: 1em;">
 
 </div>
-<h3 id="git"><i class="fa-brands fa-git-alt" aria-label="git-alt"></i> <a href="https://git-scm.com/">git</a></h3>
+<h3 id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206272616e6473206769742d616c74203e7d7d-git"><i class="fa-brands fa-git-alt" aria-label="git-alt"></i> <a href="https://git-scm.com/">git</a></h3>
 <ul>
 <li>A free and open source <em>distributed version control system</em>.</li>
 <li>You can think of git as adding “track changes” to your code, better.</li>
@@ -385,7 +391,7 @@ Vincent Grégoire
 <div style="height: 1em;">
 
 </div>
-<h3 id="github"><i class="fa-brands fa-github" aria-label="github"></i> <a href="https://github.com/">GitHub</a></h3>
+<h3 id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206272616e647320676974687562203e7d7d-github"><i class="fa-brands fa-github" aria-label="github"></i> <a href="https://github.com/">GitHub</a></h3>
 <ul>
 <li>A hosted solution for git, plus more, owned by Microsoft.</li>
 <li>We will use <em>GitHub Classroom</em> for assignments.</li>
@@ -404,18 +410,18 @@ Vincent Grégoire
 </ul>
 </div>
 </section>
-<section id="in-the-cloud" class="slide level2">
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120636c6f7564203e7d7d-in-the-cloud" class="slide level2">
 <h2><i class="fa-solid fa-cloud" aria-label="cloud"></i> In the cloud</h2>
 <div style="height: 2em;">
 
 </div>
 <ul>
-<li>You can also run Python in the cloud on <a href="https://github.com/features/codespaces/">GitHub Codespaces</a><sup>1</sup>.</li>
+<li>You can also run python in the cloud on <a href="https://github.com/features/codespaces/">GitHub Codespaces</a><sup>1</sup>.</li>
 <li>Above the free tier (90 hours per month for students), you need to pay.</li>
-<li>This is a good alternative solution if you can’t get Python running on your computer, or if you only have a tablet.</li>
+<li>This is a good alternative solution if you can’t get python running on your computer, or if you only have a tablet.</li>
 </ul>
-<aside><ol class="aside-footnotes"><li id="fn3"><p>There are many other services for running Python online. All assignments have been setup and tested for GH Codespaces.</p></li></ol></aside></section>
-<section id="online-resources" class="slide level2">
+<aside><ol class="aside-footnotes"><li id="fn3"><p>There are many other services for running python online. All assignments have been setup and tested for GH Codespaces.</p></li></ol></aside></section>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206c696e6b203e7d7d-online-resources" class="slide level2">
 <h2><i class="fa-solid fa-link" aria-label="link"></i> Online resources</h2>
 <div style="height: 2em;">
 
@@ -423,13 +429,13 @@ Vincent Grégoire
 <ul>
 <li><a href="https://github.com/features/copilot">GitHub Copilot</a> / <a href="https://copilot.microsoft.com/">Microsoft Copilot</a></li>
 <li><a href="https://chat.openai.com/">ChatGPT</a> / <a href="https://claude.ai/">Claude</a></li>
-<li><a href="https://docs.python.org/3/">Python documentation</a></li>
+<li><a href="https://docs.python.org/3/">python documentation</a></li>
 <li><a href="https://www.kaggle.com/">Kaggle</a></li>
 <li><a href="https://stackoverflow.com/">Stack Overflow</a></li>
 <li>Google / DuckDuckGo / Bing</li>
 </ul>
 </section>
-<section id="markdown" class="slide level2">
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206272616e6473206d61726b646f776e203e7d7d-markdown" class="slide level2">
 <h2><i class="fa-brands fa-markdown" aria-label="markdown"></i> Markdown</h2>
 <div style="height: 2em;">
 
@@ -451,7 +457,7 @@ Vincent Grégoire
 
 </div>
 <div style="font-size:48px;">
-<p>Now, let’s try some <iconify-icon role="img" inline="" icon="devicon:python" aria-label="Icon python from devicon Iconify.design set." title="Icon python from devicon Iconify.design set."></iconify-icon> Python!</p>
+<p>Now, let’s try some <iconify-icon role="img" inline="" icon="devicon:python" aria-label="Icon python from devicon Iconify.design set." title="Icon python from devicon Iconify.design set."></iconify-icon> python!</p>
 </div>
 <div style="height: 2em;">
 

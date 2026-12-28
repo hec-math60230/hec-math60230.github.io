@@ -6,11 +6,11 @@
 <script src="seance02_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="seance02_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="seance02_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="seance02_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="seance02_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Vincent Grégoire">
-  <title>MATH60230 - Séance 2</title>
+  <title>Séance 2&nbsp;: Code fiable et outils d’IA</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -206,7 +206,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">MATH60230 - Séance 2</h1>
+  <h1 class="title">Séance 2&nbsp;: Code fiable et outils d’IA</h1>
+  <p class="subtitle">MATH60230 - Finance empirique</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -246,7 +247,7 @@ Vincent Grégoire
 </section>
 <section class="slide level2">
 
-<p>Tant que vous suivez la syntaxe Python, votre code s’exécutera. Cependant, vous pourriez vous retrouver dans des situations comme celle-ci : <img data-src="https://imgs.xkcd.com/comics/code_quality.png" height="400"></p>
+<p>Tant que vous suivez la syntaxe python, votre code s’exécutera. Cependant, vous pourriez vous retrouver dans des situations comme celle-ci : <img data-src="https://imgs.xkcd.com/comics/code_quality.png" height="400"></p>
 <p>Crédits : <a href="https://xkcd.com/1513/">xkcd</a></p>
 </section>
 <section id="formatage-du-code" class="slide level2">
@@ -254,11 +255,11 @@ Vincent Grégoire
 <ul>
 <li>Un <strong><em>guide de style</em></strong> est une liste de directives (au-delà de la syntaxe du langage) pour garantir que votre code est lisible.
 <ul>
-<li>Le guide de style officiel pour Python est <a href="https://www.python.org/dev/peps/pep-0008/">PEP 8</a>.</li>
+<li>Le guide de style officiel pour python est <a href="https://www.python.org/dev/peps/pep-0008/">PEP 8</a>.</li>
 </ul></li>
 <li>Un formateur est un programme qui <em>formate</em> votre code, c’est-à-dire qu’il le modifie pour qu’il soit conforme à un certain style.
 <ul>
-<li>Les formateurs les plus populaires pour Python sont <a href="https://github.com/hhatto/autopep8">autopep8</a>, <a href="https://black.readthedocs.io/en/stable/">black</a>, et <a href="https://docs.astral.sh/ruff/">Ruff</a>.</li>
+<li>Les formateurs les plus populaires pour python sont <a href="https://github.com/hhatto/autopep8">autopep8</a>, <a href="https://black.readthedocs.io/en/stable/">black</a>, et <a href="https://docs.astral.sh/ruff/">Ruff</a>.</li>
 <li>Tous peuvent être intégrés avec VS Code pour formater votre code à la demande ou lors de la sauvegarde.</li>
 <li>Je recommande d’utiliser <a href="https://docs.astral.sh/ruff/">Ruff</a>, par la même entreprise que uv.</li>
 <li>Démonstration !</li>
@@ -268,12 +269,12 @@ Vincent Grégoire
 <section id="documenter-commenter-le-code" class="slide level2">
 <h2>Documenter / commenter le code</h2>
 <blockquote>
-<p>Le code est plus souvent lu que écrit. - Guido van Rossum (créateur du langage Python)</p>
+<p>Le code est plus souvent lu que écrit. - Guido van Rossum (créateur du langage python)</p>
 </blockquote>
 <ul>
 <li>Le code formaté est bien, mais ce n’est pas toujours suffisant pour le rendre lisible.</li>
 <li>Vous devriez commenter votre code lorsque c’est approprié.</li>
-<li>Un commentaire en Python commence par le caractère <code>#</code>.</li>
+<li>Un commentaire en python commence par le caractère <code>#</code>.</li>
 <li>Il est également courant d’écrire des commentaires multiligne en utilisant <code>"""</code>, ce qui crée en fait une chaîne.</li>
 </ul>
 </section>
@@ -312,7 +313,7 @@ Vincent Grégoire
 <ul>
 <li>Lorsque vous pensez que vous réutiliserez le code à l’avenir (votre futur moi vous en remerciera)</li>
 <li>Lorsque vous faites partie d’une équipe ou que vous voulez partager votre code avec d’autres.</li>
-<li>La documentation en Python est souvent générée avec <a href="https://www.sphinx-doc.org/en/master/tutorial/index.html">Sphinx</a> ou <a href="https://www.mkdocs.org/">mkdocs</a></li>
+<li>La documentation en python est souvent générée avec <a href="https://www.sphinx-doc.org/en/master/tutorial/index.html">Sphinx</a> ou <a href="https://www.mkdocs.org/">mkdocs</a></li>
 </ul>
 </section>
 <section id="test-du-code" class="slide level2">
@@ -344,14 +345,14 @@ Vincent Grégoire
 </ul>
 <p>Liens utiles :</p>
 <ul>
-<li><a href="https://code.visualstudio.com/docs/python/debugging">Débogage Python dans VS Code</a></li>
+<li><a href="https://code.visualstudio.com/docs/python/debugging">Débogage python dans VS Code</a></li>
 <li><a href="https://www.youtube.com/watch?v=7qZBwhSlfOo">Vidéo YouTube</a></li>
 </ul>
 </section>
 <section id="exceptions" class="slide level2">
 <h2>Exceptions</h2>
-<p>Les exceptions en Python se produisent lorsqu’il y a une erreur lors de l’exécution du code :</p>
-<div id="8dd3acd8" class="cell" data-execution_count="1">
+<p>Les exceptions en python se produisent lorsqu’il y a une erreur lors de l’exécution du code :</p>
+<div id="aeab9b40" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="bu">print</span>(<span class="dv">5</span> <span class="op">/</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -368,7 +369,7 @@ Vincent Grégoire
 <section id="exceptions-2" class="slide level2">
 <h2>Exceptions (2)</h2>
 <p>Vous pouvez lever (<code>raise</code>) vos propres exceptions pour signaler les erreurs que vous détectez dans votre code :</p>
-<div id="bbbab6e5" class="cell" data-execution_count="2">
+<div id="ad61383f" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a>error <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb4-2"><a href="" aria-label="2"></a><span class="cf">if</span> error:</span>
 <span id="cb4-3"><a href="" aria-label="3"></a>    <span class="cf">raise</span> <span class="pp">Exception</span>(<span class="st">"Il y avait une erreur"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -389,7 +390,7 @@ Vincent Grégoire
 <section id="exceptions-3" class="slide level2">
 <h2>Exceptions (3)</h2>
 <p>Parfois, il est utile d’attraper et de gérer les exceptions :</p>
-<div id="2ed3c7fa" class="cell" data-execution_count="3">
+<div id="d873bbb2" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a>x <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb5-2"><a href="" aria-label="2"></a><span class="cf">try</span>:</span>
 <span id="cb5-3"><a href="" aria-label="3"></a>    a <span class="op">=</span> <span class="dv">5</span> <span class="op">/</span> x</span>
@@ -416,7 +417,7 @@ Tout va bien !</code></pre>
 <section id="exceptions-5" class="slide level2">
 <h2>Exceptions (5)</h2>
 <p>Il est préférable d’être aussi spécifique que possible lors de la capture des exceptions :</p>
-<div id="88c92584" class="cell" data-execution_count="4">
+<div id="1aa39520" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-label="1"></a>x <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb7-2"><a href="" aria-label="2"></a><span class="cf">try</span>:</span>
 <span id="cb7-3"><a href="" aria-label="3"></a>    a <span class="op">=</span> <span class="dv">5</span> <span class="op">/</span> x</span>
@@ -485,7 +486,7 @@ Tout va bien !</code></pre>
 <li>NE FAITES PAS CONFIANCE AUX LLM.</li>
 </ul></li>
 </ul>
-<p><strong>Pour utiliser les LLM correctement, il faut connaître assez de Python pour comprendre ce qu’il se passe.</strong></p>
+<p><strong>Pour utiliser les LLM correctement, il faut connaître assez de python pour comprendre ce qu’il se passe.</strong></p>
 </section>
 <section id="conseils-pratiques-pour-les-étudiants-en-finance-empirique" class="slide level2">
 <h2>Conseils pratiques pour les étudiants en finance empirique</h2>
@@ -540,7 +541,7 @@ Tout va bien !</code></pre>
 <li>Lecture et analyse de fichiers</li>
 <li>Objets et classes
 <ul>
-<li>En Python, tout est un objet !</li>
+<li>En python, tout est un objet !</li>
 </ul></li>
 </ul>
 

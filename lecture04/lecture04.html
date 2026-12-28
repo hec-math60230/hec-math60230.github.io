@@ -6,11 +6,11 @@
 <script src="lecture04_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="lecture04_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="lecture04_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="lecture04_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.18">
+<link href="lecture04_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.10.19">
 
   <meta name="author" content="Vincent Grégoire">
-  <title>MATH60230 - Lecture 4</title>
+  <title>Lecture 4: Vectorized Operations and Joins</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
@@ -209,7 +209,8 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">MATH60230 - Lecture 4</h1>
+  <h1 class="title">Lecture 4: Vectorized Operations and Joins</h1>
+  <p class="subtitle">MATH60230 - Empirical Finance</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -240,7 +241,7 @@ Vincent Grégoire
 <ul>
 <li>We can think of a vector as a single column of a pandas Dataframe.</li>
 </ul>
-<div id="415e73c7" class="cell" data-execution_count="1">
+<div id="6409ce05" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-label="1"></a><span class="im">from</span> pandas <span class="im">import</span> DataFrame</span>
 <span id="cb1-2"><a href="" aria-label="2"></a>df <span class="op">=</span> DataFrame({</span>
 <span id="cb1-3"><a href="" aria-label="3"></a>    <span class="st">'vecA'</span>:[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], </span>
@@ -262,7 +263,7 @@ Vincent Grégoire
 </section>
 <section id="example-vectors" class="slide level2">
 <h2>Example (vectors)</h2>
-<div id="5b3416da" class="cell" data-execution_count="2">
+<div id="26f87816" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-label="1"></a>df[<span class="st">'vecA'</span>] <span class="op">+</span> df[<span class="st">'vecB'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>row1    5
@@ -271,7 +272,7 @@ row3    9
 dtype: int64</code></pre>
 </div>
 </div>
-<div id="5a5bc903" class="cell" data-execution_count="3">
+<div id="f44aef4b" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a><span class="dv">2</span><span class="op">*</span>df[<span class="st">'vecA'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>row1    2
@@ -280,7 +281,7 @@ row3    6
 Name: vecA, dtype: int64</code></pre>
 </div>
 </div>
-<div id="d3da8133" class="cell" data-execution_count="4">
+<div id="d9845b3f" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="" aria-label="1"></a>df[<span class="st">'vecA'</span>].mean()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>np.float64(2.0)</code></pre>
@@ -292,7 +293,7 @@ Name: vecA, dtype: int64</code></pre>
 <ul>
 <li>We can think of a matrix as two columns of a pandas Dataframe.</li>
 </ul>
-<div id="7aaf84d1" class="cell" data-execution_count="5">
+<div id="dd49f119" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      vecA  vecB
@@ -304,7 +305,7 @@ row3     3     6</code></pre>
 <ul>
 <li>Computing means by columns:</li>
 </ul>
-<div id="6d5c8791" class="cell" data-execution_count="6">
+<div id="af8cb643" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="" aria-label="1"></a>df.mean(axis<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>vecA    2.0
@@ -318,7 +319,7 @@ dtype: float64</code></pre>
 <ul>
 <li>Computing means by rows:</li>
 </ul>
-<div id="a9c70c35" class="cell" data-execution_count="7">
+<div id="25b1d0b6" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-label="1"></a>df.mean(axis<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>row1    2.5
@@ -330,7 +331,7 @@ dtype: float64</code></pre>
 <ul>
 <li>Thinking of vector A and vector B stacked as a matrix, we can also transpose the matrix:</li>
 </ul>
-<div id="46a28668" class="cell" data-execution_count="8">
+<div id="e1dd4700" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="" aria-label="1"></a>df.T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <div>
@@ -459,9 +460,9 @@ dtype: float64</code></pre>
 <section id="jupyter-notebooks" class="slide level2">
 <h2>Jupyter Notebooks</h2>
 <ul>
-<li>Jupyter notebook are the other popular format for Python code.
+<li>Jupyter notebook are the other popular format for python code.
 <ul>
-<li>Made up of <em>cells</em> that can contain Python code or markdown.</li>
+<li>Made up of <em>cells</em> that can contain python code or markdown.</li>
 <li>Look more like a report, useful for showing data.</li>
 </ul></li>
 </ul>
@@ -469,7 +470,7 @@ dtype: float64</code></pre>
 <section class="slide level2">
 
 <ul>
-<li>When do I use Python scripts (<code>.py</code>) vs Jupyter Notebooks (<code>.ipynb</code>)?
+<li>When do I use python scripts (<code>.py</code>) vs Jupyter Notebooks (<code>.ipynb</code>)?
 <ul>
 <li><code>.py</code>: For almost everything.
 <ul>
