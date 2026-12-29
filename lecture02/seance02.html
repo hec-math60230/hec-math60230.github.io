@@ -207,7 +207,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Séance 2&nbsp;: Code fiable et outils d’IA</h1>
-  <p class="subtitle">MATH60230 - Finance empirique</p>
+  <p class="subtitle">MATH60230 - Méthodologie de la finance empirique</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -352,7 +352,7 @@ Vincent Grégoire
 <section id="exceptions" class="slide level2">
 <h2>Exceptions</h2>
 <p>Les exceptions en python se produisent lorsqu’il y a une erreur lors de l’exécution du code :</p>
-<div id="aeab9b40" class="cell" data-execution_count="1">
+<div id="65d202ab" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="bu">print</span>(<span class="dv">5</span> <span class="op">/</span> <span class="dv">0</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -369,7 +369,7 @@ Vincent Grégoire
 <section id="exceptions-2" class="slide level2">
 <h2>Exceptions (2)</h2>
 <p>Vous pouvez lever (<code>raise</code>) vos propres exceptions pour signaler les erreurs que vous détectez dans votre code :</p>
-<div id="ad61383f" class="cell" data-execution_count="2">
+<div id="f3f709e7" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a>error <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb4-2"><a href="" aria-label="2"></a><span class="cf">if</span> error:</span>
 <span id="cb4-3"><a href="" aria-label="3"></a>    <span class="cf">raise</span> <span class="pp">Exception</span>(<span class="st">"Il y avait une erreur"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
@@ -390,7 +390,7 @@ Vincent Grégoire
 <section id="exceptions-3" class="slide level2">
 <h2>Exceptions (3)</h2>
 <p>Parfois, il est utile d’attraper et de gérer les exceptions :</p>
-<div id="d873bbb2" class="cell" data-execution_count="3">
+<div id="3be11108" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a>x <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb5-2"><a href="" aria-label="2"></a><span class="cf">try</span>:</span>
 <span id="cb5-3"><a href="" aria-label="3"></a>    a <span class="op">=</span> <span class="dv">5</span> <span class="op">/</span> x</span>
@@ -417,7 +417,7 @@ Tout va bien !</code></pre>
 <section id="exceptions-5" class="slide level2">
 <h2>Exceptions (5)</h2>
 <p>Il est préférable d’être aussi spécifique que possible lors de la capture des exceptions :</p>
-<div id="1aa39520" class="cell" data-execution_count="4">
+<div id="5eb05b4b" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-label="1"></a>x <span class="op">=</span> <span class="dv">0</span></span>
 <span id="cb7-2"><a href="" aria-label="2"></a><span class="cf">try</span>:</span>
 <span id="cb7-3"><a href="" aria-label="3"></a>    a <span class="op">=</span> <span class="dv">5</span> <span class="op">/</span> x</span>
