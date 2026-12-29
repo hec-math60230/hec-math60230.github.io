@@ -210,7 +210,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Séance 4&nbsp;: Opérations vectorisées et jointures</h1>
-  <p class="subtitle">MATH60230 - Finance empirique</p>
+  <p class="subtitle">MATH60230 - Méthodologie de la finance empirique</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -242,7 +242,7 @@ Vincent Grégoire
 <ul>
 <li>Nous pouvons considérer un vecteur comme une colonne unique d’un Dataframe pandas</li>
 </ul>
-<div id="dc81555b" class="cell" data-execution_count="1">
+<div id="41f98a5c" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-label="1"></a><span class="im">from</span> pandas <span class="im">import</span> DataFrame</span>
 <span id="cb1-2"><a href="" aria-label="2"></a>df <span class="op">=</span> DataFrame({</span>
 <span id="cb1-3"><a href="" aria-label="3"></a>    <span class="st">'vecA'</span>:[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">3</span>], </span>
@@ -264,7 +264,7 @@ Vincent Grégoire
 </section>
 <section id="exemple-vecteurs" class="slide level2">
 <h2>Exemple (vecteurs)</h2>
-<div id="82179b90" class="cell" data-execution_count="2">
+<div id="1261ad36" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="" aria-label="1"></a>df[<span class="st">'vecA'</span>] <span class="op">+</span> df[<span class="st">'vecB'</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>row1    5
@@ -273,7 +273,7 @@ row3    9
 dtype: int64</code></pre>
 </div>
 </div>
-<div id="284f2020" class="cell" data-execution_count="3">
+<div id="dae989ce" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a><span class="dv">2</span><span class="op">*</span>df[<span class="st">'vecA'</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>row1    2
@@ -282,7 +282,7 @@ row3    6
 Name: vecA, dtype: int64</code></pre>
 </div>
 </div>
-<div id="d9b2e106" class="cell" data-execution_count="4">
+<div id="71cfb31b" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="" aria-label="1"></a>df[<span class="st">'vecA'</span>].mean()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>np.float64(2.0)</code></pre>
@@ -294,7 +294,7 @@ Name: vecA, dtype: int64</code></pre>
 <ul>
 <li>Nous pouvons considérer une matrice comme deux colonnes d’un Dataframe pandas.</li>
 </ul>
-<div id="2f5bcfe3" class="cell" data-execution_count="5">
+<div id="039020ee" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="" aria-label="1"></a><span class="bu">print</span>(df)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      vecA  vecB
@@ -306,7 +306,7 @@ row3     3     6</code></pre>
 <ul>
 <li>Calcul des moyennes par colonnes:</li>
 </ul>
-<div id="46e79880" class="cell" data-execution_count="6">
+<div id="09004bab" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="" aria-label="1"></a>df.mean(axis<span class="op">=</span><span class="dv">0</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>vecA    2.0
@@ -320,7 +320,7 @@ dtype: float64</code></pre>
 <ul>
 <li>Calcul des moyennes par rangées:</li>
 </ul>
-<div id="ebc10a1e" class="cell" data-execution_count="7">
+<div id="acf091ac" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="" aria-label="1"></a>df.mean(axis<span class="op">=</span><span class="dv">1</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>row1    2.5
@@ -332,7 +332,7 @@ dtype: float64</code></pre>
 <ul>
 <li>En considérant le vecteur A et le vecteur B empilés comme une matrice, nous pouvons également transposer la matrice:</li>
 </ul>
-<div id="ae31dae9" class="cell" data-execution_count="8">
+<div id="616095ba" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="" aria-label="1"></a>df.T</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="8">
 <div>

@@ -242,7 +242,7 @@
 
 <section id="title-slide" class="quarto-title-block center">
   <h1 class="title">Séance 11&nbsp;: Rééchantillonnage et réplication</h1>
-  <p class="subtitle">MATH60230 - Finance empirique</p>
+  <p class="subtitle">MATH60230 - Méthodologie de la finance empirique</p>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
@@ -433,7 +433,7 @@ Vincent Grégoire
 
 </div>
 <p>Considérons un petit échantillon (<span class="math inline">n = 30</span>) où nous estimons <span class="math inline">Y = \alpha + \beta X + \varepsilon</span>.</p>
-<div id="19353a6d" class="cell" data-execution_count="1">
+<div id="74c1173f" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="" aria-label="2"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
 <span id="cb1-3"><a href="" aria-label="3"></a></span>
@@ -456,7 +456,7 @@ p-value asymptotique (H₀: β=0) : 0.0154</code></pre>
 </section>
 <section id="exemple-intervalle-de-confiance-bootstrap" class="slide level2">
 <h2>Exemple : intervalle de confiance bootstrap</h2>
-<div id="e18ec299" class="cell" data-execution_count="2">
+<div id="a160b870" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a>B <span class="op">=</span> <span class="dv">10_000</span></span>
 <span id="cb3-2"><a href="" aria-label="2"></a>boot_betas <span class="op">=</span> np.empty(B)</span>
 <span id="cb3-3"><a href="" aria-label="3"></a></span>
@@ -477,7 +477,7 @@ p-value bootstrap (H₀: β=0) : 0.0132</code></pre>
 </section>
 <section id="exemple-inférence-par-randomisation" class="slide level2">
 <h2>Exemple : inférence par randomisation</h2>
-<div id="b991d2eb" class="cell" data-execution_count="3">
+<div id="4abb5bca" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a>N_shuffles <span class="op">=</span> <span class="dv">10_000</span></span>
 <span id="cb5-2"><a href="" aria-label="2"></a>shuffle_betas <span class="op">=</span> np.empty(N_shuffles)</span>
 <span id="cb5-3"><a href="" aria-label="3"></a></span>
@@ -500,7 +500,7 @@ p-value bootstrap (H₀: β=0) : 0.0132</code></pre>
 </section>
 <section id="exemple-comparaison-des-distributions" class="slide level2">
 <h2>Exemple : comparaison des distributions</h2>
-<div id="7c927ada" class="cell" data-execution_count="4">
+<div id="12c49b38" class="cell" data-execution_count="4">
 <div class="cell-output cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure>
