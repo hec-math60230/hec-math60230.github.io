@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>18&nbsp; Tables for Research – Empirical Finance</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -65,6 +59,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -94,14 +89,15 @@ div.csl-indent {
 <link href="../../data-analysis/visualization/index.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-2a1a1914d861ccdc16544b75d36f383a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-a074a9bc3144aa89f5d2a8631a82ff09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -136,7 +132,7 @@ div.csl-indent {
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -442,7 +438,7 @@ window.Quarto = {
 <section id="basic-summary-statistics-with-pandas" class="level3" data-number="18.2.1">
 <h3 data-number="18.2.1" class="anchored" data-anchor-id="basic-summary-statistics-with-pandas"><span class="header-section-number">18.2.1</span> Basic summary statistics with pandas</h3>
 <p>The simplest way to generate summary statistics is using pandas’ built-in <code>describe()</code> method. Let’s start with a sample dataset of stock returns:</p>
-<div id="67da4879" class="cell" data-execution_count="1">
+<div id="a2c14b22" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -539,7 +535,7 @@ window.Quarto = {
 </div>
 </div>
 <p>Now generate basic summary statistics:</p>
-<div id="c557edfc" class="cell" data-execution_count="2">
+<div id="fc871e09" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic descriptive statistics</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>summary <span class="op">=</span> df.describe()</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -634,7 +630,7 @@ window.Quarto = {
 <section id="customizing-summary-statistics" class="level3" data-number="18.2.2">
 <h3 data-number="18.2.2" class="anchored" data-anchor-id="customizing-summary-statistics"><span class="header-section-number">18.2.2</span> Customizing summary statistics</h3>
 <p>Let’s create a more informative summary statistics table tailored for financial returns:</p>
-<div id="0b0afd93" class="cell" data-execution_count="3">
+<div id="2bdf4816" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> create_summary_stats(df):</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Create customized summary statistics for financial returns.</span></span>
@@ -742,7 +738,7 @@ window.Quarto = {
 <section id="formatting-numbers-for-presentation" class="level3" data-number="18.2.3">
 <h3 data-number="18.2.3" class="anchored" data-anchor-id="formatting-numbers-for-presentation"><span class="header-section-number">18.2.3</span> Formatting numbers for presentation</h3>
 <p>Raw statistics often have too many decimal places for presentation. Let’s format the table appropriately:</p>
-<div id="725eb378" class="cell" data-execution_count="4">
+<div id="b3011f11" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> format_summary_stats(stats_df):</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co">    Format summary statistics for presentation.</span></span>
@@ -872,7 +868,7 @@ window.Quarto = {
 <section id="panel-data-summary-statistics" class="level3" data-number="18.2.4">
 <h3 data-number="18.2.4" class="anchored" data-anchor-id="panel-data-summary-statistics"><span class="header-section-number">18.2.4</span> Panel data summary statistics</h3>
 <p>When working with panel data (multiple entities observed over time), you often want to present both cross-sectional and time-series dimensions. Panel datasets contain variation across firms and over time, and summary statistics should help readers understand both sources of variation. A common approach is to compute time-series averages for each firm and then report statistics on the distribution of these averages across firms. Similarly, you can compute cross-sectional averages for each time period and examine their time-series properties.</p>
-<div id="04da56e4" class="cell" data-execution_count="5">
+<div id="556cbcb2" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create panel data: returns for 10 firms over 60 months</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">123</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>n_firms <span class="op">=</span> <span class="dv">10</span></span>
@@ -951,7 +947,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<div id="2727f772" class="cell" data-execution_count="6">
+<div id="b2093e42" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Time-series statistics: compute cross-sectional mean for each period, then summarize</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>time_series <span class="op">=</span> panel_df.groupby(<span class="st">'period'</span>)[[<span class="st">'returns'</span>, <span class="st">'market_cap'</span>, <span class="st">'book_to_market'</span>]].mean()</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>ts_stats <span class="op">=</span> time_series.describe().T</span>
@@ -1016,7 +1012,7 @@ window.Quarto = {
 <section id="comparing-groups-in-summary-statistics" class="level3" data-number="18.2.5">
 <h3 data-number="18.2.5" class="anchored" data-anchor-id="comparing-groups-in-summary-statistics"><span class="header-section-number">18.2.5</span> Comparing groups in summary statistics</h3>
 <p>Research papers often compare statistics across different groups, such as treated versus control units or large versus small firms. These comparison tables help readers quickly assess whether observable characteristics differ systematically between groups. In treatment effect studies, balance tables show whether treatment and control groups are similar on key covariates. In asset pricing, portfolio sorts compare characteristics across firms sorted by variables like size or value.</p>
-<div id="16f512ab" class="cell" data-execution_count="7">
+<div id="7eb78a7b" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Add a grouping variable based on median market cap</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>median_cap <span class="op">=</span> panel_df[<span class="st">'market_cap'</span>].median()</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>panel_df[<span class="st">'size_group'</span>] <span class="op">=</span> np.where(panel_df[<span class="st">'market_cap'</span>] <span class="op">&gt;=</span> median_cap, <span class="st">'Large'</span>, <span class="st">'Small'</span>)</span>
@@ -1098,7 +1094,7 @@ window.Quarto = {
 <section id="adding-statistical-tests-to-summary-tables" class="level3" data-number="18.2.6">
 <h3 data-number="18.2.6" class="anchored" data-anchor-id="adding-statistical-tests-to-summary-tables"><span class="header-section-number">18.2.6</span> Adding statistical tests to summary tables</h3>
 <p>When comparing groups, you often want to test whether differences are statistically significant. Including formal hypothesis tests alongside summary statistics strengthens your analysis by quantifying the uncertainty around observed differences. A common approach is to report the difference in means along with a t-statistic and p-value, allowing readers to assess both the magnitude and statistical reliability of the difference.</p>
-<div id="904f05ef" class="cell" data-execution_count="8">
+<div id="5c9b1c8f" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy <span class="im">import</span> stats <span class="im">as</span> scipy_stats</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> add_difference_test(df, group_col, value_cols):</span>
@@ -1215,7 +1211,7 @@ window.Quarto = {
 <h3 data-number="18.3.1" class="anchored" data-anchor-id="estimating-the-models"><span class="header-section-number">18.3.1</span> Estimating the models</h3>
 <p>To make this concrete, we estimate two market-model regressions on the monthly returns created at the start of the chapter. Each regression relates one stock’s return to the return on an equal-weighted portfolio of the five stocks, which stands in for the market:</p>
 <p><span class="math display">\[r_{i,t} = \alpha_i + \beta_i r_{m,t} + \varepsilon_{i,t}\]</span></p>
-<div id="86181f5f" class="cell" data-execution_count="9">
+<div id="abbcf0aa" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-9"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-9-1"><a href="#annotated-cell-9-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
 <span id="annotated-cell-9-2"><a href="#annotated-cell-9-2" aria-hidden="true" tabindex="-1"></a></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-9" data-target-annotation="1">1</button><span id="annotated-cell-9-3" class="code-annotation-target"><a href="#annotated-cell-9-3" aria-hidden="true" tabindex="-1"></a>market <span class="op">=</span> df.mean(axis<span class="op">=</span><span class="dv">1</span>)</span>
@@ -1251,7 +1247,7 @@ Market         1.4060      0.266      5.278      0.000       0.873       1.939
 <section id="writing-your-own-regression-table" class="level3" data-number="18.3.2">
 <h3 data-number="18.3.2" class="anchored" data-anchor-id="writing-your-own-regression-table"><span class="header-section-number">18.3.2</span> Writing your own regression table</h3>
 <p>The statsmodels summary output is convenient for checking your work, but it is far too verbose for a paper. The function below extracts what a journal table needs—coefficients, standard errors in parentheses, significance stars, and a few model statistics—and assembles it into a DataFrame with one column per specification:</p>
-<div id="b1772f11" class="cell" data-execution_count="10">
+<div id="ba6c561a" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-10-1"><a href="#annotated-cell-10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> significance_stars(p_value):</span>
 <span id="annotated-cell-10-2"><a href="#annotated-cell-10-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Return significance stars following the finance convention."""</span></span>
 <span id="annotated-cell-10-3"><a href="#annotated-cell-10-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> p_value <span class="op">&lt;</span> <span class="fl">0.01</span>:</span>
@@ -1408,7 +1404,7 @@ Market         1.4060      0.266      5.278      0.000       0.873       1.939
 <section id="converting-pandas-dataframes-to-latex" class="level3" data-number="18.4.2">
 <h3 data-number="18.4.2" class="anchored" data-anchor-id="converting-pandas-dataframes-to-latex"><span class="header-section-number">18.4.2</span> Converting pandas DataFrames to LaTeX</h3>
 <p>pandas provides built-in LaTeX export functionality:</p>
-<div id="31e5931b" class="cell" data-execution_count="11">
+<div id="2fd1efbc" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Basic LaTeX export</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>latex_output <span class="op">=</span> formatted_stats.to_latex(</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>    index<span class="op">=</span><span class="va">True</span>,</span>
@@ -1462,7 +1458,7 @@ META &amp; -0.0034 &amp; 0.0653 &amp; -0.208 &amp; 0.128 &amp; -0.3151 &amp; 0.5
 <section id="exporting-regression-tables-with-stargazer" class="level3" data-number="18.4.3">
 <h3 data-number="18.4.3" class="anchored" data-anchor-id="exporting-regression-tables-with-stargazer"><span class="header-section-number">18.4.3</span> Exporting regression tables with stargazer</h3>
 <p><code>to_latex()</code> works well for tables you have already formatted yourself, but regression tables have enough recurring structure—stacked standard errors, significance stars, a block of model statistics, a note at the bottom—that it is worth letting a package handle it. <code>stargazer</code> takes a list of fitted statsmodels results and produces either HTML or LaTeX:</p>
-<div id="aec674ca" class="cell" data-execution_count="12">
+<div id="5ac409a3" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-13"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-13-1"><a href="#annotated-cell-13-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> stargazer.stargazer <span class="im">import</span> Stargazer</span>
 <span id="annotated-cell-13-2"><a href="#annotated-cell-13-2" aria-hidden="true" tabindex="-1"></a></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="1">1</button><span id="annotated-cell-13-3" class="code-annotation-target"><a href="#annotated-cell-13-3" aria-hidden="true" tabindex="-1"></a>star_table <span class="op">=</span> Stargazer([capm_aapl, capm_msft])</span>
@@ -1533,7 +1529,7 @@ META &amp; -0.0034 &amp; 0.0653 &amp; -0.208 &amp; 0.128 &amp; -0.3151 &amp; 0.5
 <section id="saving-tables-to-files" class="level3" data-number="18.4.4">
 <h3 data-number="18.4.4" class="anchored" data-anchor-id="saving-tables-to-files"><span class="header-section-number">18.4.4</span> Saving tables to files</h3>
 <p>In practice, you’ll want to save your LaTeX tables to files for inclusion in your paper. Writing the LaTeX string to a <code>.tex</code> file takes a single call, and <code>pathlib</code> makes it easy to create the output directory if it does not exist yet:</p>
-<div id="bf07daed" class="cell" data-execution_count="13">
+<div id="75e75a33" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-14"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-14-1"><a href="#annotated-cell-14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> tempfile</span>
 <span id="annotated-cell-14-2"><a href="#annotated-cell-14-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="annotated-cell-14-3"><a href="#annotated-cell-14-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1583,9 +1579,9 @@ META &amp; -0.0034 &amp; 0.0653 &amp; -0.208 &amp; 0.128 &amp; -0.3151 &amp; 0.5
 </div>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
 <div id="ref-cochrane2005writing" class="csl-entry" role="listitem">
-Cochrane, John H. 2005. <em>Writing Tips for Ph.d. Students</em>.
+Cochrane, John H. 2005. <span>“Writing Tips for Ph.d. Students.”</span>
 </div>
 </div>
 </section>

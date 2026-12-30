@@ -6,11 +6,11 @@
 <script src="lecture01_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="lecture01_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="lecture01_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="lecture01_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="lecture01_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="lecture01_files/libs/quarto-contrib/iconify-2.1.0/iconify-icon.min.js"></script>
 <link href="lecture01_files/libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="lecture01_files/libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.19">
+  <meta name="generator" content="quarto-1.8.27">
 
   <meta name="author" content="Vincent Grégoire">
   <title>Lecture 1: Introduction to python</title>
@@ -20,16 +20,10 @@
   <link rel="stylesheet" href="lecture01_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="lecture01_files/libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -37,8 +31,74 @@
       margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
       vertical-align: middle;
     }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="lecture01_files/libs/revealjs/dist/theme/quarto-c1ca8b9d746275e3d0b0d015dc4fd638.css">
+  <link rel="stylesheet" href="lecture01_files/libs/revealjs/dist/theme/quarto-a4185c6a1093a9686dd8393566cb05bb.css">
   <link href="lecture01_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="lecture01_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="lecture01_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -149,7 +209,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Vincent Grégoire
+Vincent Grégoire 
 </div>
 <div class="quarto-title-author-email">
 <a href="mailto:vincent.gregoire@hec.ca">vincent.gregoire@hec.ca</a>
@@ -221,7 +281,7 @@ Vincent Grégoire
 <ul>
 <li>Introduction and course outline.</li>
 <li>Introduction to python.</li>
-<li>Introduction to GitHub and GitHub Classroom.</li>
+<li>Introduction to GitHub and Classroom 50.</li>
 <li>Assignment 1</li>
 </ul>
 </div>
@@ -274,8 +334,8 @@ Vincent Grégoire
 <p><img data-src="assets/ruppert_matt_book.jpg" height="400"></p>
 </div></div>
 </section>
-<section id="ressources" class="slide level2">
-<h2>Ressources</h2>
+<section id="resources" class="slide level2">
+<h2>Resources</h2>
 <div style="height: 2em;">
 
 </div>
@@ -304,7 +364,7 @@ Vincent Grégoire
 <li>You need it for the MSc in Finance</li>
 </ul>
 <aside><ol class="aside-footnotes"><li id="fn1"><p>not absolutely necessary, but it helps</p></li></ol></aside></section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792064657669636f6e20707974686f6e203e7d7d-why-python" class="slide level2">
+<section id="why-python" class="slide level2">
 <h2><iconify-icon role="img" inline="" icon="devicon:python" aria-label="Icon python from devicon Iconify.design set." title="Icon python from devicon Iconify.design set."></iconify-icon> Why python?</h2>
 <ul>
 <li>General purpose programming language
@@ -340,12 +400,12 @@ Vincent Grégoire
 </ul>
 </div>
 </section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792069636f6e2d7061726b2d6f75746c696e6520696e7374616c6c3e7d7d-installing-python" class="slide level2">
+<section id="installing-python" class="slide level2">
 <h2><iconify-icon role="img" inline="" icon="icon-park-outline:install" aria-label="Icon install from icon-park-outline Iconify.design set." title="Icon install from icon-park-outline Iconify.design set."></iconify-icon> Installing python</h2>
 <p>To use <a href="https://www.python.org">python</a>, you need:</p>
 <ul>
 <li>The python interpreter: to execute your code</li>
-<li>A package manager to manage librairies</li>
+<li>A package manager to manage libraries</li>
 <li>An editor</li>
 </ul>
 <div class="fragment">
@@ -363,13 +423,13 @@ Vincent Grégoire
 <li>Package manager for python
 <ul>
 <li>Installs and manages python</li>
-<li>Installs and manages third-party librairies</li>
+<li>Installs and manages third-party libraries</li>
 </ul></li>
 </ul>
 </div><div class="column" style="width:50%;">
-<h4 id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679207673636f64652d69636f6e732066696c652d747970652d7673636f6465203e7d7d-visual-studio-code"><iconify-icon role="img" inline="" icon="vscode-icons:file-type-vscode" aria-label="Icon file-type-vscode from vscode-icons Iconify.design set." title="Icon file-type-vscode from vscode-icons Iconify.design set."></iconify-icon> <a href="https://code.visualstudio.com/">Visual Studio Code</a></h4>
+<h4 id="visual-studio-code"><iconify-icon role="img" inline="" icon="vscode-icons:file-type-vscode" aria-label="Icon file-type-vscode from vscode-icons Iconify.design set." title="Icon file-type-vscode from vscode-icons Iconify.design set."></iconify-icon> <a href="https://code.visualstudio.com/">Visual Studio Code</a></h4>
 <ul>
-<li>One of the most popular editor</li>
+<li>One of the most popular editors</li>
 <li>Free, by Microsoft, <em>open-core</em></li>
 <li>Extensible and customizable</li>
 <li>Cross-platform</li>
@@ -382,19 +442,19 @@ Vincent Grégoire
 <div style="height: 1em;">
 
 </div>
-<h3 id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206272616e6473206769742d616c74203e7d7d-git"><i class="fa-brands fa-git-alt" aria-label="git-alt"></i> <a href="https://git-scm.com/">git</a></h3>
+<h3 id="git"><i class="fa-brands fa-git-alt" aria-label="git-alt"></i> <a href="https://git-scm.com/">git</a></h3>
 <ul>
 <li>A free and open source <em>distributed version control system</em>.</li>
-<li>You can think of git as adding “track changes” to your code, better.</li>
+<li>You can think of git as adding “track changes” to your code, only better.</li>
 </ul>
 <div class="fragment">
 <div style="height: 1em;">
 
 </div>
-<h3 id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206272616e647320676974687562203e7d7d-github"><i class="fa-brands fa-github" aria-label="github"></i> <a href="https://github.com/">GitHub</a></h3>
+<h3 id="github"><i class="fa-brands fa-github" aria-label="github"></i> <a href="https://github.com/">GitHub</a></h3>
 <ul>
-<li>A hosted solution for git, plus more, owned by Microsoft.</li>
-<li>We will use <em>GitHub Classroom</em> for assignments.</li>
+<li>A hosted solution for git, and more, owned by Microsoft.</li>
+<li>We will use <a href="https://classroom50.org">Classroom 50</a> for assignments.</li>
 <li>We will use <a href="https://github.com/features/copilot">GitHub Copilot</a> for AI coding assistance.</li>
 </ul>
 <p>You need to create a free account at <a href="https://www.github.com">github.com</a> and <a href="https://education.github.com/pack">apply for the Student Developer Pack</a>.</p>
@@ -410,7 +470,7 @@ Vincent Grégoire
 </ul>
 </div>
 </section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c20666120636c6f7564203e7d7d-in-the-cloud" class="slide level2">
+<section id="in-the-cloud" class="slide level2">
 <h2><i class="fa-solid fa-cloud" aria-label="cloud"></i> In the cloud</h2>
 <div style="height: 2em;">
 
@@ -421,7 +481,7 @@ Vincent Grégoire
 <li>This is a good alternative solution if you can’t get python running on your computer, or if you only have a tablet.</li>
 </ul>
 <aside><ol class="aside-footnotes"><li id="fn3"><p>There are many other services for running python online. All assignments have been setup and tested for GH Codespaces.</p></li></ol></aside></section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206c696e6b203e7d7d-online-resources" class="slide level2">
+<section id="online-resources" class="slide level2">
 <h2><i class="fa-solid fa-link" aria-label="link"></i> Online resources</h2>
 <div style="height: 2em;">
 
@@ -435,7 +495,7 @@ Vincent Grégoire
 <li>Google / DuckDuckGo / Bing</li>
 </ul>
 </section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c206661206272616e6473206d61726b646f776e203e7d7d-markdown" class="slide level2">
+<section id="markdown" class="slide level2">
 <h2><i class="fa-brands fa-markdown" aria-label="markdown"></i> Markdown</h2>
 <div style="height: 2em;">
 
@@ -453,16 +513,35 @@ Vincent Grégoire
 </section>
 <section id="lets-get-started" class="slide level2">
 <h2>▶️ Let’s get started!</h2>
-<div style="height: 2em;">
-
-</div>
 <div style="font-size:48px;">
 <p>Now, let’s try some <iconify-icon role="img" inline="" icon="devicon:python" aria-label="Icon python from devicon Iconify.design set." title="Icon python from devicon Iconify.design set."></iconify-icon> python!</p>
 </div>
-<div style="height: 2em;">
+<ol type="1">
+<li>We make sure python works on <strong>everybody’s</strong> computer, here in class.</li>
+<li>We show you how to submit an assignment. This is important: every assignment is handed in this way.</li>
+</ol>
+<div style="height: 1em;">
 
 </div>
-<h3 id="for-next-class">For next class</h3>
+<p>Open a terminal and type:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode numberSource sh number-lines code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href=""></a><span class="ex">uv</span> run <span class="at">--python</span> 3.14 python <span class="at">--version</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>You should see something like <code>Python 3.14.2</code>.</p>
+</section>
+<section id="check-your-work-then-submit" class="slide level2">
+<h2><i class="fa-solid fa-circle-check" aria-label="circle-check"></i> Check your work, then submit</h2>
+<p>First, send your GitHub username on ZoneCours and accept the invitation to the course organization.</p>
+<ol type="1">
+<li><strong>Accept</strong> the assignment on <a href="https://classroom50.org">Classroom 50</a>, clone it with GitHub Desktop and open it in VS Code.</li>
+<li><strong>Set up</strong> the environment with <code>uv sync</code>.</li>
+<li><strong>Write</strong> your code in the <code>questionX.py</code> files.</li>
+<li><strong>Check</strong> it with <code>uv run pytest</code> or the Testing panel. A failed test shows what your function returned and what was expected.</li>
+<li><strong>Submit</strong>: commit, then “Sync Changes”.</li>
+<li><strong>Read your score</strong> in the Release on your repository, a minute or two later.</li>
+</ol>
+<p>Full instructions are on the <a href="https://hec-math60230.github.io/setup/en/">assignment setup page</a>.</p>
+</section>
+<section id="for-next-class" class="slide level2">
+<h2>For next class</h2>
 <ul>
 <li>Get started on assignment 1</li>
 <li>Finish reading of course notes <em>Part 1 - Python</em>
@@ -470,6 +549,36 @@ Vincent Grégoire
 <li>Chapters “Logging and Configuration” and “Stay Safe with Devcontainers” are optional</li>
 </ul></li>
 </ul>
+</section>
+<section id="assignment-results" class="slide level2">
+<h2>How did AI models do on our ten assignments?</h2>
+<p>We graded 26 questions with tests and four with a plotting rubric. Each was worth one point.</p>
+<div class="scoreboard">
+<div style="--ink:#0072ce">
+<div class="score-group">Commercial models / 30</div>
+<div class="score-row"><span>Claude Fable</span><i style="--score:27.0" aria-hidden="true"></i><b>27.0</b></div>
+<div class="score-row"><span>Claude Sonnet</span><i style="--score:26.9" aria-hidden="true"></i><b>26.9</b></div>
+<div class="score-row"><span>Gemini Neon</span><i style="--score:26.8" aria-hidden="true"></i><b>26.8</b></div>
+<div class="score-row"><span>Claude Opus</span><i style="--score:26.8" aria-hidden="true"></i><b>26.8</b></div>
+<div class="score-row"><span>Gemini Hydrogen</span><i style="--score:26.0" aria-hidden="true"></i><b>26.0</b></div>
+<div class="score-row"><span>GPT Sol</span><i style="--score:25.3" aria-hidden="true"></i><b>25.3</b></div>
+<div class="score-row"><span>GPT Astra</span><i style="--score:24.9" aria-hidden="true"></i><b>24.9</b></div>
+<div class="score-row"><span>Claude Haiku</span><i style="--score:23.8" aria-hidden="true"></i><b>23.8</b></div>
+<div class="score-row"><span>GPT Terra</span><i style="--score:23.3" aria-hidden="true"></i><b>23.3</b></div>
+<div class="score-row"><span>Gemini Carbon</span><i style="--score:21.0" aria-hidden="true"></i><b>21.0</b></div>
+<div class="score-row"><span>GPT Luna</span><i style="--score:18.0" aria-hidden="true"></i><b>18.0</b></div>
+</div>
+<div style="--ink:#007d79">
+<div class="score-group">Local models / 30</div>
+<div class="score-row"><span>Muse 30B</span><i style="--score:25.8" aria-hidden="true"></i><b>25.8</b></div>
+<div class="score-row"><span>Qwen 27B</span><i style="--score:22.7" aria-hidden="true"></i><b>22.7</b></div>
+<div class="score-row"><span>Gemma 26B</span><i style="--score:21.9" aria-hidden="true"></i><b>21.9</b></div>
+<div class="score-row"><span>Qwen 9B</span><i style="--score:16.8" aria-hidden="true"></i><b>16.8</b></div>
+<div class="score-row"><span>Gemma 12B</span><i style="--score:14.8" aria-hidden="true"></i><b>14.8</b></div>
+<div class="score-summary">Muse scored 25.8 out of 30, just 1.2 points behind the top scorer, Claude Fable.</div>
+</div>
+</div>
+<div class="score-note">Tools and time limits varied. Timeouts earned zero. Six models retried the first question of Assignment 5 after the resampling hint was corrected.</div>
 
 </section>
 

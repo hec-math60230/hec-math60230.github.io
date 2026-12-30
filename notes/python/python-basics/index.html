@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>2&nbsp; Python Syntax – Empirical Finance</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -75,14 +69,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../python/install/index.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-2a1a1914d861ccdc16544b75d36f383a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-a074a9bc3144aa89f5d2a8631a82ff09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -114,7 +109,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -541,20 +536,20 @@ Table&nbsp;2.1: Main data types in Python
 <section id="int" class="level4" data-number="2.2.1.1">
 <h4 data-number="2.2.1.1" class="anchored" data-anchor-id="int"><span class="header-section-number">2.2.1.1</span> <code>int</code></h4>
 <p><code>int</code> literals are written as positive and negative whole numbers.</p>
-<div id="81df022b" class="cell" data-execution_count="1">
+<div id="69263ec4" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="1">
 <pre><code>42</code></pre>
 </div>
 </div>
-<div id="77303f58" class="cell" data-execution_count="2">
+<div id="2eee9b23" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="op">-</span><span class="dv">99</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>-99</code></pre>
 </div>
 </div>
 <p>They can also include underscores to make them more readable.</p>
-<div id="b916ff37" class="cell" data-execution_count="3">
+<div id="bde4718c" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1_000_000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>1000000</code></pre>
@@ -564,21 +559,21 @@ Table&nbsp;2.1: Main data types in Python
 <section id="float" class="level4" data-number="2.2.1.2">
 <h4 data-number="2.2.1.2" class="anchored" data-anchor-id="float"><span class="header-section-number">2.2.1.2</span> <code>float</code></h4>
 <p><code>float</code> literals are written as decimal numbers.</p>
-<div id="f10dbd34" class="cell" data-execution_count="4">
+<div id="c8a7829c" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fl">2.25</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
 <pre><code>2.25</code></pre>
 </div>
 </div>
 <p>They can be written in scientific notation by using <code>e</code> to indicate the exponent.</p>
-<div id="f3f65a74" class="cell" data-execution_count="5">
+<div id="02d045b2" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fl">2.25e8</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
 <pre><code>225000000.0</code></pre>
 </div>
 </div>
 <p>To define a whole number literal as a <code>float</code> instead of an <code>int</code>, you can append a decimal point to the number.</p>
-<div id="120c7c03" class="cell" data-execution_count="6">
+<div id="5120408c" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fl">2.0</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="6">
 <pre><code>2.0</code></pre>
@@ -588,7 +583,7 @@ Table&nbsp;2.1: Main data types in Python
 <section id="complex" class="level4" data-number="2.2.1.3">
 <h4 data-number="2.2.1.3" class="anchored" data-anchor-id="complex"><span class="header-section-number">2.2.1.3</span> <code>complex</code></h4>
 <p>Complex numbers consist of a real part and an imaginary part, represented as <code>a + bj</code>.</p>
-<div id="a03c5973" class="cell" data-execution_count="7">
+<div id="054d8965" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fl">2.3</span> <span class="op">+</span> <span class="ot">4.5j</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
 <pre><code>(2.3+4.5j)</code></pre>
@@ -598,14 +593,14 @@ Table&nbsp;2.1: Main data types in Python
 <section id="none" class="level4" data-number="2.2.1.4">
 <h4 data-number="2.2.1.4" class="anchored" data-anchor-id="none"><span class="header-section-number">2.2.1.4</span> <code>None</code></h4>
 <p><code>None</code> is a special data type that represents the absence of a value or a null value. It is used to signify that a variable has not been assigned a value or that a function returns no value.</p>
-<div id="de111b76" class="cell" data-execution_count="8">
+<div id="f49e4a04" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="va">None</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="bool" class="level4" data-number="2.2.1.5">
 <h4 data-number="2.2.1.5" class="anchored" data-anchor-id="bool"><span class="header-section-number">2.2.1.5</span> <code>bool</code></h4>
 <p><code>bool</code> is a data type that represents the truth values of <code>True</code> and <code>False</code>. They are used in conditional statements, comparisons, and other logical operations.</p>
-<div id="79cbf47c" class="cell" data-execution_count="9">
+<div id="6d413930" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="va">True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="9">
 <pre><code>True</code></pre>
@@ -616,21 +611,21 @@ Table&nbsp;2.1: Main data types in Python
 <section id="str" class="level3" data-number="2.2.2">
 <h3 data-number="2.2.2" class="anchored" data-anchor-id="str"><span class="header-section-number">2.2.2</span> <code>str</code></h3>
 <p>Strings are sequences of characters. Strings literals are written by enclosing a sequence of characters in single or double quotes. Note that double quotes are preferred by the <a href="https://docs.astral.sh/ruff/">ruff formatter</a>, which is used in this book, but most Python environments will use single quotes by default when displaying strings.</p>
-<div id="67cb34d6" class="cell" data-execution_count="10">
+<div id="65437d95" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co">"USD"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="10">
 <pre><code>'USD'</code></pre>
 </div>
 </div>
 <p>Strings are sequences of Unicode characters, which means they can represent any character in any language, including emojis.</p>
-<div id="e9feb7f5" class="cell" data-execution_count="11">
+<div id="80c44f55" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co">"Bitcoin  🚀"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="11">
 <pre><code>'Bitcoin  🚀'</code></pre>
 </div>
 </div>
 <p>String literals can span multiple lines by enclosing them in triple quotes or triple double quotes. This is useful for writing multiline strings.</p>
-<div id="e588c99c" class="cell" data-execution_count="12">
+<div id="f1001541" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Multiline strings</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="co">"""GAFA is a group of companies:</span></span>
@@ -646,7 +641,7 @@ Table&nbsp;2.1: Main data types in Python
 </div>
 </div>
 <p>Multiline strings, or any strings with special characters, can be displayed using the <code>print</code> function.</p>
-<div id="f76994c9" class="cell" data-execution_count="13">
+<div id="b59ea0a3" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"""GAFA is a group of companies:</span></span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -672,7 +667,7 @@ Table&nbsp;2.1: Main data types in Python
 <section id="bytes" class="level3" data-number="2.2.3">
 <h3 data-number="2.2.3" class="anchored" data-anchor-id="bytes"><span class="header-section-number">2.2.3</span> <code>bytes</code></h3>
 <p><code>bytes</code> are sequences of integers in the range of 0-255. They are often used for representing binary data or encoding text. Bytes literals are written by prepending a string literal with <code>b</code>.</p>
-<div id="85a0da63" class="cell" data-execution_count="14">
+<div id="865aff26" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="st">b"Hello"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="14">
 <pre><code>b'Hello'</code></pre>
@@ -824,7 +819,7 @@ Table&nbsp;2.4: Variable naming conventions
 </div>
 <div class="callout-body-container callout-body">
 <p>Reserved keywords cannot be used as variable names. You can check the complete list of reserved keywords by running the following command in the Python console:</p>
-<div id="cf659002" class="cell" data-execution_count="15">
+<div id="1e4b7157" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="bu">help</span>(<span class="st">"keywords"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>
@@ -848,7 +843,7 @@ break               for                 not
 <section id="declaring-variables" class="level3" data-number="2.3.1">
 <h3 data-number="2.3.1" class="anchored" data-anchor-id="declaring-variables"><span class="header-section-number">2.3.1</span> Declaring variables</h3>
 <p>A simple way to think about variables is to consider them labels that you can use to refer to values. For example, you can create a variable <code>x</code> and assign it a value of <code>42</code> using the assignment operator (<code>=</code>). You can then use the variable <code>x</code> to refer to the value <code>42</code> in your code.</p>
-<div id="bf0c75b2" class="cell" data-execution_count="16">
+<div id="1ead39ae" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">42</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="16">
@@ -866,15 +861,15 @@ break               for                 not
 </div>
 <div class="callout-body-container callout-body">
 <p>In the previous example, we added <code>x</code> to the last line of the code to display the value of <code>x</code>. This is necessary in the interactive window and in Jupyer Notebooks, as they automatically display the result of the last line of the code. However, the assignment operator (<code>=</code>) does not return a value, so the value of <code>x</code> is not displayed without that last line.</p>
-<div id="e791d561" class="cell" data-execution_count="17">
+<div id="28607882" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Introduced in Python 3.8, the <code>:=</code> operator, also known as the walrus operator, allows you to assign a value to a variable and return that value in a single expression. For example, you can use the walrus operator to assign a value of <code>10</code> to a variable <code>z</code> and use that variable in the same expression, assigning the result to <code>y</code>.</p>
-<div id="6595fc67" class="cell" data-execution_count="18">
+<div id="497bad0c" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> (z <span class="op">:=</span> <span class="dv">10</span>) <span class="op">*</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Note, however, that the walrus operator cannot be used to assign a value to a variable without using it in an expression. For example, the following code will raise an error.</p>
-<div id="abfeb256" class="cell" data-execution_count="19">
+<div id="a1d40724" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">:=</span> <span class="dv">42</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -889,7 +884,7 @@ break               for                 not
 </div>
 </div>
 <p>You can reassign the value of a variable by assigning a new value to it. Once you reassign the value of a variable, the old value is lost. For example, you can reassign the value of <code>x</code> to <code>32</code> by running the following code.</p>
-<div id="5a67a977" class="cell" data-execution_count="20">
+<div id="935abbd1" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">32</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>x</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="20">
@@ -897,21 +892,21 @@ break               for                 not
 </div>
 </div>
 <p>You can perform operations on variables, just like you would on values. For example, you can add <code>10</code> to <code>x</code>.</p>
-<div id="08a2a0e0" class="cell" data-execution_count="21">
+<div id="401daed5" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">+</span> <span class="dv">10</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="21">
 <pre><code>42</code></pre>
 </div>
 </div>
 <p>You can assign the result of an operation to a new variable. For example, you can assign the result of <code>2 * 10</code> to a new variable <code>y</code>.</p>
-<div id="f9b4c4b9" class="cell" data-execution_count="22">
+<div id="c3c64ce9" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> x</span>
 <span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>y</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="22">
 <pre><code>64</code></pre>
 </div>
 </div>
-<div id="551b60a7" class="cell" data-execution_count="23">
+<div id="a67c950c" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>z <span class="op">=</span> x <span class="op">+</span> y</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>z</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="23">
@@ -919,7 +914,7 @@ break               for                 not
 </div>
 </div>
 <p>If you try to use a variable name that is invalid, Python will raise an error. For example, if you try to assign a variable <code>1ceo</code>, Python will raise an error because variable names cannot start with a number.</p>
-<div id="9ffc6db8" class="cell" data-execution_count="24">
+<div id="62c66457" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span><span class="er">ceo</span> <span class="op">=</span> <span class="dv">2</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -932,19 +927,19 @@ break               for                 not
 </div>
 </div>
 <p>You can, however, use Unicode characters in variable names. For example, you can use accents such as <code>é</code> in a variable name.</p>
-<div id="65251b04" class="cell" data-execution_count="25">
+<div id="86d2b66b" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>cote_de_crédit <span class="op">=</span> <span class="st">"AAA"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>A leading underscore in a variable name indicates that the variable is private, which means that it should not be accessed outside of the module or scope in which it is defined. For example, you can use a leading underscore in a variable name to indicate that the variable is private. This is a convention that is widely adopted by the Python community, but it is not enforced by Python.</p>
-<div id="018b6f54" class="cell" data-execution_count="26">
+<div id="e5810abe" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>_hidden <span class="op">=</span> <span class="dv">30_000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Another convention is to use all caps for constants. For example, you can use all caps to indicate that <code>INFLATION_TARGET</code> is a constant.</p>
-<div id="68e2e80c" class="cell" data-execution_count="27">
+<div id="03f860b7" class="cell" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>INFLATION_TARGET <span class="op">=</span> <span class="fl">0.02</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Python will raise an error if you attempt to use a variable that has not been declared. For instance, if you try to use the variable <code>inflation_target</code> instead of <code>INFLATION_TARGET</code>, Python will generate an error. It’s important to note that Python is case-sensitive, so variables must be referenced with the exact casing as their declaration.</p>
-<div id="14b2bb33" class="cell" data-execution_count="28">
+<div id="319d946e" class="cell" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>inflation_target</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -964,28 +959,28 @@ TODO: Change back to executable when Quarto 1.6 is released, which supports rend
 <section id="variable-types" class="level3" data-number="2.3.2">
 <h3 data-number="2.3.2" class="anchored" data-anchor-id="variable-types"><span class="header-section-number">2.3.2</span> Variable types</h3>
 <p>Python is a dynamically typed language, meaning you do not need to specify the variable type when you declare it. Instead, Python will automatically infer the type of a variable based on the value you assign to it. For example, if you assign an integer value to a variable, Python will infer that the variable is an integer. Similarly, if you assign a string value to a variable, Python will infer that the variable is a string. You can use the <code>type()</code> function to check the type of a variable. For example, you can check the type of <code>a</code> by running the following code.</p>
-<div id="4c7bf8df" class="cell" data-execution_count="29">
+<div id="7dcdc33d" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb48"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="fl">3.3</span></span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(a)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="29">
 <pre><code>float</code></pre>
 </div>
 </div>
-<div id="c9104277" class="cell" data-execution_count="30">
+<div id="b8c1a10a" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb50"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">2</span></span>
 <span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(b)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="30">
 <pre><code>int</code></pre>
 </div>
 </div>
-<div id="476bdba2" class="cell" data-execution_count="31">
+<div id="6c92817c" class="cell" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb52"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>market_open <span class="op">=</span> <span class="va">True</span></span>
 <span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(market_open)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="31">
 <pre><code>bool</code></pre>
 </div>
 </div>
-<div id="2ffdb767" class="cell" data-execution_count="32">
+<div id="b3f85598" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>currency <span class="op">=</span> <span class="st">"CAD"</span></span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(currency)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="32">
@@ -1021,35 +1016,35 @@ TODO: Change back to executable when Quarto 1.6 is released, which supports rend
 <section id="converting-between-types" class="level4" data-number="2.3.2.1">
 <h4 data-number="2.3.2.1" class="anchored" data-anchor-id="converting-between-types"><span class="header-section-number">2.3.2.1</span> Converting between types</h4>
 <p>You can convert a variable from one type to another using the built-in functions <code>float()</code>, <code>int()</code>, <code>str()</code>, and <code>bool()</code>. For example, you can convert the variable <code>x</code>, which is currently an <code>int</code>, to a <code>float</code> by running the following code.</p>
-<div id="86ee5342" class="cell" data-execution_count="33">
+<div id="3a85bfc7" class="cell" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="bu">float</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="33">
 <pre><code>32.0</code></pre>
 </div>
 </div>
 <p>The same way, you can convert the variable <code>a</code>, which is currently a <code>float</code>, to an <code>int</code> by running the following code. Note that the <code>int()</code> function does not round to the nearest integer: it truncates towards zero, simply dropping the decimals. So <code>int(3.3)</code> is <code>3</code>, but <code>int(-3.3)</code> is <code>-3</code>, not <code>-4</code>. This matters in finance, where negative values such as returns are routine. If you want to round down (towards minus infinity), use <code>math.floor()</code> instead, and if you want to round to the nearest integer, use <code>round()</code>.</p>
-<div id="c4e082ce" class="cell" data-execution_count="34">
+<div id="751e5455" class="cell" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb58"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="bu">int</span>(a)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="34">
 <pre><code>3</code></pre>
 </div>
 </div>
 <p>Similarly, you can convert the variable <code>x</code> to a string by running the following code.</p>
-<div id="7510b473" class="cell" data-execution_count="35">
+<div id="7d7c75a4" class="cell" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="bu">str</span>(x)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="35">
 <pre><code>'32'</code></pre>
 </div>
 </div>
 <p>You can convert a string to an integer or a float if the string contains a valid representation of a number. For example, you can convert the string <code>"42"</code> to an integer by running the following code.</p>
-<div id="1c475f5f" class="cell" data-execution_count="36">
+<div id="c7eb6ec3" class="cell" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="bu">int</span>(<span class="st">'42'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="36">
 <pre><code>42</code></pre>
 </div>
 </div>
 <p>However, you cannot convert a string that does not contain a valid representation of a number to an integer. For example, you cannot convert the string <code>"42.5"</code> to an integer.</p>
-<div id="37dd071b" class="cell" data-execution_count="37">
+<div id="0a804c00" class="cell" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb64"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a><span class="bu">int</span>(<span class="st">'42.5'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-error">
 <div class="ansi-escaped-output">
@@ -1066,32 +1061,32 @@ TODO: Change back to executable when Quarto 1.6 is released, which supports rend
 TODO: Change back to executable when Quarto 1.6 is released, which supports rendering error messages in PDF.
 -->
 <p>When converting to a boolean value, most values will be converted to <code>True</code>. The exceptions are the values Python considers “empty”: the numbers <code>0</code> and <code>0.0</code>, the empty string <code>""</code>, <code>None</code>, and empty collections such as <code>[]</code>, <code>{}</code>, <code>()</code>, and <code>set()</code>, which are all converted to <code>False</code>.</p>
-<div id="2de7c495" class="cell" data-execution_count="38">
+<div id="3be2163c" class="cell" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb65"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a><span class="bu">bool</span>(<span class="dv">0</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="38">
 <pre><code>False</code></pre>
 </div>
 </div>
-<div id="8f644873" class="cell" data-execution_count="39">
+<div id="fb0c5591" class="cell" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb67"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="bu">bool</span>(<span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="39">
 <pre><code>True</code></pre>
 </div>
 </div>
-<div id="4356080b" class="cell" data-execution_count="40">
+<div id="28df3795" class="cell" data-execution_count="40">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb69"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a><span class="bu">bool</span>(<span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="40">
 <pre><code>False</code></pre>
 </div>
 </div>
-<div id="e72a6750" class="cell" data-execution_count="41">
+<div id="9dbd8fdb" class="cell" data-execution_count="41">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb71"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb71-1"><a href="#cb71-1" aria-hidden="true" tabindex="-1"></a><span class="bu">bool</span>(<span class="st">"33"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="41">
 <pre><code>True</code></pre>
 </div>
 </div>
 <p>The <code>None</code> value is a special type in Python that represents the absence of a value. You can use the <code>None</code> value to initialize a variable without assigning it a value. For example, you can initialize a variable <code>problem</code> to <code>None</code> by running the following code.</p>
-<div id="28dde87c" class="cell" data-execution_count="42">
+<div id="da8d06f5" class="cell" data-execution_count="42">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb73"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb73-1"><a href="#cb73-1" aria-hidden="true" tabindex="-1"></a>problem <span class="op">=</span> <span class="va">None</span></span>
 <span id="cb73-2"><a href="#cb73-2" aria-hidden="true" tabindex="-1"></a><span class="bu">type</span>(problem)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="42">
@@ -1116,13 +1111,13 @@ TODO: Change back to executable when Quarto 1.6 is released, which supports rend
 <section id="writing-comments" class="level3" data-number="2.4.1">
 <h3 data-number="2.4.1" class="anchored" data-anchor-id="writing-comments"><span class="header-section-number">2.4.1</span> Writing comments</h3>
 <p>In Python, comments are created using the <code>#</code> symbol. Any text that follows the <code>#</code> symbol on the same line is ignored by the Python interpreter. Comments can be placed on a separate line or at the end of a line of code.:</p>
-<div id="5a993f44" class="cell" data-execution_count="43">
+<div id="eac94a6f" class="cell" data-execution_count="43">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb75"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="co"># This is a single-line comment</span></span>
 <span id="cb75-2"><a href="#cb75-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb75-3"><a href="#cb75-3" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="dv">150</span>  <span class="co"># This is an inline comment</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>You can also create multi-line comments by enclosing the text in triple quotes (<code>"""</code> or <code>'''</code>). Multi-line comments are often used to provide docstrings (documentation strings) for functions and classes. Docstrings are discussed in more detail in the <a href="../../python/code-quality/index.html">Code Quality</a> chapter. Note that these are not really comments: they are strings, and Python does evaluate them. Since the string is not assigned to a variable, it usually has no effect and is discarded, which is why it works like a comment in practice. There is one important exception: when a triple-quoted string is the very first statement of a module, function, or class, Python keeps it as that object’s docstring, available as <code>__doc__</code> and used by <code>help()</code>. That is exactly what makes docstrings useful.</p>
-<div id="ee95ab07" class="cell" data-execution_count="44">
+<div id="87849ecb" class="cell" data-execution_count="44">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb76"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="co">"""</span></span>
 <span id="cb76-2"><a href="#cb76-2" aria-hidden="true" tabindex="-1"></a><span class="co">This is a multi-line comment.</span></span>
 <span id="cb76-3"><a href="#cb76-3" aria-hidden="true" tabindex="-1"></a><span class="co">You can write your comments across multiple lines.</span></span>
@@ -1133,7 +1128,7 @@ TODO: Change back to executable when Quarto 1.6 is released, which supports rend
 </div>
 <p>The output above is a good illustration: because the string is the last expression of the cell, the interactive window displays its value, something a real comment would never do.</p>
 <p>Comments can occur alongside code to document its purpose or explain the logic.</p>
-<div id="13606f7a" class="cell" data-execution_count="45">
+<div id="c8feb06b" class="cell" data-execution_count="45">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb78"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb78-1"><a href="#cb78-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate compound interest</span></span>
 <span id="cb78-2"><a href="#cb78-2" aria-hidden="true" tabindex="-1"></a>principal <span class="op">=</span> <span class="dv">1000</span>  <span class="co"># Principal amount</span></span>
 <span id="cb78-3"><a href="#cb78-3" aria-hidden="true" tabindex="-1"></a>rate <span class="op">=</span> <span class="fl">0.05</span>  <span class="co"># Annual interest rate</span></span>
@@ -1259,7 +1254,7 @@ Table&nbsp;2.5: Basic Arithmetic Operations
 </div>
 </figure>
 </div>
-<div id="00403ffc" class="cell" data-execution_count="46">
+<div id="1f840018" class="cell" data-execution_count="46">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb80"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb80-1"><a href="#cb80-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> <span class="dv">5</span></span>
 <span id="cb80-2"><a href="#cb80-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> <span class="dv">3</span></span>
 <span id="cb80-3"><a href="#cb80-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1298,7 +1293,7 @@ Modulo: a % b = 2</code></pre>
 <section id="common-mathematical-functions" class="level3" data-number="2.5.2">
 <h3 data-number="2.5.2" class="anchored" data-anchor-id="common-mathematical-functions"><span class="header-section-number">2.5.2</span> Common mathematical functions</h3>
 <p>To round numbers, use the <code>round()</code> function. The <code>round()</code> function takes two arguments: the number to be rounded and the number of decimal places to round to. The number is rounded to the nearest integer if the second argument is omitted.</p>
-<div id="83ff86c2" class="cell" data-execution_count="47">
+<div id="7732e9bf" class="cell" data-execution_count="47">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb82"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb82-1"><a href="#cb82-1" aria-hidden="true" tabindex="-1"></a>rounded_num <span class="op">=</span> <span class="bu">round</span>(<span class="fl">5.67</span>, <span class="dv">1</span>)</span>
 <span id="cb82-2"><a href="#cb82-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb82-3"><a href="#cb82-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(rounded_num)</span>
@@ -1318,7 +1313,7 @@ Modulo: a % b = 2</code></pre>
 </div>
 <p>Some mathematical functions will require the use of the <a href="https://docs.python.org/3/library/math.html">math module</a> from the <a href="https://docs.python.org/3/library/">Python Standard Library</a>. The standard library is a collection of modules included with every Python installation. You can use the functions and types in these modules by importing them into your code using the <code>import</code> statement.</p>
 <p>For example, to calculate the square root of a number, you can use the <code>sqrt()</code> function from the <code>math</code> module:</p>
-<div id="75b5de0e" class="cell" data-execution_count="48">
+<div id="fea05b0f" class="cell" data-execution_count="48">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-41"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-41" data-target-annotation="1">1</button><span id="annotated-cell-41-1" class="code-annotation-target"><a href="#annotated-cell-41-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="annotated-cell-41-2"><a href="#annotated-cell-41-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="annotated-cell-41-3"><a href="#annotated-cell-41-3" aria-hidden="true" tabindex="-1"></a>math.sqrt(<span class="dv">25</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1335,7 +1330,7 @@ Modulo: a % b = 2</code></pre>
 </div>
 </div>
 <p>This is only one of the many functions in the <code>math</code> module. You can view the complete list of functions in the <a href="https://docs.python.org/3/library/math.html">module documentation</a>. The <code>math</code> module also contains constants like <code>pi</code> and <code>e</code>, which you can access using the dot notation.</p>
-<div id="34526f21" class="cell" data-execution_count="49">
+<div id="ab019038" class="cell" data-execution_count="49">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb85"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb85-1"><a href="#cb85-1" aria-hidden="true" tabindex="-1"></a>math.pi</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="49">
 <pre><code>3.141592653589793</code></pre>
@@ -1359,7 +1354,7 @@ Modulo: a % b = 2</code></pre>
 </div>
 </div>
 <p>The <code>random.seed()</code> function initializes the pseudo-random number generator. If you do not call this function, Python will automatically call it the first time you generate a random number. The <code>random.seed()</code> function takes an optional argument that can be used to set the seed value. This can be useful for debugging and testing, allowing you to generate the same sequence of random numbers every time. If you do not specify a seed, Python will use the system time as the seed value, so you will get a different sequence of random numbers every time.</p>
-<div id="b2184abf" class="cell" data-execution_count="50">
+<div id="972c2e0f" class="cell" data-execution_count="50">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-43"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-43-1"><a href="#annotated-cell-43-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
 <span id="annotated-cell-43-2"><a href="#annotated-cell-43-2" aria-hidden="true" tabindex="-1"></a></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-43" data-target-annotation="1">1</button><span id="annotated-cell-43-3" class="code-annotation-target"><a href="#annotated-cell-43-3" aria-hidden="true" tabindex="-1"></a>random.seed(<span class="dv">42</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1373,7 +1368,7 @@ Modulo: a % b = 2</code></pre>
 </div>
 </div>
 <p><code>random.random()</code> generates a random float in the interval <span class="math inline">\([0, 1)\)</span>, meaning that 0 can come up but 1 never does.</p>
-<div id="0aca0eee" class="cell" data-execution_count="51">
+<div id="3dd993ee" class="cell" data-execution_count="51">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb87"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb87-1"><a href="#cb87-1" aria-hidden="true" tabindex="-1"></a>rand_num <span class="op">=</span> random.random()</span>
 <span id="cb87-2"><a href="#cb87-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb87-3"><a href="#cb87-3" aria-hidden="true" tabindex="-1"></a>rand_num</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1382,7 +1377,7 @@ Modulo: a % b = 2</code></pre>
 </div>
 </div>
 <p><code>random.randint(a, b)</code> generates a random integer between <code>a</code> and <code>b</code> (inclusive).</p>
-<div id="9cee7847" class="cell" data-execution_count="52">
+<div id="485baea1" class="cell" data-execution_count="52">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb89"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb89-1"><a href="#cb89-1" aria-hidden="true" tabindex="-1"></a>rand_int <span class="op">=</span> random.randint(<span class="dv">1</span>, <span class="dv">10</span>)</span>
 <span id="cb89-2"><a href="#cb89-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb89-3"><a href="#cb89-3" aria-hidden="true" tabindex="-1"></a>rand_int</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1391,7 +1386,7 @@ Modulo: a % b = 2</code></pre>
 </div>
 </div>
 <p><code>random.uniform(a, b)</code> generates a random float between <code>a</code> and <code>b</code>, where both endpoints can come up (whether <code>b</code> itself is attainable depends on floating-point rounding).</p>
-<div id="50c2c930" class="cell" data-execution_count="53">
+<div id="73771b78" class="cell" data-execution_count="53">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb91"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb91-1"><a href="#cb91-1" aria-hidden="true" tabindex="-1"></a>rand_float <span class="op">=</span> random.uniform(<span class="dv">0</span>, <span class="dv">1</span>)</span>
 <span id="cb91-2"><a href="#cb91-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb91-3"><a href="#cb91-3" aria-hidden="true" tabindex="-1"></a>rand_float</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1400,7 +1395,7 @@ Modulo: a % b = 2</code></pre>
 </div>
 </div>
 <p><code>random.normalvariate(mu, sigma)</code> generates a random float from a normal distribution with mean <code>mu</code> and standard deviation <code>sigma</code>.</p>
-<div id="cf0c7423" class="cell" data-execution_count="54">
+<div id="b18c25ce" class="cell" data-execution_count="54">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb93"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb93-1"><a href="#cb93-1" aria-hidden="true" tabindex="-1"></a>rand_norm <span class="op">=</span> random.normalvariate(<span class="dv">0</span>, <span class="dv">1</span>)</span>
 <span id="cb93-2"><a href="#cb93-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb93-3"><a href="#cb93-3" aria-hidden="true" tabindex="-1"></a>rand_norm</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1413,14 +1408,14 @@ Modulo: a % b = 2</code></pre>
 <section id="floats-and-decimals" class="level3" data-number="2.5.4">
 <h3 data-number="2.5.4" class="anchored" data-anchor-id="floats-and-decimals"><span class="header-section-number">2.5.4</span> Floats and decimals</h3>
 <p>Because of the way computers store numbers, floating-point numbers are not exact. This can lead to unexpected results when performing arithmetic operations on floats.</p>
-<div id="6cc6aee7" class="cell" data-execution_count="55">
+<div id="466a127d" class="cell" data-execution_count="55">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb95"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb95-1"><a href="#cb95-1" aria-hidden="true" tabindex="-1"></a><span class="fl">2.33</span> <span class="op">+</span> <span class="fl">4.44</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="55">
 <pre><code>6.7700000000000005</code></pre>
 </div>
 </div>
 <p>To avoid this problem when exact results are needed, use the <code>Decimal</code> type from the <code>decimal</code> module to perform arithmetic operations on decimal numbers. You could import the module using <code>import decimal</code> but this would require you to prefix all the functions and types in the module with <code>decimal</code>. To avoid this, you can directly import the <code>Decimal</code> type from the <code>decimal</code> module using <code>from decimal import Decimal</code>.</p>
-<div id="9e978304" class="cell" data-execution_count="56">
+<div id="e0fd5182" class="cell" data-execution_count="56">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-49"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-49" data-target-annotation="1">1</button><span id="annotated-cell-49-1" class="code-annotation-target"><a href="#annotated-cell-49-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> decimal <span class="im">import</span> Decimal</span>
 <span id="annotated-cell-49-2"><a href="#annotated-cell-49-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="annotated-cell-49-3"><a href="#annotated-cell-49-3" aria-hidden="true" tabindex="-1"></a>Decimal(<span class="st">"2.33"</span>) <span class="op">+</span> Decimal(<span class="st">"4.44"</span>)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1456,7 +1451,7 @@ Modulo: a % b = 2</code></pre>
 <section id="present-value-formula" class="level4" data-number="2.5.5.1">
 <h4 data-number="2.5.5.1" class="anchored" data-anchor-id="present-value-formula"><span class="header-section-number">2.5.5.1</span> Calculating the present value of a future cash flow</h4>
 <p>The formula for calculating the present value of a future cash flow is: <span class="math display">\[ PV = \frac{FV_t}{(1 + r)^t}, \]</span> where <span class="math inline">\(FV_t\)</span> is the future value of the cash flow at time <span class="math inline">\(t\)</span>, <span class="math inline">\(r\)</span> is the discount rate, and <span class="math inline">\(t\)</span> is the number of periods.</p>
-<div id="8aa484b7" class="cell" data-execution_count="57">
+<div id="9be9b21b" class="cell" data-execution_count="57">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb98"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb98-1"><a href="#cb98-1" aria-hidden="true" tabindex="-1"></a>future_value <span class="op">=</span> <span class="dv">1000</span></span>
 <span id="cb98-2"><a href="#cb98-2" aria-hidden="true" tabindex="-1"></a>discount_rate <span class="op">=</span> <span class="fl">0.05</span></span>
 <span id="cb98-3"><a href="#cb98-3" aria-hidden="true" tabindex="-1"></a>periods <span class="op">=</span> <span class="dv">5</span></span>
@@ -1473,7 +1468,7 @@ Modulo: a % b = 2</code></pre>
 <h4 data-number="2.5.5.2" class="anchored" data-anchor-id="calculating-the-future-value-of-an-annuity"><span class="header-section-number">2.5.5.2</span> Calculating the future value of an annuity</h4>
 <p>The formula for calculating the future value of an annuity is: <span class="math display">\[ FV = PMT \frac{(1 + r)^t - 1}{r}, \]</span> where <span class="math inline">\(PMT\)</span> is the payment, <span class="math inline">\(r\)</span> is the interest rate, and <span class="math inline">\(t\)</span> is the number of periods.</p>
 <p>It can be written in Python as:</p>
-<div id="bc45905b" class="cell" data-execution_count="58">
+<div id="48fbb50b" class="cell" data-execution_count="58">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb100"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb100-1"><a href="#cb100-1" aria-hidden="true" tabindex="-1"></a>payment <span class="op">=</span> <span class="dv">100</span></span>
 <span id="cb100-2"><a href="#cb100-2" aria-hidden="true" tabindex="-1"></a>rate <span class="op">=</span> <span class="fl">0.05</span></span>
 <span id="cb100-3"><a href="#cb100-3" aria-hidden="true" tabindex="-1"></a>periods <span class="op">=</span> <span class="dv">5</span></span>
@@ -1537,7 +1532,7 @@ Modulo: a % b = 2</code></pre>
 </div>
 </div>
 <p>We can define functions to perform a wide variety of tasks. For example, we can define a function to calculate the present value of a future cash flow:</p>
-<div id="93cd7a5d" class="cell" data-execution_count="59">
+<div id="a92b0d36" class="cell" data-execution_count="59">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-52"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-52" data-target-annotation="1">1</button><span id="annotated-cell-52-1" class="code-annotation-target"><a href="#annotated-cell-52-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> present_value(future_value, discount_rate, periods):</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-52" data-target-annotation="2">2</button><span id="annotated-cell-52-2" class="code-annotation-target"><a href="#annotated-cell-52-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> future_value <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> discount_rate) <span class="op">**</span> periods</span>
 <span id="annotated-cell-52-3"><a href="#annotated-cell-52-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1687,7 +1682,7 @@ Table&nbsp;2.6: Common string operations
 </figure>
 </div>
 <p>We can concatenate (combine) two or more strings into a single string using the <code>+</code> operator.</p>
-<div id="cedab117" class="cell" data-execution_count="60">
+<div id="b8a8e76a" class="cell" data-execution_count="60">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb104"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb104-1"><a href="#cb104-1" aria-hidden="true" tabindex="-1"></a>str1 <span class="op">=</span> <span class="st">"Hello"</span></span>
 <span id="cb104-2"><a href="#cb104-2" aria-hidden="true" tabindex="-1"></a>str2 <span class="op">=</span> <span class="st">"World"</span></span>
 <span id="cb104-3"><a href="#cb104-3" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> str1 <span class="op">+</span> <span class="st">" "</span> <span class="op">+</span> str2</span>
@@ -1697,7 +1692,7 @@ Table&nbsp;2.6: Common string operations
 </div>
 </div>
 <p>The <code>*</code> operator repeats a string multiple times.</p>
-<div id="95593cbd" class="cell" data-execution_count="61">
+<div id="dbe82249" class="cell" data-execution_count="61">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb106"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb106-1"><a href="#cb106-1" aria-hidden="true" tabindex="-1"></a>repeat_str <span class="op">=</span> <span class="st">"Python "</span></span>
 <span id="cb106-2"><a href="#cb106-2" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> repeat_str <span class="op">*</span> <span class="dv">3</span></span>
 <span id="cb106-3"><a href="#cb106-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(result)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1706,7 +1701,7 @@ Table&nbsp;2.6: Common string operations
 </div>
 </div>
 <p>The <code>len()</code> function returns the string’s length (number of characters).</p>
-<div id="df8454ed" class="cell" data-execution_count="62">
+<div id="a73a714b" class="cell" data-execution_count="62">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb108"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb108-1"><a href="#cb108-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">"Finance"</span></span>
 <span id="cb108-2"><a href="#cb108-2" aria-hidden="true" tabindex="-1"></a>length <span class="op">=</span> <span class="bu">len</span>(text)</span>
 <span id="cb108-3"><a href="#cb108-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(length)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1715,7 +1710,7 @@ Table&nbsp;2.6: Common string operations
 </div>
 </div>
 <p>Single characters in a string can be accessed using the index of the character within square brackets (<code>[]</code>). Python uses zero-based indexing, so the first character in a string has index 0, the second character has index 1, and so on. You can also use negative indices to access characters from the end of a string, with the last character having index -1, the second last character having index -2, and so on.</p>
-<div id="53da290c" class="cell" data-execution_count="63">
+<div id="66cf66d3" class="cell" data-execution_count="63">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb110"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb110-1"><a href="#cb110-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">"Python"</span></span>
 <span id="cb110-2"><a href="#cb110-2" aria-hidden="true" tabindex="-1"></a>first_char <span class="op">=</span> text[<span class="dv">0</span>]</span>
 <span id="cb110-3"><a href="#cb110-3" aria-hidden="true" tabindex="-1"></a>last_char <span class="op">=</span> text[<span class="op">-</span><span class="dv">1</span>]</span>
@@ -1727,7 +1722,7 @@ n</code></pre>
 </div>
 </div>
 <p>Extracting a portion of a string by specifying a start and end index is called <em>slicing</em>. In Python, you can slice a string using the following syntax: <code>text[start:end]</code>. The start index is inclusive, while the end index is exclusive. If the start index is omitted, it defaults to 0. If the end index is omitted, it defaults to the length of the string.</p>
-<div id="acec32e5" class="cell" data-execution_count="64">
+<div id="f3dbe9ed" class="cell" data-execution_count="64">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb112"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb112-1"><a href="#cb112-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">"empirical finance Python"</span></span>
 <span id="cb112-2"><a href="#cb112-2" aria-hidden="true" tabindex="-1"></a>slice_text <span class="op">=</span> text[<span class="dv">0</span>:<span class="dv">7</span>]</span>
 <span id="cb112-3"><a href="#cb112-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(slice_text)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1736,7 +1731,7 @@ n</code></pre>
 </div>
 </div>
 <p>The <code>upper()</code> and <code>lower()</code> <em>methods</em> convert a string to uppercase or lowercase, respectively.</p>
-<div id="2c6129c2" class="cell" data-execution_count="65">
+<div id="cfb06dc4" class="cell" data-execution_count="65">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb114"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb114-1"><a href="#cb114-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">"Finance"</span></span>
 <span id="cb114-2"><a href="#cb114-2" aria-hidden="true" tabindex="-1"></a>upper_text <span class="op">=</span> text.upper()</span>
 <span id="cb114-3"><a href="#cb114-3" aria-hidden="true" tabindex="-1"></a>lower_text <span class="op">=</span> text.lower()</span>
@@ -1761,7 +1756,7 @@ finance</code></pre>
 </div>
 </div>
 <p>The <code>join()</code> method joins a list of strings into a single string using a delimiter. The delimiter can be specified as an argument to the <code>join()</code> method. Lists are introduced in the next section.</p>
-<div id="9cbd8d0b" class="cell" data-execution_count="66">
+<div id="f900af46" class="cell" data-execution_count="66">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb116"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb116-1"><a href="#cb116-1" aria-hidden="true" tabindex="-1"></a>companies <span class="op">=</span> [<span class="st">"Apple"</span>, <span class="st">"Microsoft"</span>, <span class="st">"Google"</span>]</span>
 <span id="cb116-2"><a href="#cb116-2" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">" | "</span>.join(companies)</span>
 <span id="cb116-3"><a href="#cb116-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(text)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1770,7 +1765,7 @@ finance</code></pre>
 </div>
 </div>
 <p>The <code>split()</code> method splits a string into a list of substrings based on a delimiter. The delimiter can be specified as an argument to the <code>split()</code> method. If no delimiter is specified, the string is split on whitespace characters.</p>
-<div id="c0981ec0" class="cell" data-execution_count="67">
+<div id="bd8a11d2" class="cell" data-execution_count="67">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb118"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb118-1"><a href="#cb118-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">"Apple, Microsoft, Google"</span></span>
 <span id="cb118-2"><a href="#cb118-2" aria-hidden="true" tabindex="-1"></a>companies <span class="op">=</span> text.split(<span class="st">", "</span>)</span>
 <span id="cb118-3"><a href="#cb118-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(companies)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1779,7 +1774,7 @@ finance</code></pre>
 </div>
 </div>
 <p>The <code>replace()</code> method replaces a substring in a string with another string. It takes two arguments: the substring to replace and the string to replace it with.</p>
-<div id="b63895a5" class="cell" data-execution_count="68">
+<div id="24062834" class="cell" data-execution_count="68">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb120"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb120-1"><a href="#cb120-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">"Introduction to Finance"</span></span>
 <span id="cb120-2"><a href="#cb120-2" aria-hidden="true" tabindex="-1"></a>new_text <span class="op">=</span> text.replace(<span class="st">"Finance"</span>, <span class="st">"Python"</span>)</span>
 <span id="cb120-3"><a href="#cb120-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(new_text)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1788,7 +1783,7 @@ finance</code></pre>
 </div>
 </div>
 <p>The <code>in</code> operator checks if a substring exists in a string. It returns a boolean value, <code>True</code> if the substring exists in the string, and <code>False</code> otherwise.</p>
-<div id="e410dd2a" class="cell" data-execution_count="69">
+<div id="fb4d336e" class="cell" data-execution_count="69">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb122"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb122-1"><a href="#cb122-1" aria-hidden="true" tabindex="-1"></a>text <span class="op">=</span> <span class="st">"Introduction to Python"</span></span>
 <span id="cb122-2"><a href="#cb122-2" aria-hidden="true" tabindex="-1"></a>substring <span class="op">=</span> <span class="st">"Python"</span></span>
 <span id="cb122-3"><a href="#cb122-3" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> substring <span class="kw">in</span> text</span>
@@ -1810,7 +1805,7 @@ finance</code></pre>
 <li><p>Format Specifiers: You can use format specifiers to control the display of numbers, such as specifying the number of decimal places, using scientific notation, or adding a percentage sign. Format specifiers are especially useful in finance when working with currency, percentages, or large numbers.</p></li>
 </ol>
 <p>To create an f-string, prefix the string with an <code>f</code> character, followed by single or double quotes. You can then embed expressions or variables within the string by enclosing them in curly braces (<code>{}</code>). For example, this lets you concatenate strings and variables together in a single statement:</p>
-<div id="6397ebb6" class="cell" data-execution_count="70">
+<div id="1d9521a7" class="cell" data-execution_count="70">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb124"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb124-1"><a href="#cb124-1" aria-hidden="true" tabindex="-1"></a>ticker <span class="op">=</span> <span class="st">"AAPL"</span></span>
 <span id="cb124-2"><a href="#cb124-2" aria-hidden="true" tabindex="-1"></a>exchange <span class="op">=</span> <span class="st">"NASDAQ"</span></span>
 <span id="cb124-3"><a href="#cb124-3" aria-hidden="true" tabindex="-1"></a>company_name <span class="op">=</span> <span class="st">"Apple, Inc."</span></span>
@@ -1821,7 +1816,7 @@ finance</code></pre>
 </div>
 </div>
 <p>Python will convert the expression within the curly braces to a string, which can be used to convert numbers to strings.</p>
-<div id="eee47e5c" class="cell" data-execution_count="71">
+<div id="506afc2f" class="cell" data-execution_count="71">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb126"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb126-1"><a href="#cb126-1" aria-hidden="true" tabindex="-1"></a>num <span class="op">=</span> <span class="dv">42</span></span>
 <span id="cb126-2"><a href="#cb126-2" aria-hidden="true" tabindex="-1"></a>num_str <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>num<span class="sc">}</span><span class="ss">"</span></span>
 <span id="cb126-3"><a href="#cb126-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(num_str)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1830,7 +1825,7 @@ finance</code></pre>
 </div>
 </div>
 <p>Python evaluates the expression within the curly braces at runtime and then formats the string according to the specified format options. For example, you can use the <code>:,.2f</code> format option to display a number with a thousand separator and two decimal places.</p>
-<div id="4920bc57" class="cell" data-execution_count="72">
+<div id="49d19d48" class="cell" data-execution_count="72">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb128"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb128-1"><a href="#cb128-1" aria-hidden="true" tabindex="-1"></a>amount <span class="op">=</span> <span class="fl">12345.6789</span></span>
 <span id="cb128-2"><a href="#cb128-2" aria-hidden="true" tabindex="-1"></a>formatted_amount <span class="op">=</span> <span class="ss">f"$</span><span class="sc">{</span>amount<span class="sc">:,.2f}</span><span class="ss">"</span></span>
 <span id="cb128-3"><a href="#cb128-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(formatted_amount) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1839,7 +1834,7 @@ finance</code></pre>
 </div>
 </div>
 <p>You can also use the <code>:.2%</code> format option to display a number as a percentage with two decimal places.</p>
-<div id="6b4da2fb" class="cell" data-execution_count="73">
+<div id="b5816aaf" class="cell" data-execution_count="73">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb130"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb130-1"><a href="#cb130-1" aria-hidden="true" tabindex="-1"></a>rate <span class="op">=</span> <span class="fl">0.05</span></span>
 <span id="cb130-2"><a href="#cb130-2" aria-hidden="true" tabindex="-1"></a>formatted_rate <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>rate<span class="sc">:.2%}</span><span class="ss">"</span></span>
 <span id="cb130-3"><a href="#cb130-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(formatted_rate) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1848,18 +1843,18 @@ finance</code></pre>
 </div>
 </div>
 <p>The <code>datetime</code> module provides a <code>datetime</code> class to represent dates and times. The <code>datetime</code> class has a <code>now()</code> method that returns the current date and time. You can use the <code>:%Y-%m-%d</code> format option to display the date in <code>YYYY-MM-DD</code> format.</p>
-<div id="4efdd50b" class="cell" data-execution_count="74">
+<div id="06c36524" class="cell" data-execution_count="74">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb132"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb132-1"><a href="#cb132-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> datetime <span class="im">import</span> datetime</span>
 <span id="cb132-2"><a href="#cb132-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb132-3"><a href="#cb132-3" aria-hidden="true" tabindex="-1"></a>current_date <span class="op">=</span> datetime.now()</span>
 <span id="cb132-4"><a href="#cb132-4" aria-hidden="true" tabindex="-1"></a>formatted_date <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>current_date<span class="sc">:</span><span class="op">%</span>Y<span class="op">-%</span>m<span class="op">-%</span>d<span class="sc">}</span><span class="ss">"</span></span>
 <span id="cb132-5"><a href="#cb132-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(formatted_date)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>2026-07-28</code></pre>
+<pre><code>2026-12-30</code></pre>
 </div>
 </div>
 <p>You can also use f-strings to align text to the left (<code>&lt;</code>), right (<code>&gt;</code>), or center (<code>^</code>) within a fixed-width column:</p>
-<div id="5d3633b8" class="cell" data-execution_count="75">
+<div id="b425f3c7" class="cell" data-execution_count="75">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-68"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-68-1"><a href="#annotated-cell-68-1" aria-hidden="true" tabindex="-1"></a>ticker <span class="op">=</span> <span class="st">"AAPL"</span></span>
 <span id="annotated-cell-68-2"><a href="#annotated-cell-68-2" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="fl">150.25</span></span>
 <span id="annotated-cell-68-3"><a href="#annotated-cell-68-3" aria-hidden="true" tabindex="-1"></a>change <span class="op">=</span> <span class="op">-</span><span class="fl">1.25</span></span>
@@ -1879,7 +1874,7 @@ finance</code></pre>
 </div>
 </div>
 <p>Multiline f-strings work the same way as multiline strings, except that they are prefixed with an <code>f</code> character. You can use multiline f-strings to create formatted strings that span multiple lines.</p>
-<div id="85929c81" class="cell" data-execution_count="76">
+<div id="8176d44f" class="cell" data-execution_count="76">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb135"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb135-1"><a href="#cb135-1" aria-hidden="true" tabindex="-1"></a>stock <span class="op">=</span> <span class="st">"AAPL"</span></span>
 <span id="cb135-2"><a href="#cb135-2" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="fl">150.25</span></span>
 <span id="cb135-3"><a href="#cb135-3" aria-hidden="true" tabindex="-1"></a>change <span class="op">=</span> <span class="op">-</span><span class="fl">1.25</span></span>
@@ -1994,12 +1989,12 @@ Table&nbsp;2.7: Sequences and collections in Python
 <h3 data-number="2.8.1" class="anchored" data-anchor-id="sec-collections-lists"><span class="header-section-number">2.8.1</span> Lists</h3>
 <p>Lists in Python are ordered collections of items that can hold different data types. They are mutable, meaning that elements can be added, removed, or modified. Lists are versatile and commonly used to store and manipulate sets of related data. The elements within a list are accessed using indexes, which allow for easy retrieval and modification. Lists also support various built-in methods and operations for efficient data manipulation, such as appending, extending, sorting, and slicing.</p>
 <p>A list is created by enclosing a comma-separated sequence of elements within square brackets (<code>[ ]</code>). The elements can be of any data type, including other lists. The following code snippet creates a list of strings and a list of integers.</p>
-<div id="b6244e22" class="cell" data-execution_count="77">
+<div id="d8406577" class="cell" data-execution_count="77">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb139"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb139-1"><a href="#cb139-1" aria-hidden="true" tabindex="-1"></a>stocks <span class="op">=</span> [<span class="st">"AAPL"</span>, <span class="st">"GOOG"</span>, <span class="st">"MSFT"</span>]</span>
 <span id="cb139-2"><a href="#cb139-2" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> [<span class="fl">150.25</span>, <span class="fl">1200.50</span>, <span class="fl">250.00</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>You can access the elements of a list using their index. The index of the first element is 0, the index of the second element is 1, and so on. You can also use negative indexes to access elements from the end of the list. The index of the last element is -1, the index of the second to last element is -2, and so on. The following code snippet illustrates how to access the elements of the <code>stocks</code> and <code>prices</code> lists.</p>
-<div id="d008ef38" class="cell" data-execution_count="78">
+<div id="73a98b3e" class="cell" data-execution_count="78">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb140"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb140-1"><a href="#cb140-1" aria-hidden="true" tabindex="-1"></a>first_stock <span class="op">=</span> stocks[<span class="dv">0</span>]</span>
 <span id="cb140-2"><a href="#cb140-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(first_stock)</span>
 <span id="cb140-3"><a href="#cb140-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2011,7 +2006,7 @@ Table&nbsp;2.7: Sequences and collections in Python
 </div>
 </div>
 <p>You can replace the elements of a list by assigning new values to their indexes, add new elements to the list using the <code>append()</code> method, or delete elements from the list using the <code>remove()</code> method.</p>
-<div id="58009f08" class="cell" data-execution_count="79">
+<div id="cab80bb0" class="cell" data-execution_count="79">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb142"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb142-1"><a href="#cb142-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Replace an element</span></span>
 <span id="cb142-2"><a href="#cb142-2" aria-hidden="true" tabindex="-1"></a>stocks[<span class="dv">1</span>] <span class="op">=</span> <span class="st">"GOOGL"</span></span>
 <span id="cb142-3"><a href="#cb142-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stocks)</span>
@@ -2030,7 +2025,7 @@ Table&nbsp;2.7: Sequences and collections in Python
 </div>
 </div>
 <p>You can also use the <code>len()</code> function to get the length of a list, and the <code>in</code> operator to check if an element is present in a list.</p>
-<div id="569f75ad" class="cell" data-execution_count="80">
+<div id="4ebe70a1" class="cell" data-execution_count="80">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb144"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb144-1"><a href="#cb144-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Length of the list</span></span>
 <span id="cb144-2"><a href="#cb144-2" aria-hidden="true" tabindex="-1"></a>list_length <span class="op">=</span> <span class="bu">len</span>(stocks)</span>
 <span id="cb144-3"><a href="#cb144-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Length: </span><span class="sc">{</span>list_length<span class="sc">}</span><span class="ss">"</span>)</span>
@@ -2061,7 +2056,7 @@ Is AAPL in the list? True</code></pre>
 </div>
 </div>
 <p>A tuple is created by enclosing a comma-separated sequence of elements within parentheses (<code>( )</code>). The elements can be of any data type, including other tuples. The following code snippet creates a tuple of integers and a tuple of strings.</p>
-<div id="46902a10" class="cell" data-execution_count="81">
+<div id="aff7e0e0" class="cell" data-execution_count="81">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb146"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb146-1"><a href="#cb146-1" aria-hidden="true" tabindex="-1"></a>mu <span class="op">=</span> <span class="fl">0.1</span></span>
 <span id="cb146-2"><a href="#cb146-2" aria-hidden="true" tabindex="-1"></a>sigma <span class="op">=</span> <span class="fl">0.2</span></span>
 <span id="cb146-3"><a href="#cb146-3" aria-hidden="true" tabindex="-1"></a>theta <span class="op">=</span> <span class="fl">0.5</span></span>
@@ -2073,7 +2068,7 @@ Is AAPL in the list? True</code></pre>
 </div>
 </div>
 <p>You can access the elements of a tuple using their index, find their length using <code>len()</code>, just like with lists.</p>
-<div id="21f63f1f" class="cell" data-execution_count="82">
+<div id="e034ae74" class="cell" data-execution_count="82">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb148"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb148-1"><a href="#cb148-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Accessing elements in a tuple</span></span>
 <span id="cb148-2"><a href="#cb148-2" aria-hidden="true" tabindex="-1"></a>sigma0 <span class="op">=</span> parameters[<span class="dv">1</span>]</span>
 <span id="cb148-3"><a href="#cb148-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(sigma0)</span>
@@ -2087,7 +2082,7 @@ Length: 3</code></pre>
 </div>
 </div>
 <p>Tuples are immutable, so you cannot add, remove, or replace their elements directly. You can, however, create a new tuple with the modified elements. Also note that you can modify mutable elements within a tuple, such as a list.</p>
-<div id="a6b9eb28" class="cell" data-execution_count="83">
+<div id="c5ac806d" class="cell" data-execution_count="83">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb150"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb150-1"><a href="#cb150-1" aria-hidden="true" tabindex="-1"></a>a <span class="op">=</span> [<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>]</span>
 <span id="cb150-2"><a href="#cb150-2" aria-hidden="true" tabindex="-1"></a>b <span class="op">=</span> (<span class="st">"c"</span>, a, <span class="dv">2</span>)</span>
 <span id="cb150-3"><a href="#cb150-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Before appending to list a: </span><span class="sc">{</span>b<span class="sc">}</span><span class="ss">"</span>)</span>
@@ -2105,7 +2100,7 @@ After appending to list a: ('c', [1, 2, 3, 4], 2)</code></pre>
 <p>Tuple unpacking is a powerful feature of Python that allows you to assign multiple variables from the elements of a tuple in a single line of code. It is a form of “destructuring assignment” that provides a concise way to extract the elements of a tuple into individual variables.</p>
 <p>To perform tuple unpacking, you use a sequence of variables on the left side of an assignment statement, followed by a tuple on the right side. When the assignment is made, each variable on the left side will be assigned the corresponding value from the tuple on the right side.</p>
 <p>Here is an example:</p>
-<div id="fd10badd" class="cell" data-execution_count="84">
+<div id="ec04945e" class="cell" data-execution_count="84">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb152"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb152-1"><a href="#cb152-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a tuple</span></span>
 <span id="cb152-2"><a href="#cb152-2" aria-hidden="true" tabindex="-1"></a>t <span class="op">=</span> (<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>)</span>
 <span id="cb152-3"><a href="#cb152-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2120,7 +2115,7 @@ After appending to list a: ('c', [1, 2, 3, 4], 2)</code></pre>
 </div>
 <p>In this example, the tuple <code>t</code> contains three elements: 1, 2, and 3. When the tuple is unpacked into the variables <code>a</code>, <code>b</code>, and <code>c</code>, each variable gets assigned the corresponding value from the tuple: <code>a</code> gets 1, <code>b</code> gets 2, and <code>c</code> gets 3.</p>
 <p>Tuple unpacking can be useful in various situations. For example, when working with functions that return multiple values as a tuple, you can use tuple unpacking to assign the return values to individual variables. Here’s an example:</p>
-<div id="fa2e7ba7" class="cell" data-execution_count="85">
+<div id="34460925" class="cell" data-execution_count="85">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb154"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb154-1"><a href="#cb154-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Define a function that returns a tuple</span></span>
 <span id="cb154-2"><a href="#cb154-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_top3_stocks():</span>
 <span id="cb154-3"><a href="#cb154-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (<span class="st">"AAPL"</span>, <span class="st">"MSFT"</span>, <span class="st">"AMZN"</span>)</span>
@@ -2140,7 +2135,7 @@ After appending to list a: ('c', [1, 2, 3, 4], 2)</code></pre>
 <section id="sets" class="level3" data-number="2.8.3">
 <h3 data-number="2.8.3" class="anchored" data-anchor-id="sets"><span class="header-section-number">2.8.3</span> Sets</h3>
 <p>Sets are unordered collections of unique elements. They are defined using curly braces <code>{ }</code> or the <code>set()</code> constructor. Sets do not allow duplicate values and support various operations such as intersection, union, and difference. Sets are commonly used for tasks like removing duplicates from a list, membership testing, and mathematical operations on distinct elements.</p>
-<div id="3ee016aa" class="cell" data-execution_count="86">
+<div id="760b46b2" class="cell" data-execution_count="86">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb156"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb156-1"><a href="#cb156-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating a set</span></span>
 <span id="cb156-2"><a href="#cb156-2" aria-hidden="true" tabindex="-1"></a>unique_numbers <span class="op">=</span> {<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">1</span>}</span>
 <span id="cb156-3"><a href="#cb156-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(unique_numbers)</span>
@@ -2169,7 +2164,7 @@ Length: 3</code></pre>
 </div>
 </div>
 <p>Sets support operations such as intersection, union, and difference, which are performed using the <code>&amp;</code>, <code>|</code>, and <code>-</code> operators respectively.</p>
-<div id="9848301f" class="cell" data-execution_count="87">
+<div id="a54a7ac6" class="cell" data-execution_count="87">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb158"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb158-1"><a href="#cb158-1" aria-hidden="true" tabindex="-1"></a>set1 <span class="op">=</span> {<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>}</span>
 <span id="cb158-2"><a href="#cb158-2" aria-hidden="true" tabindex="-1"></a>set2 <span class="op">=</span> <span class="bu">set</span>([<span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">6</span>])</span>
 <span id="cb158-3"><a href="#cb158-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2205,7 +2200,7 @@ Difference: {1, 2}</code></pre>
 <h3 data-number="2.8.4" class="anchored" data-anchor-id="dictionaries"><span class="header-section-number">2.8.4</span> Dictionaries</h3>
 <p>Dictionaries are key-value pairs that provide a way to store and retrieve data using unique keys. They are defined with curly braces <code>{ }</code> like sets, but contain pairs of elements called items, where each item is a key-value pair separated by a colon (<code>:</code>).</p>
 <p>Dictionaries are mutable, allowing for efficient data lookup and modification. They also keep their keys in insertion order: when you iterate over a dictionary or print it, the keys come out in the order they were added, not sorted. This has been guaranteed by the language since Python 3.7, so you can rely on it. Note that this is different from sets, which really are unordered. Dictionaries are commonly used for mapping and associating values with specific keys, making them useful for tasks like storing settings, organizing data, or building lookup tables.</p>
-<div id="3c564778" class="cell" data-execution_count="88">
+<div id="cee72235" class="cell" data-execution_count="88">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb160"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb160-1"><a href="#cb160-1" aria-hidden="true" tabindex="-1"></a>stock_prices <span class="op">=</span> {<span class="st">"AAPL"</span>: <span class="fl">150.25</span>, <span class="st">"GOOGL"</span>: <span class="fl">1200.50</span>, <span class="st">"MSFT"</span>: <span class="fl">250.00</span>}</span>
 <span id="cb160-2"><a href="#cb160-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(stock_prices)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2213,7 +2208,7 @@ Difference: {1, 2}</code></pre>
 </div>
 </div>
 <p>You access the value for a specific key using square brackets <code>[ ]</code>, and modify the value for a key using the assignment operator <code>=</code>. You add new key-value pairs to a dictionary using a new key and assignment operator and remove a key-value pair using the <code>del</code> keyword. The <code>len()</code> function returns the number of key-value pairs in a dictionary.</p>
-<div id="15a96120" class="cell" data-execution_count="89">
+<div id="3e2c19a4" class="cell" data-execution_count="89">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb162"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb162-1"><a href="#cb162-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Accessing elements in a dictionary</span></span>
 <span id="cb162-2"><a href="#cb162-2" aria-hidden="true" tabindex="-1"></a>price_aapl <span class="op">=</span> stock_prices[<span class="st">"AAPL"</span>]</span>
 <span id="cb162-3"><a href="#cb162-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Price for AAPL: </span><span class="sc">{</span>price_aapl<span class="sc">:0.2f}</span><span class="ss">"</span>)</span>
@@ -2397,7 +2392,7 @@ Table&nbsp;2.9: Logical operators in Python
 </div>
 </div>
 <p>Longer expressions can be grouped using parentheses to ensure the desired order of operations. For example, <code>a and b or c</code> is equivalent to <code>(a and b) or c</code>, whereas <code>a and (b or c)</code> is different. Python has no logical <em>exclusive or</em> (XOR) keyword to go along with <code>and</code>, <code>or</code>, and <code>not</code>. When both operands are booleans, the bitwise <code>^</code> operator (or simply <code>!=</code>) does the job, and you can also write it out with the operators you already know.</p>
-<div id="f635be97" class="cell" data-execution_count="90">
+<div id="b1746f61" class="cell" data-execution_count="90">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb164"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb164-1"><a href="#cb164-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> xor(a, b):</span>
 <span id="cb164-2"><a href="#cb164-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (a <span class="kw">and</span> <span class="kw">not</span> b) <span class="kw">or</span> (<span class="kw">not</span> a <span class="kw">and</span> b)</span>
 <span id="cb164-3"><a href="#cb164-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2423,7 +2418,7 @@ True ^ True = False</code></pre>
 <h3 data-number="2.9.2" class="anchored" data-anchor-id="branching"><span class="header-section-number">2.9.2</span> Branching</h3>
 <p>Branching allows your code to execute different actions based on specific conditions. The primary branching construct in Python is the <code>if</code> statement, which can be combined with <code>elif</code> (short for “else if”) and <code>else</code> clauses to create more complex decision-making structures.</p>
 <p>Like other compound statements in Python, the <code>if</code> statement uses indentation to group statements together. The general syntax for an <code>if</code> statement is to start with the <code>if</code> keyword followed by a condition, then a colon (<code>:</code>), and, finally, an indented block of code that will be executed if the condition evaluates to <code>True</code>. The <code>elif</code> and <code>else</code> clauses are optional and can be used to specify additional conditions and code blocks to execute if the initial condition evaluates to <code>False</code>. The <code>elif</code> clause is used to chain multiple conditions together, whereas the <code>else</code> clause is used to specify a default code block to execute if none of the previous conditions evaluate to <code>True</code>.</p>
-<div id="76414825" class="cell" data-execution_count="91">
+<div id="cc8bc380" class="cell" data-execution_count="91">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb166"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb166-1"><a href="#cb166-1" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="dv">150</span></span>
 <span id="cb166-2"><a href="#cb166-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb166-3"><a href="#cb166-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> price <span class="op">&gt;</span> <span class="dv">100</span>:</span>
@@ -2434,7 +2429,7 @@ True ^ True = False</code></pre>
 </div>
 <p>In the previous example, the code block is executed because the <code>price = 150</code>, therefore the condition <code>price &gt; 100</code> evaluates to <code>True</code>.</p>
 <p>We can add an <code>else</code> clause to specify a default code block to execute if the condition evaluates to <code>False</code>.</p>
-<div id="486a3408" class="cell" data-execution_count="92">
+<div id="4020170c" class="cell" data-execution_count="92">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb168"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb168-1"><a href="#cb168-1" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="dv">50</span></span>
 <span id="cb168-2"><a href="#cb168-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb168-3"><a href="#cb168-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> price <span class="op">&gt;</span> <span class="dv">100</span>:</span>
@@ -2447,7 +2442,7 @@ True ^ True = False</code></pre>
 </div>
 <p>We can add an <code>elif</code> clause to specify additional conditions to evaluate if the initial condition evaluates to <code>False</code>. The <code>elif</code> clause can be used multiple times to chain multiple conditions together. The <code>elif</code> clause is optional, but if it is used, it must come before the <code>else</code> clause. The <code>else</code> clause is also optional, but if it is used, it must come last.</p>
 <p>In all cases, the code block associated with the first condition that evaluates to <code>True</code> will be executed, and the remaining conditions will be skipped. If none of the conditions evaluate to <code>True</code>, then the code block associated with the <code>else</code> clause will be executed. If there is no <code>else</code> clause, then nothing will be executed.</p>
-<div id="73b174f2" class="cell" data-execution_count="93">
+<div id="a2db1fa5" class="cell" data-execution_count="93">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb170"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb170-1"><a href="#cb170-1" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="dv">75</span></span>
 <span id="cb170-2"><a href="#cb170-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb170-3"><a href="#cb170-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> price <span class="op">&gt;</span> <span class="dv">100</span>:</span>
@@ -2461,7 +2456,7 @@ True ^ True = False</code></pre>
 </div>
 </div>
 <p>You can nest <code>if</code> statements inside other <code>if</code> statements to create more complex branching structures. The code block associated with the nested <code>if</code> statement must be indented further than the outer <code>if</code> statement. The nested <code>if</code> statement will only be evaluated if the condition associated with the outer <code>if</code> statement evaluates to <code>True</code>. When reading nested <code>if</code> statements, it is helpful to read from the top down and to keep track of the indentation level to understand which code blocks are associated with which conditions.</p>
-<div id="705b3603" class="cell" data-execution_count="94">
+<div id="16120c55" class="cell" data-execution_count="94">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb172"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb172-1"><a href="#cb172-1" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="dv">150</span></span>
 <span id="cb172-2"><a href="#cb172-2" aria-hidden="true" tabindex="-1"></a>volume <span class="op">=</span> <span class="dv">1000000</span></span>
 <span id="cb172-3"><a href="#cb172-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2477,7 +2472,7 @@ True ^ True = False</code></pre>
 </div>
 </div>
 <p>Conditions can be combined using the logical operators <code>and</code>, <code>or</code>, and <code>not</code> to create more complex conditions.</p>
-<div id="dc986797" class="cell" data-execution_count="95">
+<div id="ce82499e" class="cell" data-execution_count="95">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb174"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb174-1"><a href="#cb174-1" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="dv">150</span></span>
 <span id="cb174-2"><a href="#cb174-2" aria-hidden="true" tabindex="-1"></a>volume <span class="op">=</span> <span class="dv">1000000</span></span>
 <span id="cb174-3"><a href="#cb174-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2495,7 +2490,7 @@ True ^ True = False</code></pre>
 <section id="conditional-assignment" class="level3" data-number="2.9.3">
 <h3 data-number="2.9.3" class="anchored" data-anchor-id="conditional-assignment"><span class="header-section-number">2.9.3</span> Conditional assignment</h3>
 <p>Python provides a convenient shorthand for assigning a value to a variable based on a condition. This is known as conditional assignment. The syntax for conditional assignment is <code>variable = value1 if condition else value2</code>. If the condition evaluates to True, the variable is assigned <code>value1</code>; otherwise, it is assigned <code>value2</code>.</p>
-<div id="ac5ab8d9" class="cell" data-execution_count="96">
+<div id="958c5601" class="cell" data-execution_count="96">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb176"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb176-1"><a href="#cb176-1" aria-hidden="true" tabindex="-1"></a>price <span class="op">=</span> <span class="dv">150</span></span>
 <span id="cb176-2"><a href="#cb176-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb176-3"><a href="#cb176-3" aria-hidden="true" tabindex="-1"></a>message <span class="op">=</span> <span class="st">"The stock price is high."</span> <span class="cf">if</span> price <span class="op">&gt;</span> <span class="dv">100</span> <span class="cf">else</span> <span class="st">"The stock price is low."</span></span>
@@ -2511,20 +2506,20 @@ True ^ True = False</code></pre>
 <p>Python is a dynamically typed language. This means that you don’t have to specify the type of a variable when you define it. The Python interpreter will automatically infer the type based on the value assigned to the variable.</p>
 <p>Python also supports optional type annotations, also called <em>type hints</em>, for functions since version 3.5 and for variables since version 3.6. This allows you to specify the types of variables, function arguments, and return values to improve code readability and catch potential errors early. The Python interpreter will ignore the type annotations and run the code normally. However, you can use external tools like <a href="http://mypy-lang.org/">mypy</a> or <a href="https://github.com/astral-sh/ty">ty</a> to analyze the code and check for type errors, and modern IDEs like VS Code provide built-in support for type checking. While mypy is the more established tool, ty is a newer, faster type checker from Astral (the creators of ruff and uv), and I recommend it for research projects despite still being in beta. Type hints also help AI coding assistants provide better suggestions and catch errors in your code.</p>
 <p>We cover type hints in more detail in the <a href="../../python/code-quality/index.html">Code Quality</a> chapter.</p>
-<div id="42c4903e" class="cell" data-execution_count="97">
+<div id="3af813d4" class="cell" data-execution_count="97">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb178"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb178-1"><a href="#cb178-1" aria-hidden="true" tabindex="-1"></a>ticker: <span class="bu">str</span> <span class="op">=</span> <span class="st">"AAPL"</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="196d5388" class="cell" data-execution_count="98">
+<div id="15b00d4e" class="cell" data-execution_count="98">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb179"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb179-1"><a href="#cb179-1" aria-hidden="true" tabindex="-1"></a>stock_prices: <span class="bu">list</span>[<span class="bu">float</span>] <span class="op">=</span> [<span class="fl">150.25</span>, <span class="fl">1200.50</span>, <span class="fl">250.00</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="7c3098e0" class="cell" data-execution_count="99">
+<div id="f1f603fa" class="cell" data-execution_count="99">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb180"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb180-1"><a href="#cb180-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Old version, not needed since Python 3.9</span></span>
 <span id="cb180-2"><a href="#cb180-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb180-3"><a href="#cb180-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> typing <span class="im">import</span> List</span>
 <span id="cb180-4"><a href="#cb180-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb180-5"><a href="#cb180-5" aria-hidden="true" tabindex="-1"></a>stock_prices: List[<span class="bu">float</span>] <span class="op">=</span> [<span class="fl">150.25</span>, <span class="fl">1200.50</span>, <span class="fl">250.00</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="432e1a8f" class="cell" data-execution_count="100">
+<div id="4407cd4d" class="cell" data-execution_count="100">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb181"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb181-1"><a href="#cb181-1" aria-hidden="true" tabindex="-1"></a><span class="co"># You can also specify function parameters and return types:</span></span>
 <span id="cb181-2"><a href="#cb181-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb181-3"><a href="#cb181-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2605,7 +2600,7 @@ True ^ True = False</code></pre>
 <p><strong>Argument:</strong> An argument is the actual value that is passed to a function when it is called. It corresponds to a specific function parameter and provides the actual data or input that the function operates on. Arguments are supplied in the function call, within parentheses, and are passed to the corresponding function parameters based on their position or using keyword arguments.</p>
 </div>
 </div>
-<div id="65b8c088" class="cell" data-execution_count="101">
+<div id="e82a0485" class="cell" data-execution_count="101">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb182"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb182-1"><a href="#cb182-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculate_roi(investment: <span class="bu">float</span>, profit: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
 <span id="cb182-2"><a href="#cb182-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> (profit <span class="op">/</span> investment) <span class="op">*</span> <span class="fl">100.0</span></span>
 <span id="cb182-3"><a href="#cb182-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2619,7 +2614,7 @@ True ^ True = False</code></pre>
 </div>
 </div>
 <p>In the previous example, variables <code>investment</code> and <code>profit</code> are passed to the function calculate_roi() in the same order as they are defined in the function definition. This is called positional arguments. The names of the variables do not matter, only the order in which they are passed to the function. If we invert the order of the variables, the result will be different.</p>
-<div id="f1e7a69c" class="cell" data-execution_count="102">
+<div id="61130b4a" class="cell" data-execution_count="102">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb184"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb184-1"><a href="#cb184-1" aria-hidden="true" tabindex="-1"></a>bad_roi <span class="op">=</span> calculate_roi(profit, investment)</span>
 <span id="cb184-2"><a href="#cb184-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(bad_roi)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2627,7 +2622,7 @@ True ^ True = False</code></pre>
 </div>
 </div>
 <p>Positional arguments can be confusing when the function has many parameters or when the order of the arguments is not obvious. To avoid this, you can use keyword arguments.</p>
-<div id="0420db2f" class="cell" data-execution_count="103">
+<div id="b1fa5785" class="cell" data-execution_count="103">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb186"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb186-1"><a href="#cb186-1" aria-hidden="true" tabindex="-1"></a>roi1 <span class="op">=</span> calculate_roi(investment<span class="op">=</span><span class="fl">2000.00</span>, profit<span class="op">=</span><span class="fl">500.00</span>)</span>
 <span id="cb186-2"><a href="#cb186-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(roi1)</span>
 <span id="cb186-3"><a href="#cb186-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2643,7 +2638,7 @@ True ^ True = False</code></pre>
 </div>
 </div>
 <p>Note that the name of the original variables does not matter, only the name of the parameters in the function definition. In the last example, we use the same names for the variables and the parameters, but the Python interpreter does not care about that. The following code is equivalent to the previous one:</p>
-<div id="fb01fed6" class="cell" data-execution_count="104">
+<div id="023afef9" class="cell" data-execution_count="104">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb188"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb188-1"><a href="#cb188-1" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="fl">2000.00</span></span>
 <span id="cb188-2"><a href="#cb188-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> <span class="fl">500.00</span></span>
 <span id="cb188-3"><a href="#cb188-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2654,7 +2649,7 @@ True ^ True = False</code></pre>
 </div>
 </div>
 <p>You can also mix positional and keyword arguments. However, positional arguments must always come before keyword arguments.</p>
-<div id="93995cd7" class="cell" data-execution_count="105">
+<div id="5924b245" class="cell" data-execution_count="105">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb190"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb190-1"><a href="#cb190-1" aria-hidden="true" tabindex="-1"></a>roi4 <span class="op">=</span> calculate_roi(investment, profit<span class="op">=</span>profit)</span>
 <span id="cb190-2"><a href="#cb190-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(roi4)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -2663,7 +2658,7 @@ True ^ True = False</code></pre>
 </div>
 <p>Default parameters are useful when you want to provide a default value for a parameter, which is used when no value is provided during the function call. This makes your functions more flexible and easy to use, as you can omit parameters that have a default value.</p>
 <p>To define a default parameter, assign a value to the parameter in the function definition using <code>=</code>. When the function is called, the default value will be used if no value is provided for that parameter. If a value is provided, it will override the default value.</p>
-<div id="0805fba1" class="cell" data-execution_count="106">
+<div id="6ed907d8" class="cell" data-execution_count="106">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb192"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb192-1"><a href="#cb192-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculate_present_value(cashflow: <span class="bu">float</span>, discount_rate: <span class="bu">float</span> <span class="op">=</span> <span class="fl">0.1</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
 <span id="cb192-2"><a href="#cb192-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> cashflow <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> discount_rate)</span>
 <span id="cb192-3"><a href="#cb192-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2692,7 +2687,7 @@ Present Value: 95.23809523809524</code></pre>
 <h3 data-number="2.11.3" class="anchored" data-anchor-id="return-values"><span class="header-section-number">2.11.3</span> Return values</h3>
 <p>Functions can return a value, multiple values, or no value at all. To return a value, use the <code>return</code> keyword followed by the value or expression you want to return. If a function doesn’t include a return statement, it will implicitly return <code>None</code>. A function can contain multiple return statements, but the execution of the function will stop as soon as any of them is reached.</p>
 <p>A function can return a single value, such as a number, string, or a more complex data structure. A function can also return multiple values, typically in the form of a tuple. This is useful when you need to return several related results from a single function call. If a function doesn’t explicitly return a value using the <code>return</code> keyword, it will implicitly return <code>None</code> when it reaches the end of the function body.</p>
-<div id="be17f42e" class="cell" data-execution_count="107">
+<div id="68dff75b" class="cell" data-execution_count="107">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb194"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb194-1"><a href="#cb194-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculate_mean_and_median(numbers: <span class="bu">list</span>[<span class="bu">float</span>]) <span class="op">-&gt;</span> <span class="bu">tuple</span>[<span class="bu">float</span>, <span class="bu">float</span>]:</span>
 <span id="cb194-2"><a href="#cb194-2" aria-hidden="true" tabindex="-1"></a>    mean <span class="op">=</span> <span class="bu">sum</span>(numbers) <span class="op">/</span> <span class="bu">len</span>(numbers)</span>
 <span id="cb194-3"><a href="#cb194-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2725,7 +2720,7 @@ Present Value: 95.23809523809524</code></pre>
 <li><p><strong>Global scope (module scope):</strong> Variables defined outside of any function in the interactive window or in a Python script, have global scope. They are accessible from anywhere within the program, including all functions.</p></li>
 </ol>
 <p>When a function is called, it creates a new local scope, which is independent of the global scope. Inside the function, the local scope takes precedence over the global scope. If a variable is referenced within a function, Python first checks the local scope for its existence. If not found, it then searches the global scope.</p>
-<div id="2922d81b" class="cell" data-execution_count="108">
+<div id="6771f91e" class="cell" data-execution_count="108">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-101"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-101-1"><a href="#annotated-cell-101-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Global variable</span></span>
 <span id="annotated-cell-101-2"><a href="#annotated-cell-101-2" aria-hidden="true" tabindex="-1"></a>message <span class="op">=</span> <span class="st">"Hello"</span></span>
 <span id="annotated-cell-101-3"><a href="#annotated-cell-101-3" aria-hidden="true" tabindex="-1"></a>x <span class="op">=</span> <span class="dv">123</span></span>
@@ -2789,7 +2784,7 @@ global y = 5</code></pre>
 <p>The built-in <code>range()</code> function in Python is often used in conjunction with <code>for</code> loops to generate a sequence of numbers. This function can be used to create a range of numbers with a specified start, end, and step size. The syntax for the range function is:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb198"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb198-1"><a href="#cb198-1" aria-hidden="true" tabindex="-1"></a><span class="bu">range</span>(start, stop, step)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The ‘start’ and ‘step’ arguments are optional, with default values of 0 and 1, respectively. The ‘stop’ argument is required and defines the upper limit of the range (exclusive).</p>
-<div id="58cdff39" class="cell" data-execution_count="109">
+<div id="dd9689c6" class="cell" data-execution_count="109">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-104"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-104" data-target-annotation="1">1</button><span id="annotated-cell-104-1" class="code-annotation-target"><a href="#annotated-cell-104-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>):</span>
 <span id="annotated-cell-104-2"><a href="#annotated-cell-104-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
@@ -2808,7 +2803,7 @@ global y = 5</code></pre>
 4</code></pre>
 </div>
 </div>
-<div id="f6fa4fdc" class="cell" data-execution_count="110">
+<div id="0adca347" class="cell" data-execution_count="110">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-105"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-105" data-target-annotation="1">1</button><span id="annotated-cell-105-1" class="code-annotation-target"><a href="#annotated-cell-105-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">2</span>, <span class="dv">7</span>):</span>
 <span id="annotated-cell-105-2"><a href="#annotated-cell-105-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
@@ -2827,7 +2822,7 @@ global y = 5</code></pre>
 6</code></pre>
 </div>
 </div>
-<div id="6455e2e5" class="cell" data-execution_count="111">
+<div id="625c5ee3" class="cell" data-execution_count="111">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-106"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-106" data-target-annotation="1">1</button><span id="annotated-cell-106-1" class="code-annotation-target"><a href="#annotated-cell-106-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">11</span>, <span class="dv">2</span>):</span>
 <span id="annotated-cell-106-2"><a href="#annotated-cell-106-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
@@ -2847,7 +2842,7 @@ global y = 5</code></pre>
 </div>
 </div>
 <p>You can use a negative step size to generate a sequence of numbers in reverse order.</p>
-<div id="16e40207" class="cell" data-execution_count="112">
+<div id="f117b796" class="cell" data-execution_count="112">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-107"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-107" data-target-annotation="1">1</button><span id="annotated-cell-107-1" class="code-annotation-target"><a href="#annotated-cell-107-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">5</span>, <span class="dv">0</span>, <span class="op">-</span><span class="dv">1</span>):</span>
 <span id="annotated-cell-107-2"><a href="#annotated-cell-107-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(i)</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-annotation">
@@ -2867,7 +2862,7 @@ global y = 5</code></pre>
 </div>
 </div>
 <p>You can use the <code>range()</code> function to generate a sequence of numbers and iterate through them using a <code>for</code> loop to execute some code for each number in the sequence. In this example, we use the <code>range()</code> function to generate a sequence of numbers from 1 to 5 (inclusive) and calculate the compound interest for each year of an investment.</p>
-<div id="59cf6ce0" class="cell" data-execution_count="113">
+<div id="a4e193e2" class="cell" data-execution_count="113">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb203"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb203-1"><a href="#cb203-1" aria-hidden="true" tabindex="-1"></a>principal <span class="op">=</span> <span class="dv">1000</span></span>
 <span id="cb203-2"><a href="#cb203-2" aria-hidden="true" tabindex="-1"></a>rate <span class="op">=</span> <span class="fl">0.05</span></span>
 <span id="cb203-3"><a href="#cb203-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2886,7 +2881,7 @@ Year 5: Interest = 276.28</code></pre>
 <section id="continue-and-break-statements" class="level3" data-number="2.12.3">
 <h3 data-number="2.12.3" class="anchored" data-anchor-id="continue-and-break-statements"><span class="header-section-number">2.12.3</span> <code>continue</code> and <code>break</code> statements</h3>
 <p>You can use the <code>continue</code> and <code>break</code> statements to control the flow of a for loop. The <code>continue</code> statement skips the current iteration and continues with the next one. The <code>break</code> statement terminates the loop and transfers execution to the statement immediately following the loop.</p>
-<div id="18737726" class="cell" data-execution_count="114">
+<div id="c9a5a02b" class="cell" data-execution_count="114">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-109"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-109-1"><a href="#annotated-cell-109-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
 <span id="annotated-cell-109-2"><a href="#annotated-cell-109-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> i <span class="op">==</span> <span class="dv">3</span>:</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-109" data-target-annotation="1">1</button><span id="annotated-cell-109-3" class="code-annotation-target"><a href="#annotated-cell-109-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
@@ -2916,7 +2911,7 @@ Year 5: Interest = 276.28</code></pre>
 <section id="for-loops-with-lists" class="level3" data-number="2.12.4">
 <h3 data-number="2.12.4" class="anchored" data-anchor-id="for-loops-with-lists"><span class="header-section-number">2.12.4</span> <code>for</code> loops with lists</h3>
 <p>You can also loop over a collection of items using the <code>for</code> loop. For example, you can loop over a list of numbers to calculate the sum of all numbers in the list.</p>
-<div id="02885e2d" class="cell" data-execution_count="115">
+<div id="9666eabd" class="cell" data-execution_count="115">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb206"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb206-1"><a href="#cb206-1" aria-hidden="true" tabindex="-1"></a>daily_profit_losses <span class="op">=</span> [<span class="dv">1500</span>, <span class="dv">1200</span>, <span class="dv">1800</span>, <span class="dv">2300</span>, <span class="dv">900</span>]</span>
 <span id="cb206-2"><a href="#cb206-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb206-3"><a href="#cb206-3" aria-hidden="true" tabindex="-1"></a>total_pl <span class="op">=</span> <span class="dv">0</span></span>
@@ -2939,7 +2934,7 @@ Year 5: Interest = 276.28</code></pre>
 </div>
 <div class="callout-body-container callout-body">
 <p>Python provides several built-in functions that can be used to perform common tasks. For example, the <code>sum()</code> function can be used to calculate the sum of all numbers in a list.</p>
-<div id="3a84e5c2" class="cell" data-execution_count="116">
+<div id="db1d50d2" class="cell" data-execution_count="116">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb208"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb208-1"><a href="#cb208-1" aria-hidden="true" tabindex="-1"></a>daily_profit_losses <span class="op">=</span> [<span class="dv">1500</span>, <span class="dv">1200</span>, <span class="dv">1800</span>, <span class="dv">2300</span>, <span class="dv">900</span>]</span>
 <span id="cb208-2"><a href="#cb208-2" aria-hidden="true" tabindex="-1"></a>total_pl <span class="op">=</span> <span class="bu">sum</span>(daily_profit_losses)</span>
 <span id="cb208-3"><a href="#cb208-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Total P&amp;L for the period: </span><span class="sc">{</span>total_pl<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2950,7 +2945,7 @@ Year 5: Interest = 276.28</code></pre>
 </div>
 </div>
 <p>You can combine two lists of the same length using the <code>zip()</code> built-in function to loop over both lists at the same time.</p>
-<div id="44c5b8f6" class="cell" data-execution_count="117">
+<div id="a84ce6bb" class="cell" data-execution_count="117">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb210"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb210-1"><a href="#cb210-1" aria-hidden="true" tabindex="-1"></a>stock_prices <span class="op">=</span> [<span class="fl">150.25</span>, <span class="fl">1200.50</span>, <span class="fl">250.00</span>]</span>
 <span id="cb210-2"><a href="#cb210-2" aria-hidden="true" tabindex="-1"></a>quantities <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">20</span>]</span>
 <span id="cb210-3"><a href="#cb210-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2964,7 +2959,7 @@ Year 5: Interest = 276.28</code></pre>
 </div>
 </div>
 <p>You can use the <code>enumerate()</code> function to loop over a list and get the index of each item in the list.</p>
-<div id="14c3b2b9" class="cell" data-execution_count="118">
+<div id="63e0157b" class="cell" data-execution_count="118">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb212"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb212-1"><a href="#cb212-1" aria-hidden="true" tabindex="-1"></a>cash_flows <span class="op">=</span> [<span class="dv">100</span>, <span class="dv">200</span>, <span class="dv">300</span>, <span class="dv">400</span>, <span class="dv">500</span>]</span>
 <span id="cb212-2"><a href="#cb212-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb212-3"><a href="#cb212-3" aria-hidden="true" tabindex="-1"></a>discount_rate <span class="op">=</span> <span class="fl">0.1</span></span>
@@ -2998,7 +2993,7 @@ Total present value: 1171.78</code></pre>
 <p>In Python, an iterable is an object capable of returning its elements one at a time, such as a list, tuple, or string. An iterator is an object that keeps track of its current position within an iterable and provides a way to access the next element when required.</p>
 <p>Many built-in data types and functions in Python return iterables or iterators. The <code>zip()</code> function returns an iterator that produces tuples containing elements from the input iterables, and the <code>enumerate()</code> function returns an iterator that produces tuples containing the index and value of each item in the input iterable. The <code>range()</code> function is a bit different: it returns a lazy sequence rather than an iterator. Like an iterator, it does not build the whole list of numbers in memory, but unlike an iterator you can loop over it as many times as you want, ask for its length with <code>len()</code>, and index into it with <code>range(10)[3]</code>.</p>
 <p>There are many benefits to iterators, such as better memory efficiency and allowing you to work with infinite sequences, such as the sequence of all prime numbers. The trade-off is that an iterator only gives you its elements as you loop over it. Printing an iterator like the result of <code>zip()</code> works, but it doesn’t show you the elements: you just get something like <code>&lt;zip object at 0x...&gt;</code>. To see the elements, convert the iterator to a list or another collection using the <code>list()</code> function.</p>
-<div id="084d8180" class="cell" data-execution_count="119">
+<div id="2f5d0353" class="cell" data-execution_count="119">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb214"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb214-1"><a href="#cb214-1" aria-hidden="true" tabindex="-1"></a>stock_prices <span class="op">=</span> [<span class="fl">150.25</span>, <span class="fl">1200.50</span>, <span class="fl">250.00</span>]</span>
 <span id="cb214-2"><a href="#cb214-2" aria-hidden="true" tabindex="-1"></a>quantities <span class="op">=</span> [<span class="dv">10</span>, <span class="dv">5</span>, <span class="dv">20</span>]</span>
 <span id="cb214-3"><a href="#cb214-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3007,7 +3002,7 @@ Total present value: 1171.78</code></pre>
 <span id="cb214-6"><a href="#cb214-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"zipped: </span><span class="sc">{</span>zipped<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb214-7"><a href="#cb214-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"list(zipped): </span><span class="sc">{</span><span class="bu">list</span>(zipped)<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>zipped: &lt;zip object at 0x1139fdf40&gt;
+<pre><code>zipped: &lt;zip object at 0x114c2c800&gt;
 list(zipped): [(150.25, 10), (1200.5, 5), (250.0, 20)]</code></pre>
 </div>
 </div>
@@ -3019,7 +3014,7 @@ list(zipped): [(150.25, 10), (1200.5, 5), (250.0, 20)]</code></pre>
 <h3 data-number="2.12.5" class="anchored" data-anchor-id="nested-for-loops"><span class="header-section-number">2.12.5</span> Nested <code>for</code> loops</h3>
 <p>You can nest loops. The inner loop will be executed one time for each iteration of the outer loop.</p>
 <p>In this example, we have a list of products, each with a name, per-item profit margin, and a list of quantities sold at different times. The outer loop iterates through each product, while the inner loop iterates through the quantities for each product. The product’s profit is calculated by multiplying its margin by the quantity sold and adding it to the <code>product_profit</code> variable. The <code>total_profit</code> variable accumulates the profit for all products.</p>
-<div id="5d4c6993" class="cell" data-execution_count="120">
+<div id="078ab8cc" class="cell" data-execution_count="120">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb216"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb216-1"><a href="#cb216-1" aria-hidden="true" tabindex="-1"></a>products <span class="op">=</span> [</span>
 <span id="cb216-2"><a href="#cb216-2" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"name"</span>: <span class="st">"Product A"</span>, <span class="st">"margin"</span>: <span class="dv">10</span>, <span class="st">"quantities"</span>: [<span class="dv">5</span>, <span class="dv">10</span>, <span class="dv">15</span>]},</span>
 <span id="cb216-3"><a href="#cb216-3" aria-hidden="true" tabindex="-1"></a>    {<span class="st">"name"</span>: <span class="st">"Product B"</span>, <span class="st">"margin"</span>: <span class="dv">20</span>, <span class="st">"quantities"</span>: [<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">6</span>]},</span>
@@ -3050,7 +3045,7 @@ Total profit: 810</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb218"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb218-1"><a href="#cb218-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> condition:</span>
 <span id="cb218-2"><a href="#cb218-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># code to execute while the condition is True</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>In this example, we use a while loop to calculate the number of years it takes for an investment to double at a given interest rate.</p>
-<div id="cd377f40" class="cell" data-execution_count="121">
+<div id="2e6caed8" class="cell" data-execution_count="121">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb219"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb219-1"><a href="#cb219-1" aria-hidden="true" tabindex="-1"></a>principal <span class="op">=</span> <span class="dv">1000</span></span>
 <span id="cb219-2"><a href="#cb219-2" aria-hidden="true" tabindex="-1"></a>rate <span class="op">=</span> <span class="fl">0.05</span></span>
 <span id="cb219-3"><a href="#cb219-3" aria-hidden="true" tabindex="-1"></a>balance <span class="op">=</span> principal</span>
@@ -3076,7 +3071,7 @@ Total profit: 810</code></pre>
 <section id="list-comprehensions" class="level3" data-number="2.13.1">
 <h3 data-number="2.13.1" class="anchored" data-anchor-id="list-comprehensions"><span class="header-section-number">2.13.1</span> List comprehensions</h3>
 <p>List comprehension syntax consists of square brackets containing an expression followed by a for clause, then zero or more for or if clauses. The expression can be anything, meaning you can put in all kinds of objects in lists.</p>
-<div id="1f43d9f7" class="cell" data-execution_count="122">
+<div id="e421450b" class="cell" data-execution_count="122">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb221"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb221-1"><a href="#cb221-1" aria-hidden="true" tabindex="-1"></a><span class="co"># This is perfectly valid:</span></span>
 <span id="cb221-2"><a href="#cb221-2" aria-hidden="true" tabindex="-1"></a>squared1 <span class="op">=</span> []</span>
 <span id="cb221-3"><a href="#cb221-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">10</span>):</span>
@@ -3094,7 +3089,7 @@ Total profit: 810</code></pre>
 </div>
 </div>
 <p>You can use list comprehensions to transform items from a list into a new list using complex expressions.</p>
-<div id="e1561b2f" class="cell" data-execution_count="123">
+<div id="5f45730e" class="cell" data-execution_count="123">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb223"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb223-1"><a href="#cb223-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculate the percentage change for a list of stock prices</span></span>
 <span id="cb223-2"><a href="#cb223-2" aria-hidden="true" tabindex="-1"></a>stock_prices <span class="op">=</span> [<span class="fl">150.25</span>, <span class="fl">1200.50</span>, <span class="fl">250.00</span>, <span class="fl">175.00</span>, <span class="fl">305.75</span>]</span>
 <span id="cb223-3"><a href="#cb223-3" aria-hidden="true" tabindex="-1"></a>percentage_changes <span class="op">=</span> [</span>
@@ -3111,7 +3106,7 @@ Total profit: 810</code></pre>
 <section id="dictionary-comprehensions" class="level3" data-number="2.13.2">
 <h3 data-number="2.13.2" class="anchored" data-anchor-id="dictionary-comprehensions"><span class="header-section-number">2.13.2</span> Dictionary comprehensions</h3>
 <p>Similar to list comprehensions, dictionary comprehensions use a single line of code to define the structure of the new dictionary.</p>
-<div id="e2741fcf" class="cell" data-execution_count="124">
+<div id="a60fcc60" class="cell" data-execution_count="124">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb225"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb225-1"><a href="#cb225-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a dictionary mapping numbers to their squares</span></span>
 <span id="cb225-2"><a href="#cb225-2" aria-hidden="true" tabindex="-1"></a>squares <span class="op">=</span> {i: i<span class="op">**</span><span class="dv">2</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>)}</span>
 <span id="cb225-3"><a href="#cb225-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3124,7 +3119,7 @@ Total profit: 810</code></pre>
 <section id="filtering-and-transforming" class="level3" data-number="2.13.3">
 <h3 data-number="2.13.3" class="anchored" data-anchor-id="filtering-and-transforming"><span class="header-section-number">2.13.3</span> Filtering and transforming</h3>
 <p>You can use conditional statements in list and dictionary comprehensions to filter items from the source iterable.</p>
-<div id="de4ec026" class="cell" data-execution_count="125">
+<div id="352dee3e" class="cell" data-execution_count="125">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb227"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb227-1"><a href="#cb227-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a dictionary mapping even numbers to their cubes</span></span>
 <span id="cb227-2"><a href="#cb227-2" aria-hidden="true" tabindex="-1"></a>even_cubes <span class="op">=</span> {i: i<span class="op">**</span><span class="dv">3</span> <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>) <span class="cf">if</span> i <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>}</span>
 <span id="cb227-3"><a href="#cb227-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3134,7 +3129,7 @@ Total profit: 810</code></pre>
 </div>
 </div>
 <p>You can transform the items in the source iterable before adding them to the new list or dictionary.</p>
-<div id="35e9e1a0" class="cell" data-execution_count="126">
+<div id="770fe098" class="cell" data-execution_count="126">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb229"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb229-1"><a href="#cb229-1" aria-hidden="true" tabindex="-1"></a><span class="co"># List of stock symbols and prices</span></span>
 <span id="cb229-2"><a href="#cb229-2" aria-hidden="true" tabindex="-1"></a>stock_data <span class="op">=</span> [(<span class="st">"AAPL"</span>, <span class="fl">150.25</span>), (<span class="st">"GOOG"</span>, <span class="fl">1200.50</span>), (<span class="st">"MSFT"</span>, <span class="fl">250.00</span>)]</span>
 <span id="cb229-3"><a href="#cb229-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -3150,7 +3145,7 @@ Total profit: 810</code></pre>
 <section id="nested-comprehensions" class="level3" data-number="2.13.4">
 <h3 data-number="2.13.4" class="anchored" data-anchor-id="nested-comprehensions"><span class="header-section-number">2.13.4</span> Nested comprehensions</h3>
 <p>You can nest comprehensions inside other comprehensions to create complex data structures.</p>
-<div id="b1ea8e92" class="cell" data-execution_count="127">
+<div id="6549e0fb" class="cell" data-execution_count="127">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-121"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-121-1"><a href="#annotated-cell-121-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a list of (stock, prices) tuples</span></span>
 <span id="annotated-cell-121-2"><a href="#annotated-cell-121-2" aria-hidden="true" tabindex="-1"></a>stock_data <span class="op">=</span> [</span>
 <span id="annotated-cell-121-3"><a href="#annotated-cell-121-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"AAPL"</span>, [<span class="fl">150.25</span>, <span class="fl">150.50</span>, <span class="fl">150.75</span>]),</span>
@@ -3232,7 +3227,7 @@ Total profit: 810</code></pre>
 <li><code>"x"</code> - exclusive creation (fails if the file already exists)</li>
 </ul>
 <p>For text files, you can read the entire contents at once or process line by line:</p>
-<div id="525ad2fe" class="cell" data-execution_count="128">
+<div id="72156e63" class="cell" data-execution_count="128">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb235"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb235-1"><a href="#cb235-1" aria-hidden="true" tabindex="-1"></a><span class="co"># First, let's create a sample file to work with</span></span>
 <span id="cb235-2"><a href="#cb235-2" aria-hidden="true" tabindex="-1"></a>sample_data <span class="op">=</span> <span class="st">"""Date,Ticker,Price</span></span>
 <span id="cb235-3"><a href="#cb235-3" aria-hidden="true" tabindex="-1"></a><span class="st">2024-01-02,AAPL,185.64</span></span>
@@ -3255,7 +3250,7 @@ Total profit: 810</code></pre>
 </div>
 </div>
 <p>For processing files line by line, you can iterate directly over the file object:</p>
-<div id="000e2603" class="cell" data-execution_count="129">
+<div id="0508fb8f" class="cell" data-execution_count="129">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb237"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb237-1"><a href="#cb237-1" aria-hidden="true" tabindex="-1"></a><span class="cf">with</span> <span class="bu">open</span>(<span class="st">"sample_prices.csv"</span>, <span class="st">"r"</span>) <span class="im">as</span> f:</span>
 <span id="cb237-2"><a href="#cb237-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> line <span class="kw">in</span> f:</span>
 <span id="cb237-3"><a href="#cb237-3" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f"Line: </span><span class="sc">{</span>line<span class="sc">.</span>strip()<span class="sc">}</span><span class="ss">"</span>)  <span class="co"># strip() removes the newline character</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -3287,7 +3282,7 @@ Line: 2024-01-03,AAPL,184.25</code></pre>
 <section id="working-with-paths-using-pathlib" class="level3" data-number="2.14.3">
 <h3 data-number="2.14.3" class="anchored" data-anchor-id="working-with-paths-using-pathlib"><span class="header-section-number">2.14.3</span> Working with paths using <code>pathlib</code></h3>
 <p>Python’s <code>pathlib</code> module provides a modern, object-oriented approach to working with file paths. Instead of manipulating path strings directly, you work with <code>Path</code> objects that understand the structure of file paths on your operating system.</p>
-<div id="7862ce51" class="cell" data-execution_count="130">
+<div id="50610e05" class="cell" data-execution_count="130">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb240"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb240-1"><a href="#cb240-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb240-2"><a href="#cb240-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb240-3"><a href="#cb240-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a Path object</span></span>
@@ -3307,7 +3302,7 @@ File extension: .csv</code></pre>
 </div>
 <p>The <code>/</code> operator for joining paths is particularly elegant. It works correctly across different operating systems, so you don’t need to worry about whether to use forward slashes or backslashes.</p>
 <p><code>Path</code> objects have convenient methods for common file operations:</p>
-<div id="948245f2" class="cell" data-execution_count="131">
+<div id="5af84c5a" class="cell" data-execution_count="131">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb242"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb242-1"><a href="#cb242-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb242-2"><a href="#cb242-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb242-3"><a href="#cb242-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Check if a file exists</span></span>
@@ -3326,7 +3321,7 @@ First 50 characters: Date,Ticker,Price
 </div>
 </div>
 <p>For simple read and write operations, <code>Path</code> methods like <code>read_text()</code> and <code>write_text()</code> are often more concise than using <code>open()</code>:</p>
-<div id="2b4a9f9a" class="cell" data-execution_count="132">
+<div id="c1a32c8b" class="cell" data-execution_count="132">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb244"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb244-1"><a href="#cb244-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb244-2"><a href="#cb244-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb244-3"><a href="#cb244-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Write text to a file</span></span>
@@ -3343,7 +3338,7 @@ First 50 characters: Date,Ticker,Price
 </div>
 </div>
 <p>When you need more control, such as reading line by line or appending to a file, <code>Path</code> objects work seamlessly with <code>open()</code>:</p>
-<div id="0031c8b8" class="cell" data-execution_count="133">
+<div id="9acd92e4" class="cell" data-execution_count="133">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb246"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb246-1"><a href="#cb246-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb246-2"><a href="#cb246-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb246-3"><a href="#cb246-3" aria-hidden="true" tabindex="-1"></a>file_path <span class="op">=</span> Path(<span class="st">"sample_prices.csv"</span>)</span>
@@ -3394,7 +3389,7 @@ First 50 characters: Date,Ticker,Price
 </div>
 </div>
 <p>Pattern matching is implemented using the <code>match</code> statement, which is similar to a switch-case statement in other languages but with more advanced capabilities. The <code>match</code> statement takes an expression and a series of cases. Each <code>case</code> is a pattern that is matched against the expression in turn. If the pattern matches, the code in that case is executed, otherwise, the next case is checked. The <code>match</code> statement can also have a case with the wildcard pattern <code>_</code>, which will always match. If no pattern matches and there is no <code>case _</code>, nothing happens: Python simply moves on to the code after the <code>match</code> statement without raising an error. This is worth remembering when a branch you expected to run seems to be skipped; adding a <code>case _</code> that prints or raises something is a good way to catch unexpected inputs.</p>
-<div id="cdaf62c9" class="cell" data-execution_count="135">
+<div id="744103a1" class="cell" data-execution_count="135">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb248"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb248-1"><a href="#cb248-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> process_transaction(transaction: <span class="bu">tuple</span>):</span>
 <span id="cb248-2"><a href="#cb248-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">match</span> transaction:</span>
 <span id="cb248-3"><a href="#cb248-3" aria-hidden="true" tabindex="-1"></a>        case (<span class="st">"deposit"</span>, amount):</span>

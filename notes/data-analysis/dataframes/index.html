@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>11&nbsp; Introduction to DataFrames – Empirical Finance</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -75,14 +69,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../data-analysis/index.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-2a1a1914d861ccdc16544b75d36f383a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-a074a9bc3144aa89f5d2a8631a82ff09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -463,7 +458,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="basic-operations" class="level3" data-number="11.3.1">
 <h3 data-number="11.3.1" class="anchored" data-anchor-id="basic-operations"><span class="header-section-number">11.3.1</span> Basic Operations</h3>
 <p>Let’s start with creating and manipulating a simple DataFrame:</p>
-<div id="8ad8979a" class="cell" data-execution_count="1">
+<div id="c99118b8" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-1"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="1">1</button><span id="annotated-cell-1-1" class="code-annotation-target"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-1" data-target-annotation="2">2</button><span id="annotated-cell-1-3" class="code-annotation-target"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> pd.DataFrame({</span>
@@ -570,7 +565,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>pandas provides multiple ways to select data, which can be confusing at first but powerful once mastered. pandas is somewhat unique in this regard: Polars and DuckDB don’t rely on indexing the same way pandas does—they basically treat all columns the same. In pandas, the index column (or columns, if there’s a multi-index) has a special status that affects how the DataFrame behaves.</p>
 <section id="column-selection" class="level4" data-number="11.3.2.1">
 <h4 data-number="11.3.2.1" class="anchored" data-anchor-id="column-selection"><span class="header-section-number">11.3.2.1</span> Column Selection</h4>
-<div id="9797b326" class="cell" data-execution_count="2">
+<div id="07e1a16a" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select a single column (returns a Series)</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>prices <span class="op">=</span> df[<span class="st">'price'</span>]</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>prices</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -584,7 +579,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 Name: price, dtype: float64</code></pre>
 </div>
 </div>
-<div id="9790a7ec" class="cell" data-execution_count="3">
+<div id="20668b6f" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select multiple columns (returns a DataFrame)</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>subset <span class="op">=</span> df[[<span class="st">'ticker'</span>, <span class="st">'price'</span>]]</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>subset</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -642,7 +637,7 @@ Name: price, dtype: float64</code></pre>
 <section id="row-selection-with-.loc-and-.iloc" class="level4" data-number="11.3.2.2">
 <h4 data-number="11.3.2.2" class="anchored" data-anchor-id="row-selection-with-.loc-and-.iloc"><span class="header-section-number">11.3.2.2</span> Row Selection with .loc and .iloc</h4>
 <p>pandas distinguishes between label-based indexing (<code>.loc</code>) and position-based indexing (<code>.iloc</code>):</p>
-<div id="ed073424" class="cell" data-execution_count="4">
+<div id="d693cb13" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select rows 0-2 by position</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>df.iloc[<span class="dv">0</span>:<span class="dv">3</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -687,7 +682,7 @@ Name: price, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="be23eded" class="cell" data-execution_count="5">
+<div id="2dc81dc4" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># If we set an index, we can use .loc with labels</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>df_indexed <span class="op">=</span> df.set_index(<span class="st">'date'</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>df_indexed.loc[<span class="st">'2024-01-01'</span>:<span class="st">'2024-01-03'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -775,7 +770,7 @@ Name: price, dtype: float64</code></pre>
 <section id="boolean-indexing" class="level4" data-number="11.3.2.3">
 <h4 data-number="11.3.2.3" class="anchored" data-anchor-id="boolean-indexing"><span class="header-section-number">11.3.2.3</span> Boolean Indexing</h4>
 <p>Filtering data is a core operation in empirical finance:</p>
-<div id="2989127a" class="cell" data-execution_count="6">
+<div id="0e55f9f3" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select rows where price &gt; 150</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>high_price <span class="op">=</span> df[df[<span class="st">'price'</span>] <span class="op">&gt;</span> <span class="dv">150</span>]</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>high_price</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -829,7 +824,7 @@ Name: price, dtype: float64</code></pre>
 </div>
 </div>
 <p>The expression inside the square brackets (<code>df['price'] &gt; 150</code>) is itself a Series of Boolean values. Let’s look at what it produces:</p>
-<div id="81d1d3d1" class="cell" data-execution_count="7">
+<div id="e1e0dd82" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># The condition produces a Boolean Series</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'price'</span>] <span class="op">&gt;</span> <span class="dv">150</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="7">
@@ -843,7 +838,7 @@ Name: price, dtype: bool</code></pre>
 </div>
 </div>
 <p>The rows that get selected are those where the Boolean value is <code>True</code>.</p>
-<div id="ed816c9d" class="cell" data-execution_count="8">
+<div id="00cd96f3" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Multiple conditions: AAPL stocks with price &gt; 150</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>aapl_high <span class="op">=</span> df[(df[<span class="st">'ticker'</span>] <span class="op">==</span> <span class="st">'AAPL'</span>) <span class="op">&amp;</span> (df[<span class="st">'price'</span>] <span class="op">&gt;</span> <span class="dv">150</span>)]</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>aapl_high</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -882,7 +877,7 @@ Name: price, dtype: bool</code></pre>
 </div>
 </div>
 </div>
-<div id="d9621e96" class="cell" data-execution_count="9">
+<div id="492395a4" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Using query method for more readable syntax</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> df.query(<span class="st">'ticker == "AAPL" and price &gt; 150'</span>)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>result</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -926,7 +921,7 @@ Name: price, dtype: bool</code></pre>
 <section id="creating-new-columns" class="level3" data-number="11.3.3">
 <h3 data-number="11.3.3" class="anchored" data-anchor-id="creating-new-columns"><span class="header-section-number">11.3.3</span> Creating New Columns</h3>
 <p>A common operation is creating new columns from existing ones. When you perform arithmetic operations between columns, pandas aligns them by index and applies the operation element by element:</p>
-<div id="e615c36d" class="cell" data-execution_count="10">
+<div id="63b9dcd5" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-10-1"><a href="#annotated-cell-10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a new column by multiplying two existing columns</span></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-10" data-target-annotation="1">1</button><span id="annotated-cell-10-2" class="code-annotation-target"><a href="#annotated-cell-10-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'dollar_volume'</span>] <span class="op">=</span> df[<span class="st">'price'</span>] <span class="op">*</span> df[<span class="st">'volume'</span>]</span>
 <span id="annotated-cell-10-3"><a href="#annotated-cell-10-3" aria-hidden="true" tabindex="-1"></a>df</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1009,7 +1004,7 @@ Name: price, dtype: bool</code></pre>
 </div>
 </div>
 <p>When you multiply or add a scalar, it applies to all elements in the column:</p>
-<div id="e58e6f97" class="cell" data-execution_count="11">
+<div id="ca6fb972" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-11"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-11-1"><a href="#annotated-cell-11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Multiply a column by a scalar</span></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-11" data-target-annotation="1">1</button><span id="annotated-cell-11-2" class="code-annotation-target"><a href="#annotated-cell-11-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'price_cents'</span>] <span class="op">=</span> df[<span class="st">'price'</span>] <span class="op">*</span> <span class="dv">100</span></span>
 <span id="annotated-cell-11-3"><a href="#annotated-cell-11-3" aria-hidden="true" tabindex="-1"></a>df</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1099,7 +1094,7 @@ Name: price, dtype: bool</code></pre>
 </div>
 </div>
 <p>You can also combine columns with different operations:</p>
-<div id="88877ae9" class="cell" data-execution_count="12">
+<div id="a9d47dc2" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Combining columns with arithmetic</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>df[<span class="st">'avg_price_per_share'</span>] <span class="op">=</span> df[<span class="st">'dollar_volume'</span>] <span class="op">/</span> df[<span class="st">'volume'</span>]</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>df[[<span class="st">'ticker'</span>, <span class="st">'price'</span>, <span class="st">'avg_price_per_share'</span>]]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1203,7 +1198,7 @@ Name: price, dtype: bool</code></pre>
 <p><strong>The expression API</strong> provides a composable syntax for data transformations that is not identical to pandas. Users coming from the R tidyverse may find it feels more familiar than pandas’ approach. Expressions can be combined and optimized together, leading to more efficient execution.</p>
 <section id="basic-operations-1" class="level3" data-number="11.4.1">
 <h3 data-number="11.4.1" class="anchored" data-anchor-id="basic-operations-1"><span class="header-section-number">11.4.1</span> Basic Operations</h3>
-<div id="9af089a2" class="cell" data-execution_count="13">
+<div id="69558fc4" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-13"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-13" data-target-annotation="1">1</button><span id="annotated-cell-13-1" class="code-annotation-target"><a href="#annotated-cell-13-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
 <span id="annotated-cell-13-2"><a href="#annotated-cell-13-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="annotated-cell-13-3"><a href="#annotated-cell-13-3" aria-hidden="true" tabindex="-1"></a>df_pl <span class="op">=</span> pl.DataFrame({</span>
@@ -1292,7 +1287,7 @@ Name: price, dtype: bool</code></pre>
 <section id="the-expression-api" class="level3" data-number="11.4.2">
 <h3 data-number="11.4.2" class="anchored" data-anchor-id="the-expression-api"><span class="header-section-number">11.4.2</span> The Expression API</h3>
 <p>Polars introduces an expression-based API that is more composable than pandas:</p>
-<div id="3a64dff5" class="cell" data-execution_count="14">
+<div id="c1237d13" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-14"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-14-1"><a href="#annotated-cell-14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select and transform columns</span></span>
 <span id="annotated-cell-14-2"><a href="#annotated-cell-14-2" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> df_pl.select([</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="1">1</button><span id="annotated-cell-14-3" class="code-annotation-target"><a href="#annotated-cell-14-3" aria-hidden="true" tabindex="-1"></a>    pl.col(<span class="st">'ticker'</span>),</span>
@@ -1370,7 +1365,7 @@ Name: price, dtype: bool</code></pre>
 </div>
 </div>
 </div>
-<div id="dd29c6bb" class="cell" data-execution_count="15">
+<div id="bb24ce09" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Filtering with expressions</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>high_price_pl <span class="op">=</span> df_pl.<span class="bu">filter</span>(pl.col(<span class="st">'price'</span>) <span class="op">&gt;</span> <span class="dv">150</span>)</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>high_price_pl</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1428,7 +1423,7 @@ Name: price, dtype: bool</code></pre>
 </div>
 </div>
 </div>
-<div id="85b9d200" class="cell" data-execution_count="16">
+<div id="ee21ebb9" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-16"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-16-1"><a href="#annotated-cell-16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Chaining operations</span></span>
 <span id="annotated-cell-16-2"><a href="#annotated-cell-16-2" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> (</span>
 <span id="annotated-cell-16-3"><a href="#annotated-cell-16-3" aria-hidden="true" tabindex="-1"></a>    df_pl</span>
@@ -1491,7 +1486,7 @@ Name: price, dtype: bool</code></pre>
 <section id="lazy-evaluation" class="level3" data-number="11.4.3">
 <h3 data-number="11.4.3" class="anchored" data-anchor-id="lazy-evaluation"><span class="header-section-number">11.4.3</span> Lazy Evaluation</h3>
 <p>Polars’ lazy API builds a query plan and optimizes it before execution:</p>
-<div id="bdcc1325" class="cell" data-execution_count="17">
+<div id="0b8d4fa9" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-17"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-17" data-target-annotation="1">1</button><span id="annotated-cell-17-1" class="code-annotation-target"><a href="#annotated-cell-17-1" aria-hidden="true" tabindex="-1"></a>lazy_df <span class="op">=</span> df_pl.lazy()</span>
 <span id="annotated-cell-17-2"><a href="#annotated-cell-17-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="annotated-cell-17-3"><a href="#annotated-cell-17-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Build a query (nothing executes yet)</span></span>
@@ -1580,7 +1575,7 @@ Name: price, dtype: bool</code></pre>
 </section>
 <section id="grouping-and-aggregation" class="level3" data-number="11.4.4">
 <h3 data-number="11.4.4" class="anchored" data-anchor-id="grouping-and-aggregation"><span class="header-section-number">11.4.4</span> Grouping and Aggregation</h3>
-<div id="1ade088b" class="cell" data-execution_count="18">
+<div id="ceb0f2be" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Group by with multiple aggregations</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>summary_pl <span class="op">=</span> df_pl.group_by(<span class="st">'ticker'</span>).agg([</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    pl.col(<span class="st">'price'</span>).mean().alias(<span class="st">'avg_price'</span>),</span>
@@ -1614,29 +1609,29 @@ Name: price, dtype: bool</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
+<td>"GOOG"</td>
+<td>141.3</td>
+<td>1.697056</td>
+<td>1930000</td>
+</tr>
+<tr class="even">
 <td>"MSFT"</td>
 <td>379.55</td>
 <td>0.919239</td>
 <td>1620000</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>"AAPL"</td>
 <td>151.4</td>
 <td>1.272792</td>
 <td>2050000</td>
-</tr>
-<tr class="odd">
-<td>"GOOG"</td>
-<td>141.3</td>
-<td>1.697056</td>
-<td>1930000</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
 </div>
-<div id="71cbf9dd" class="cell" data-execution_count="19">
+<div id="ed0c4e03" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Window functions for returns calculation</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>df_pl_sorted <span class="op">=</span> df_pl.sort([<span class="st">'ticker'</span>, <span class="st">'date'</span>])</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>df_with_returns <span class="op">=</span> df_pl_sorted.with_columns(</span>
@@ -1755,7 +1750,7 @@ Name: price, dtype: bool</code></pre>
 </section>
 <section id="basic-usage" class="level3" data-number="11.5.2">
 <h3 data-number="11.5.2" class="anchored" data-anchor-id="basic-usage"><span class="header-section-number">11.5.2</span> Basic Usage</h3>
-<div id="3e1eec36" class="cell" data-execution_count="20">
+<div id="17311f8f" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-20"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-20-1"><a href="#annotated-cell-20-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> duckdb</span>
 <span id="annotated-cell-20-2"><a href="#annotated-cell-20-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="annotated-cell-20-3"><a href="#annotated-cell-20-3" aria-hidden="true" tabindex="-1"></a>result <span class="op">=</span> duckdb.sql(<span class="st">"""</span></span>
@@ -1818,7 +1813,7 @@ Name: price, dtype: bool</code></pre>
 </section>
 <section id="advanced-sql-operations" class="level3" data-number="11.5.3">
 <h3 data-number="11.5.3" class="anchored" data-anchor-id="advanced-sql-operations"><span class="header-section-number">11.5.3</span> Advanced SQL Operations</h3>
-<div id="5d84d463" class="cell" data-execution_count="21">
+<div id="d7225074" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Window functions for returns</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>returns_sql <span class="op">=</span> duckdb.sql(<span class="st">"""</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT ticker,</span></span>
@@ -1893,7 +1888,7 @@ Name: price, dtype: bool</code></pre>
 </div>
 </div>
 </div>
-<div id="6bda092e" class="cell" data-execution_count="22">
+<div id="580853aa" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Complex filtering and aggregation</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>analysis <span class="op">=</span> duckdb.sql(<span class="st">"""</span></span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="st">    WITH high_volume AS (</span></span>
@@ -1946,7 +1941,7 @@ Name: price, dtype: bool</code></pre>
 <section id="integration-with-multiple-sources" class="level3" data-number="11.5.4">
 <h3 data-number="11.5.4" class="anchored" data-anchor-id="integration-with-multiple-sources"><span class="header-section-number">11.5.4</span> Integration with Multiple Sources</h3>
 <p>DuckDB can query multiple DataFrame types simultaneously:</p>
-<div id="ac850cb0" class="cell" data-execution_count="23">
+<div id="65b7c0c4" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Query both pandas and Polars DataFrames in one query</span></span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>combined <span class="op">=</span> duckdb.sql(<span class="st">"""</span></span>
 <span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT</span></span>
@@ -1981,15 +1976,15 @@ Name: price, dtype: bool</code></pre>
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">1</th>
-<td>MSFT</td>
-<td>379.55</td>
-<td>379.55</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">2</th>
 <td>AAPL</td>
 <td>151.40</td>
 <td>151.40</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>MSFT</td>
+<td>379.55</td>
+<td>379.55</td>
 </tr>
 </tbody>
 </table>
@@ -2001,7 +1996,7 @@ Name: price, dtype: bool</code></pre>
 <section id="duckdb-relations-api" class="level3" data-number="11.5.5">
 <h3 data-number="11.5.5" class="anchored" data-anchor-id="duckdb-relations-api"><span class="header-section-number">11.5.5</span> DuckDB Relations API</h3>
 <p>For a more programmatic interface, DuckDB provides a relational API:</p>
-<div id="0348b3f8" class="cell" data-execution_count="24">
+<div id="7c403464" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-24"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><button class="code-annotation-anchor" data-target-cell="annotated-cell-24" data-target-annotation="1">1</button><span id="annotated-cell-24-1" class="code-annotation-target"><a href="#annotated-cell-24-1" aria-hidden="true" tabindex="-1"></a>rel <span class="op">=</span> duckdb.sql(<span class="st">"SELECT * FROM df"</span>)</span>
 <span id="annotated-cell-24-2"><a href="#annotated-cell-24-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="annotated-cell-24-3"><a href="#annotated-cell-24-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Chain operations</span></span>
@@ -2114,7 +2109,7 @@ Name: price, dtype: bool</code></pre>
 <section id="hybrid-approaches" class="level3" data-number="11.6.4">
 <h3 data-number="11.6.4" class="anchored" data-anchor-id="hybrid-approaches"><span class="header-section-number">11.6.4</span> Hybrid Approaches</h3>
 <p>You don’t need to choose just one. Modern workflows often combine tools:</p>
-<div id="1b32692f" class="cell" data-execution_count="25">
+<div id="7b016bbb" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Read large file with DuckDB</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>duckdb_result <span class="op">=</span> duckdb.sql(<span class="st">"""</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="st">    SELECT ticker, date, price, volume</span></span>

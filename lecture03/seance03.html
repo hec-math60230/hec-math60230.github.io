@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="fr"><head>
-<script src="seance03_files/libs/clipboard/clipboard.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="seance03_files/libs/clipboard/clipboard.min.js"></script>
 <script src="seance03_files/libs/quarto-html/tabby.min.js"></script>
 <script src="seance03_files/libs/quarto-html/popper.min.js"></script>
 <script src="seance03_files/libs/quarto-html/tippy.umd.min.js"></script>
 <link href="seance03_files/libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="seance03_files/libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="seance03_files/libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="seance03_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <link href="seance03_files/libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="seance03_files/libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.10.19">
+  <meta name="generator" content="quarto-1.8.27">
 
   <meta name="author" content="Vincent Grégoire">
   <title>Séance 3&nbsp;: Données financières et pandas</title>
@@ -19,16 +19,10 @@
   <link rel="stylesheet" href="seance03_files/libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="seance03_files/libs/revealjs/dist/reveal.css">
   <style>
-    /* Default styles provided by pandoc.
-    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-    */
+    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: 1.5em;}
-    div.column{flex: auto;}
-    @media screen {
-    div.columns{gap: min(4vw, 1.5em);}
-    div.column{overflow-x: auto;}
-    }
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -103,7 +97,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="seance03_files/libs/revealjs/dist/theme/quarto-c1ca8b9d746275e3d0b0d015dc4fd638.css">
+  <link rel="stylesheet" href="seance03_files/libs/revealjs/dist/theme/quarto-a4185c6a1093a9686dd8393566cb05bb.css">
   <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
   <script>document.addEventListener("DOMContentLoaded", function () {
  var mathElements = document.getElementsByClassName("math");
@@ -218,6 +212,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&amp;family=Noto+Sans:ital,wght@0,100..900;1,100..900&amp;family=Noto+Serif:ital,wght@0,100..900;1,100..900&amp;family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+  
+  <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
 </head>
 <body class="quarto-light">
   <div class="reveal">
@@ -230,7 +227,7 @@
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Vincent Grégoire
+Vincent Grégoire 
 </div>
 <div class="quarto-title-author-email">
 <a href="mailto:vincent.gregoire@hec.ca">vincent.gregoire@hec.ca</a>
@@ -387,8 +384,1437 @@ Vincent Grégoire
 <p><img data-src="images/DuckDB_Logo-horizontal.svg"></p>
 </div></div>
 </section>
-<section id="démonstration" class="slide level2">
-<h2>Démonstration !</h2>
+<section id="un-dataframe-est-un-tableau" class="slide level2">
+<h2>Un DataFrame est un tableau</h2>
+<div id="577e7267" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href=""></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-2"><a href=""></a></span>
+<span id="cb1-3"><a href=""></a><span class="co"># get the file first: uv run python lecture03/data/get_crsp.py</span></span>
+<span id="cb1-4"><a href=""></a>stocks <span class="op">=</span> pd.read_csv(<span class="st">"data/stocks.csv"</span>, parse_dates<span class="op">=</span>[<span class="st">"date"</span>])</span>
+<span id="cb1-5"><a href=""></a>stocks.head()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="1">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">exchange</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">ret</th>
+<th data-quarto-table-cell-role="th">volume</th>
+<th data-quarto-table-cell-role="th">shares_m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019-01-02</td>
+<td>AAPL</td>
+<td>NASDAQ</td>
+<td>157.92</td>
+<td>0.001141</td>
+<td>37066356</td>
+<td>4729.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2019-01-02</td>
+<td>GE</td>
+<td>NYSE</td>
+<td>8.05</td>
+<td>0.063408</td>
+<td>129354094</td>
+<td>8698.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2019-01-02</td>
+<td>JPM</td>
+<td>NYSE</td>
+<td>99.31</td>
+<td>0.017312</td>
+<td>15670850</td>
+<td>3325.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>2019-01-02</td>
+<td>MSFT</td>
+<td>NASDAQ</td>
+<td>101.12</td>
+<td>-0.004430</td>
+<td>35347045</td>
+<td>7683.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>2019-01-02</td>
+<td>XOM</td>
+<td>NYSE</td>
+<td>69.69</td>
+<td>0.021997</td>
+<td>16727246</td>
+<td>4233.8</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<ul>
+<li>Chaque <strong>colonne</strong> a un nom et contient un seul type de données.</li>
+<li>Chaque <strong>ligne</strong> est une observation. Ici : une action, un jour.</li>
+<li>Les nombres en gras à gauche sont l’<strong>index</strong> : les étiquettes des lignes.</li>
+</ul>
+<p><em>Données : cinq actions américaines, du 2 au 18 janvier 2019. <code>ret</code> est le rendement quotidien, <code>shares_m</code> le nombre d’actions en millions.</em></p>
+</section>
+<section id="dabord-regarder-le-tableau" class="slide level2">
+<h2>D’abord, regarder le tableau</h2>
+<div id="cd9a3fe8" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href=""></a>stocks.shape</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="2">
+<pre><code>(65, 7)</code></pre>
+</div>
+</div>
+<div id="599d4dc5" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href=""></a>stocks.dtypes</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<pre><code>date        datetime64[us]
+ticker                 str
+exchange               str
+price              float64
+ret                float64
+volume               int64
+shares_m           float64
+dtype: object</code></pre>
+</div>
+</div>
+<div id="854fcf3e" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href=""></a>stocks.describe()</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="4">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">ret</th>
+<th data-quarto-table-cell-role="th">volume</th>
+<th data-quarto-table-cell-role="th">shares_m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">count</th>
+<td>65</td>
+<td>65.000000</td>
+<td>65.000000</td>
+<td>6.500000e+01</td>
+<td>65.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">mean</th>
+<td>2019-01-10 07:23:04.615384</td>
+<td>87.280923</td>
+<td>0.006091</td>
+<td>4.358234e+07</td>
+<td>5733.796923</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">min</th>
+<td>2019-01-02 00:00:00</td>
+<td>8.050000</td>
+<td>-0.099607</td>
+<td>9.790134e+06</td>
+<td>3325.400000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">25%</th>
+<td>2019-01-07 00:00:00</td>
+<td>71.520000</td>
+<td>-0.004474</td>
+<td>1.567085e+07</td>
+<td>4233.800000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">50%</th>
+<td>2019-01-10 00:00:00</td>
+<td>100.570000</td>
+<td>0.004098</td>
+<td>2.984382e+07</td>
+<td>4729.800000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">75%</th>
+<td>2019-01-15 00:00:00</td>
+<td>105.010000</td>
+<td>0.016226</td>
+<td>4.509888e+07</td>
+<td>7683.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">max</th>
+<td>2019-01-18 00:00:00</td>
+<td>157.920000</td>
+<td>0.063408</td>
+<td>1.796844e+08</td>
+<td>8698.100000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">std</th>
+<td>NaN</td>
+<td>47.474795</td>
+<td>0.023021</td>
+<td>3.941594e+07</td>
+<td>2096.919348</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<ul>
+<li><code>shape</code> : nombre de lignes, puis de colonnes.</li>
+<li><code>dtypes</code> : type de chaque colonne. Les dates sont-elles des dates ?</li>
+<li><code>describe()</code> : statistiques descriptives. <code>4.358234e+07</code> ≈ 44 millions.</li>
+</ul>
+</section>
+<section id="choisir-des-colonnes" class="slide level2">
+<h2>Choisir des colonnes</h2>
+<p>Un nom donne une colonne, appelée <strong>Series</strong> :</p>
+<div id="00431677" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href=""></a>stocks[<span class="st">"price"</span>].head(<span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="5">
+<pre><code>0    157.92
+1      8.05
+2     99.31
+Name: price, dtype: float64</code></pre>
+</div>
+</div>
+<p>Une liste de noms donne un tableau plus petit, un <strong>DataFrame</strong> :</p>
+<div id="6ab43a01" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href=""></a>stocks[[<span class="st">"date"</span>, <span class="st">"ticker"</span>, <span class="st">"price"</span>]].head(<span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="6">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">price</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019-01-02</td>
+<td>AAPL</td>
+<td>157.92</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2019-01-02</td>
+<td>GE</td>
+<td>8.05</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2019-01-02</td>
+<td>JPM</td>
+<td>99.31</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="choisir-des-lignes-par-position" class="slide level2">
+<h2>Choisir des lignes par position</h2>
+<p><code>iloc</code> compte les lignes à partir de 0, comme une liste python. La fin n’est pas incluse.</p>
+<div id="33ace859" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href=""></a>stocks.iloc[<span class="dv">0</span>:<span class="dv">3</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">exchange</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">ret</th>
+<th data-quarto-table-cell-role="th">volume</th>
+<th data-quarto-table-cell-role="th">shares_m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019-01-02</td>
+<td>AAPL</td>
+<td>NASDAQ</td>
+<td>157.92</td>
+<td>0.001141</td>
+<td>37066356</td>
+<td>4729.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2019-01-02</td>
+<td>GE</td>
+<td>NYSE</td>
+<td>8.05</td>
+<td>0.063408</td>
+<td>129354094</td>
+<td>8698.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2019-01-02</td>
+<td>JPM</td>
+<td>NYSE</td>
+<td>99.31</td>
+<td>0.017312</td>
+<td>15670850</td>
+<td>3325.4</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="4749afe1" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href=""></a>stocks.iloc[<span class="dv">0</span>][<span class="st">"ticker"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>'AAPL'</code></pre>
+</div>
+</div>
+</section>
+<section id="lindex-les-étiquettes-des-lignes" class="slide level2">
+<h2>L’index : les étiquettes des lignes</h2>
+<p>Par défaut, les étiquettes sont de simples nombres. On peut utiliser une colonne à la place :</p>
+<div id="c8647d3a" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href=""></a>by_date <span class="op">=</span> stocks.set_index(<span class="st">"date"</span>)</span>
+<span id="cb13-2"><a href=""></a>by_date.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">exchange</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">ret</th>
+<th data-quarto-table-cell-role="th">volume</th>
+<th data-quarto-table-cell-role="th">shares_m</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2019-01-02</th>
+<td>AAPL</td>
+<td>NASDAQ</td>
+<td>157.92</td>
+<td>0.001141</td>
+<td>37066356</td>
+<td>4729.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2019-01-02</th>
+<td>GE</td>
+<td>NYSE</td>
+<td>8.05</td>
+<td>0.063408</td>
+<td>129354094</td>
+<td>8698.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2019-01-02</th>
+<td>JPM</td>
+<td>NYSE</td>
+<td>99.31</td>
+<td>0.017312</td>
+<td>15670850</td>
+<td>3325.4</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<ul>
+<li><code>date</code> est maintenant l’étiquette de chaque ligne. Ce n’est plus une colonne ordinaire.</li>
+<li>Plusieurs lignes peuvent avoir la même étiquette. Ici, il y a cinq actions par jour.</li>
+<li><code>by_date.reset_index()</code> retransforme l’index en colonne.</li>
+</ul>
+</section>
+<section id="choisir-des-lignes-avec-lindex" class="slide level2">
+<h2>Choisir des lignes avec l’index</h2>
+<p><code>loc</code> trouve les lignes par leur <strong>étiquette</strong> :</p>
+<div id="a4bb2839" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href=""></a>by_date.loc[<span class="st">"2019-01-03"</span>]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="10">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">exchange</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">ret</th>
+<th data-quarto-table-cell-role="th">volume</th>
+<th data-quarto-table-cell-role="th">shares_m</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2019-01-03</th>
+<td>AAPL</td>
+<td>NASDAQ</td>
+<td>142.19</td>
+<td>-0.099607</td>
+<td>91373695</td>
+<td>4729.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2019-01-03</th>
+<td>GE</td>
+<td>NYSE</td>
+<td>8.06</td>
+<td>0.001242</td>
+<td>122949016</td>
+<td>8698.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2019-01-03</th>
+<td>JPM</td>
+<td>NYSE</td>
+<td>97.11</td>
+<td>-0.014097</td>
+<td>16286426</td>
+<td>3325.4</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2019-01-03</th>
+<td>MSFT</td>
+<td>NASDAQ</td>
+<td>97.40</td>
+<td>-0.036788</td>
+<td>42570779</td>
+<td>7683.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2019-01-03</th>
+<td>XOM</td>
+<td>NYSE</td>
+<td>68.62</td>
+<td>-0.015354</td>
+<td>13866115</td>
+<td>4233.8</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Le 2 janvier 2019, après la fermeture du marché, Apple a averti que ses ventes seraient plus faibles que prévu.</p>
+</section>
+<section id="choisir-des-lignes-et-des-colonnes-avec-loc" class="slide level2">
+<h2>Choisir des lignes et des colonnes avec <code>loc</code></h2>
+<p><code>loc[lignes, colonnes]</code> choisit les deux. Avec des étiquettes, la fin <strong>est</strong> incluse :</p>
+<div id="d99e44b8" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href=""></a>by_date.loc[<span class="st">"2019-01-03"</span>:<span class="st">"2019-01-04"</span>, [<span class="st">"ticker"</span>, <span class="st">"price"</span>, <span class="st">"ret"</span>]]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">ret</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2019-01-03</th>
+<td>AAPL</td>
+<td>142.19</td>
+<td>-0.099607</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2019-01-03</th>
+<td>GE</td>
+<td>8.06</td>
+<td>0.001242</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2019-01-03</th>
+<td>JPM</td>
+<td>97.11</td>
+<td>-0.014097</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2019-01-03</th>
+<td>MSFT</td>
+<td>97.40</td>
+<td>-0.036788</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2019-01-03</th>
+<td>XOM</td>
+<td>68.62</td>
+<td>-0.015354</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2019-01-04</th>
+<td>AAPL</td>
+<td>148.26</td>
+<td>0.042689</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2019-01-04</th>
+<td>GE</td>
+<td>8.23</td>
+<td>0.021092</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2019-01-04</th>
+<td>JPM</td>
+<td>100.69</td>
+<td>0.036865</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2019-01-04</th>
+<td>MSFT</td>
+<td>101.93</td>
+<td>0.046509</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2019-01-04</th>
+<td>XOM</td>
+<td>71.15</td>
+<td>0.036870</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="une-condition-donne-true-ou-false" class="slide level2">
+<h2>Une condition donne True ou False</h2>
+<p>Comparez une colonne à une valeur : vous obtenez une réponse par ligne.</p>
+<div id="484754a1" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href=""></a>is_apple <span class="op">=</span> stocks[<span class="st">"ticker"</span>] <span class="op">==</span> <span class="st">"AAPL"</span></span>
+<span id="cb16-2"><a href=""></a>is_apple.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<pre><code>0     True
+1    False
+2    False
+Name: ticker, dtype: bool</code></pre>
+</div>
+</div>
+<p>Mettez les réponses entre crochets pour garder seulement les lignes <code>True</code> :</p>
+<div id="cdbd2653" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href=""></a>stocks[is_apple].head(<span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="13">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">exchange</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">ret</th>
+<th data-quarto-table-cell-role="th">volume</th>
+<th data-quarto-table-cell-role="th">shares_m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019-01-02</td>
+<td>AAPL</td>
+<td>NASDAQ</td>
+<td>157.92</td>
+<td>0.001141</td>
+<td>37066356</td>
+<td>4729.8</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>2019-01-03</td>
+<td>AAPL</td>
+<td>NASDAQ</td>
+<td>142.19</td>
+<td>-0.099607</td>
+<td>91373695</td>
+<td>4729.8</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>2019-01-04</td>
+<td>AAPL</td>
+<td>NASDAQ</td>
+<td>148.26</td>
+<td>0.042689</td>
+<td>58603001</td>
+<td>4729.8</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="combiner-des-conditions" class="slide level2">
+<h2>Combiner des conditions</h2>
+<p>Utilisez <code>&amp;</code> pour « et », <code>|</code> pour « ou ». Mettez chaque condition entre parenthèses.</p>
+<div id="1601c2ca" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb19-1"><a href=""></a>stocks[(stocks[<span class="st">"exchange"</span>] <span class="op">==</span> <span class="st">"NYSE"</span>) <span class="op">&amp;</span> (stocks[<span class="st">"ret"</span>] <span class="op">&gt;</span> <span class="fl">0.05</span>)]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">exchange</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">ret</th>
+<th data-quarto-table-cell-role="th">volume</th>
+<th data-quarto-table-cell-role="th">shares_m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2019-01-02</td>
+<td>GE</td>
+<td>NYSE</td>
+<td>8.05</td>
+<td>0.063408</td>
+<td>129354094</td>
+<td>8698.1</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">16</th>
+<td>2019-01-07</td>
+<td>GE</td>
+<td>NYSE</td>
+<td>8.74</td>
+<td>0.061968</td>
+<td>179684443</td>
+<td>8698.1</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">31</th>
+<td>2019-01-10</td>
+<td>GE</td>
+<td>NYSE</td>
+<td>8.94</td>
+<td>0.051765</td>
+<td>112341452</td>
+<td>8698.1</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div id="35805022" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href=""></a>stocks[(stocks[<span class="st">"ret"</span>] <span class="op">&lt;</span> <span class="op">-</span><span class="fl">0.05</span>) <span class="op">|</span> (stocks[<span class="st">"ret"</span>] <span class="op">&gt;</span> <span class="fl">0.08</span>)]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="15">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">exchange</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">ret</th>
+<th data-quarto-table-cell-role="th">volume</th>
+<th data-quarto-table-cell-role="th">shares_m</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">5</th>
+<td>2019-01-03</td>
+<td>AAPL</td>
+<td>NASDAQ</td>
+<td>142.19</td>
+<td>-0.099607</td>
+<td>91373695</td>
+<td>4729.8</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="calculer-avec-des-colonnes-entières" class="slide level2">
+<h2>Calculer avec des colonnes entières</h2>
+<p>Une colonne se comporte comme un <strong>vecteur</strong>. Vous écrivez une ligne de code, et pandas l’applique à chaque ligne du tableau. Pas de boucle.</p>
+<div id="3bd82c10" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb21"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb21-1"><a href=""></a>stocks[<span class="st">"price"</span>].head(<span class="dv">3</span>) <span class="op">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="16">
+<pre><code>0    15792.0
+1      805.0
+2     9931.0
+Name: price, dtype: float64</code></pre>
+</div>
+</div>
+<p>La valeur échangée chaque jour, en millions de dollars :</p>
+<div id="12deb955" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a href=""></a>value <span class="op">=</span> stocks[<span class="st">"price"</span>] <span class="op">*</span> stocks[<span class="st">"volume"</span>] <span class="op">/</span> <span class="dv">1000000</span></span>
+<span id="cb23-2"><a href=""></a>value.head(<span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<pre><code>0    5853.518940
+1    1041.300457
+2    1556.272113
+dtype: float64</code></pre>
+</div>
+</div>
+<ul>
+<li>Colonne et nombre : le nombre est utilisé dans chaque ligne.</li>
+<li>Colonne et colonne : les valeurs sont associées ligne par ligne.</li>
+</ul>
+</section>
+<section id="aussi-pour-le-texte-et-les-dates" class="slide level2">
+<h2>Aussi pour le texte et les dates</h2>
+<div id="2f2612de" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href=""></a>(stocks[<span class="st">"ticker"</span>] <span class="op">+</span> <span class="st">" on "</span> <span class="op">+</span> stocks[<span class="st">"exchange"</span>]).head(<span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="18">
+<pre><code>0    AAPL on NASDAQ
+1        GE on NYSE
+2       JPM on NYSE
+dtype: str</code></pre>
+</div>
+</div>
+<div id="dc6204df" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href=""></a>stocks[<span class="st">"ticker"</span>].<span class="bu">str</span>.lower().head(<span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="19">
+<pre><code>0    aapl
+1      ge
+2     jpm
+Name: ticker, dtype: str</code></pre>
+</div>
+</div>
+<div id="078ab0eb" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href=""></a>stocks[<span class="st">"date"</span>].dt.day_name().head(<span class="dv">3</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="20">
+<pre><code>0    Wednesday
+1    Wednesday
+2    Wednesday
+Name: date, dtype: str</code></pre>
+</div>
+</div>
+<p>Utilisez <code>.str</code> pour le texte et <code>.dt</code> pour les dates.</p>
+</section>
+<section id="calculer-ne-change-pas-le-tableau" class="slide level2">
+<h2>Calculer ne change pas le tableau</h2>
+<p>Ce code calcule un résultat, l’affiche, puis l’oublie :</p>
+<div id="1966337f" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href=""></a>prices <span class="op">=</span> stocks[[<span class="st">"date"</span>, <span class="st">"ticker"</span>, <span class="st">"price"</span>]].head(<span class="dv">3</span>)</span>
+<span id="cb31-2"><a href=""></a>prices[<span class="st">"price"</span>] <span class="op">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<pre><code>0    15792.0
+1      805.0
+2     9931.0
+Name: price, dtype: float64</code></pre>
+</div>
+</div>
+<p>Pour garder le résultat, <strong>affectez-le</strong> avec <code>=</code>. Ceci ajoute une colonne :</p>
+<div id="ec35aba5" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href=""></a>prices[<span class="st">"price_cents"</span>] <span class="op">=</span> prices[<span class="st">"price"</span>] <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb33-2"><a href=""></a>prices</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="22">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">price_cents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019-01-02</td>
+<td>AAPL</td>
+<td>157.92</td>
+<td>15792.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2019-01-02</td>
+<td>GE</td>
+<td>8.05</td>
+<td>805.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2019-01-02</td>
+<td>JPM</td>
+<td>99.31</td>
+<td>9931.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="les-méthodes-renvoient-un-nouveau-tableau" class="slide level2">
+<h2>Les méthodes renvoient un nouveau tableau</h2>
+<div id="9e7e1a61" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href=""></a>prices.sort_values(<span class="st">"price"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="23">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">price_cents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2019-01-02</td>
+<td>GE</td>
+<td>8.05</td>
+<td>805.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2019-01-02</td>
+<td>JPM</td>
+<td>99.31</td>
+<td>9931.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019-01-02</td>
+<td>AAPL</td>
+<td>157.92</td>
+<td>15792.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Mais <code>prices</code> n’a pas changé :</p>
+<div id="bf7c9fec" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href=""></a>prices</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="24">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">price_cents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019-01-02</td>
+<td>AAPL</td>
+<td>157.92</td>
+<td>15792.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2019-01-02</td>
+<td>GE</td>
+<td>8.05</td>
+<td>805.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2019-01-02</td>
+<td>JPM</td>
+<td>99.31</td>
+<td>9931.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Pour garder le tableau trié, donnez-lui un nom :</p>
+<div id="7a5e50b4" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb36-1"><a href=""></a>prices_sorted <span class="op">=</span> prices.sort_values(<span class="st">"price"</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="inplacetrue-change-le-tableau-lui-même" class="slide level2">
+<h2><code>inplace=True</code> change le tableau lui-même</h2>
+<div id="ef729a19" class="cell" data-execution_count="26">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href=""></a>prices.sort_values(<span class="st">"price"</span>, inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb37-2"><a href=""></a>prices</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="26">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">price_cents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2019-01-02</td>
+<td>GE</td>
+<td>8.05</td>
+<td>805.0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2019-01-02</td>
+<td>JPM</td>
+<td>99.31</td>
+<td>9931.0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019-01-02</td>
+<td>AAPL</td>
+<td>157.92</td>
+<td>15792.0</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Ne combinez pas <code>inplace=True</code> avec <code>=</code>. La méthode change le tableau et renvoie <code>None</code> :</p>
+<div id="d013ed57" class="cell" data-execution_count="27">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href=""></a>result <span class="op">=</span> prices.sort_values(<span class="st">"price"</span>, inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb38-2"><a href=""></a><span class="bu">print</span>(result)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>None</code></pre>
+</div>
+</div>
+<p><strong>Notre conseil :</strong> utilisez <code>=</code>, pas <code>inplace=True</code>. On voit mieux ce qui a changé.</p>
+</section>
+<section id="changer-seulement-certaines-lignes" class="slide level2">
+<h2>Changer seulement certaines lignes</h2>
+<p>Utilisez <code>loc[condition, colonne]</code> à gauche de <code>=</code> :</p>
+<div id="7405f4dc" class="cell" data-execution_count="28">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href=""></a>prices[<span class="st">"size"</span>] <span class="op">=</span> <span class="st">"small"</span></span>
+<span id="cb40-2"><a href=""></a>prices.loc[prices[<span class="st">"price"</span>] <span class="op">&gt;</span> <span class="dv">50</span>, <span class="st">"size"</span>] <span class="op">=</span> <span class="st">"large"</span></span>
+<span id="cb40-3"><a href=""></a>prices</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="28">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">price_cents</th>
+<th data-quarto-table-cell-role="th">size</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2019-01-02</td>
+<td>GE</td>
+<td>8.05</td>
+<td>805.0</td>
+<td>small</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2019-01-02</td>
+<td>JPM</td>
+<td>99.31</td>
+<td>9931.0</td>
+<td>large</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019-01-02</td>
+<td>AAPL</td>
+<td>157.92</td>
+<td>15792.0</td>
+<td>large</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Un tableau filtré est une <strong>copie</strong>. Changer la copie ne change pas l’original :</p>
+<div id="a887f21a" class="cell" data-execution_count="29">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href=""></a>apple <span class="op">=</span> prices[prices[<span class="st">"ticker"</span>] <span class="op">==</span> <span class="st">"AAPL"</span>]</span>
+<span id="cb41-2"><a href=""></a>apple[<span class="st">"size"</span>] <span class="op">=</span> <span class="st">"huge"</span></span>
+<span id="cb41-3"><a href=""></a>prices</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="29">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">date</th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">price_cents</th>
+<th data-quarto-table-cell-role="th">size</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">1</th>
+<td>2019-01-02</td>
+<td>GE</td>
+<td>8.05</td>
+<td>805.0</td>
+<td>small</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">2</th>
+<td>2019-01-02</td>
+<td>JPM</td>
+<td>99.31</td>
+<td>9931.0</td>
+<td>large</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>2019-01-02</td>
+<td>AAPL</td>
+<td>157.92</td>
+<td>15792.0</td>
+<td>large</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="tout-mettre-ensemble" class="slide level2">
+<h2>Tout mettre ensemble</h2>
+<p>Quelles actions avaient la plus grande valeur boursière le 18 janvier 2019 ?</p>
+<div id="b8a9f2bc" class="cell" data-execution_count="30">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb42-1"><a href=""></a>stocks[<span class="st">"value_bn"</span>] <span class="op">=</span> stocks[<span class="st">"price"</span>] <span class="op">*</span> stocks[<span class="st">"shares_m"</span>] <span class="op">/</span> <span class="dv">1000</span></span>
+<span id="cb42-2"><a href=""></a></span>
+<span id="cb42-3"><a href=""></a>last_day <span class="op">=</span> stocks[stocks[<span class="st">"date"</span>] <span class="op">==</span> <span class="st">"2019-01-18"</span>]</span>
+<span id="cb42-4"><a href=""></a>last_day <span class="op">=</span> last_day.sort_values(<span class="st">"value_bn"</span>, ascending<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb42-5"><a href=""></a>last_day[[<span class="st">"ticker"</span>, <span class="st">"price"</span>, <span class="st">"shares_m"</span>, <span class="st">"value_bn"</span>]]</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="30">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ticker</th>
+<th data-quarto-table-cell-role="th">price</th>
+<th data-quarto-table-cell-role="th">shares_m</th>
+<th data-quarto-table-cell-role="th">value_bn</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">63</th>
+<td>MSFT</td>
+<td>107.71</td>
+<td>7683.0</td>
+<td>827.535930</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">60</th>
+<td>AAPL</td>
+<td>156.82</td>
+<td>4715.3</td>
+<td>739.453346</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">62</th>
+<td>JPM</td>
+<td>104.59</td>
+<td>3325.4</td>
+<td>347.803586</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">64</th>
+<td>XOM</td>
+<td>72.99</td>
+<td>4233.8</td>
+<td>309.025062</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">61</th>
+<td>GE</td>
+<td>9.06</td>
+<td>8698.1</td>
+<td>78.804786</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<p>Calculer une colonne, filtrer les lignes, trier, choisir les colonnes. Une bonne partie du travail avec pandas ressemble à ceci.</p>
+</section>
+<section id="résumé" class="slide level2">
+<h2>Résumé</h2>
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th>Je veux…</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>choisir une colonne</td>
+<td><code>df["price"]</code></td>
+</tr>
+<tr class="even">
+<td>choisir plusieurs colonnes</td>
+<td><code>df[["ticker", "price"]]</code></td>
+</tr>
+<tr class="odd">
+<td>choisir des lignes par position</td>
+<td><code>df.iloc[0:3]</code></td>
+</tr>
+<tr class="even">
+<td>choisir des lignes par étiquette</td>
+<td><code>df.loc["2019-01-03"]</code></td>
+</tr>
+<tr class="odd">
+<td>garder les lignes qui respectent une condition</td>
+<td><code>df[df["ret"] &gt; 0]</code></td>
+</tr>
+<tr class="even">
+<td>ajouter ou remplacer une colonne</td>
+<td><code>df["x"] = df["price"] * 100</code></td>
+</tr>
+<tr class="odd">
+<td>changer certaines lignes</td>
+<td><code>df.loc[df["ret"] &gt; 0, "x"] = 1</code></td>
+</tr>
+<tr class="even">
+<td>garder le résultat d’une méthode</td>
+<td><code>df = df.sort_values("price")</code></td>
+</tr>
+</tbody>
+</table>
+<p>Pour en savoir plus, voir les notes de cours (en anglais) : le chapitre <em>Introduction to DataFrames</em> et le <em>pandas Cheat Sheet</em>.</p>
 </section>
 <section id="data-wrangler-intégration-vs-code" class="slide level2">
 <h2>Data Wrangler : Intégration VS Code</h2>
@@ -399,9 +1825,6 @@ Vincent Grégoire
 <li>Il peut générer du code python pour reproduire les transformations.</li>
 </ul>
 <p>Voir ma vidéo sur <a href="https://youtu.be/tSY7wXv5W-Q">Data Wrangler <i class="fa-brands fa-youtube" aria-label="youtube"></i></a> pour une démo.</p>
-</section>
-<section id="démonstration-1" class="slide level2">
-<h2>Démonstration !</h2>
 </section>
 <section id="format-large-vs-long" class="slide level2">
 <h2>Format large vs long</h2>
@@ -461,6 +1884,9 @@ Vincent Grégoire
 <li>Polars : <code>df.pivot()</code> et <code>df.unpivot()</code>.</li>
 </ul>
 </section>
+<section id="démonstration" class="slide level2">
+<h2>Démonstration !</h2>
+</section>
 <section id="fonctions" class="slide level2">
 <h2>Fonctions</h2>
 <ul>
@@ -470,11 +1896,11 @@ Vincent Grégoire
 </section>
 <section id="détour-estimation-des-dérivées" class="slide level2">
 <h2>Détour : Estimation des dérivées</h2>
-<div id="6bf014a5" class="cell" data-execution_count="1">
+<div id="1f7c68f0" class="cell" data-execution_count="31">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="seance03_files/figure-revealjs/cell-2-output-1.png" width="938" height="559"></p>
+<p><img data-src="seance03_files/figure-revealjs/cell-32-output-1.png" width="938" height="559"></p>
 </figure>
 </div>
 </div>
@@ -482,11 +1908,11 @@ Vincent Grégoire
 </section>
 <section id="estimation-des-dérivées" class="slide level2">
 <h2>Estimation des dérivées</h2>
-<div id="41903135" class="cell" data-execution_count="2">
+<div id="bec67109" class="cell" data-execution_count="32">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="seance03_files/figure-revealjs/cell-3-output-1.png" width="938" height="559"></p>
+<p><img data-src="seance03_files/figure-revealjs/cell-33-output-1.png" width="938" height="559"></p>
 </figure>
 </div>
 </div>
@@ -495,30 +1921,30 @@ Vincent Grégoire
 <section id="estimer-les-dérivées-numériquement" class="slide level2">
 <h2>Estimer les dérivées numériquement</h2>
 <p>Considérons une fonction pour estimer la dérivée d’une autre fonction:</p>
-<div id="cfb13cf2" class="cell" data-execution_count="3">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="" aria-label="1"></a><span class="kw">def</span> deriv(func, x, delta<span class="op">=</span><span class="fl">0.1</span>):</span>
-<span id="cb3-2"><a href="" aria-label="2"></a>    y1 <span class="op">=</span> func(x <span class="op">+</span> delta <span class="op">/</span> <span class="dv">2</span>)</span>
-<span id="cb3-3"><a href="" aria-label="3"></a>    y2 <span class="op">=</span> func(x <span class="op">-</span> delta <span class="op">/</span> <span class="dv">2</span>)</span>
-<span id="cb3-4"><a href="" aria-label="4"></a>    <span class="cf">return</span> (y1 <span class="op">-</span> y2) <span class="op">/</span> delta</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="31c83061" class="cell" data-execution_count="33">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb45-1"><a href=""></a><span class="kw">def</span> deriv(func, x, delta<span class="op">=</span><span class="fl">0.1</span>):</span>
+<span id="cb45-2"><a href=""></a>    y1 <span class="op">=</span> func(x <span class="op">+</span> delta <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb45-3"><a href=""></a>    y2 <span class="op">=</span> func(x <span class="op">-</span> delta <span class="op">/</span> <span class="dv">2</span>)</span>
+<span id="cb45-4"><a href=""></a>    <span class="cf">return</span> (y1 <span class="op">-</span> y2) <span class="op">/</span> delta</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Supposons que nous ayons une fonction qui calcule le carré d’un nombre:</p>
-<div id="74d44e02" class="cell" data-execution_count="4">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="" aria-label="1"></a><span class="kw">def</span> square(x):</span>
-<span id="cb4-2"><a href="" aria-label="2"></a>    <span class="cf">return</span> x <span class="op">**</span> <span class="dv">2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="e12ef95c" class="cell" data-execution_count="34">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb46"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb46-1"><a href=""></a><span class="kw">def</span> square(x):</span>
+<span id="cb46-2"><a href=""></a>    <span class="cf">return</span> x <span class="op">**</span> <span class="dv">2</span></span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
 <section id="exemple-2" class="slide level2">
 <h2>Exemple (2)</h2>
 <p>Vous pouvez maintenant passer <code>square</code> comme argument à <code>deriv</code>&nbsp;:</p>
-<div id="b313f50d" class="cell" data-execution_count="5">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="" aria-label="1"></a>deriv(square, <span class="dv">4</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="5">
+<div id="0f5ca798" class="cell" data-execution_count="35">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb47-1"><a href=""></a>deriv(square, <span class="dv">4</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="35">
 <pre><code>7.999999999999119</code></pre>
 </div>
 </div>
-<div id="ed086ca1" class="cell" data-execution_count="6">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="" aria-label="1"></a>deriv(square, <span class="dv">10</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="6">
+<div id="b6baa1c2" class="cell" data-execution_count="36">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb49-1"><a href=""></a>deriv(square, <span class="dv">10</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="36">
 <pre><code>20.000000000024443</code></pre>
 </div>
 </div>
@@ -530,15 +1956,15 @@ Vincent Grégoire
 <li>Pour les fonctions simples, les définir correctement avec <code>def</code> peut être exagéré.</li>
 <li>À la place, nous utilisons des fonctions <em>lambda</em> (fonctions anonymes) :</li>
 </ul>
-<div id="7a025b69" class="cell" data-execution_count="7">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="" aria-label="1"></a>deriv(<span class="kw">lambda</span> x: x <span class="op">**</span> <span class="dv">2</span>, <span class="dv">4</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="7">
+<div id="97a213e4" class="cell" data-execution_count="37">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb51"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb51-1"><a href=""></a>deriv(<span class="kw">lambda</span> x: x <span class="op">**</span> <span class="dv">2</span>, <span class="dv">4</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="37">
 <pre><code>7.999999999999119</code></pre>
 </div>
 </div>
-<div id="a64f42d5" class="cell" data-execution_count="8">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="" aria-label="1"></a>deriv(<span class="kw">lambda</span> x: x <span class="op">**</span> <span class="dv">3</span>, <span class="dv">5</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="8">
+<div id="63836431" class="cell" data-execution_count="38">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb53"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb53-1"><a href=""></a>deriv(<span class="kw">lambda</span> x: x <span class="op">**</span> <span class="dv">3</span>, <span class="dv">5</span>, <span class="fl">0.001</span>)</span></code></pre></div><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="38">
 <pre><code>75.00000024995757</code></pre>
 </div>
 </div>
