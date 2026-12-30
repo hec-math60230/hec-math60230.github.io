@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>14&nbsp; Data Structuring and Aggregation – Empirical Finance</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -75,14 +69,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../data-analysis/cleaning/index.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-2a1a1914d861ccdc16544b75d36f383a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-a074a9bc3144aa89f5d2a8631a82ff09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -395,7 +390,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>There are two main approaches to representing composite keys in DataFrames: as regular columns in the data or as a special index structure. Both pandas and Polars support the regular column approach, while only pandas supports the index approach.</p>
 <p><strong>Approach 1: Keys as Regular Columns</strong></p>
 <p>The simplest representation keeps all identifiers as ordinary columns:</p>
-<div id="8d96cadd" class="cell" data-execution_count="1">
+<div id="b01bf22e" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-1"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-1-1"><a href="#annotated-cell-1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="annotated-cell-1-2"><a href="#annotated-cell-1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="annotated-cell-1-3"><a href="#annotated-cell-1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> polars <span class="im">as</span> pl</span>
@@ -474,7 +469,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>This representation is explicit and flexible. Every piece of identifying information is visible in the data. Operations like filtering, grouping, and joining reference columns by name, making code clear and intentions obvious.</p>
 <p><strong>Approach 2: Pandas MultiIndex</strong></p>
 <p>Pandas offers an alternative where identifying columns become a special index structure:</p>
-<div id="950bdfde" class="cell" data-execution_count="2">
+<div id="66ed84ae" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>df_indexed <span class="op">=</span> df_pandas.set_index([<span class="st">'ticker'</span>, <span class="st">'date'</span>])</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>df_indexed</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="2">
@@ -520,7 +515,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now <code>ticker</code> and <code>date</code> are no longer regular columns but levels of a hierarchical index. This structure enables convenient operations like:</p>
-<div id="a41d679d" class="cell" data-execution_count="3">
+<div id="ee890244" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select all observations for AAPL</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>df_indexed.loc[<span class="st">'AAPL'</span>]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
@@ -553,7 +548,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </div>
-<div id="97361a9b" class="cell" data-execution_count="4">
+<div id="733042e2" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Select a specific ticker-date combination</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>df_indexed.loc[(<span class="st">'AAPL'</span>, <span class="st">'2024-01-15'</span>)]</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="4">
@@ -561,7 +556,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 Name: (AAPL, 2024-01-15 00:00:00), dtype: float64</code></pre>
 </div>
 </div>
-<div id="9d6024ee" class="cell" data-execution_count="5">
+<div id="a61618f0" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Unstack to wide format</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>df_indexed.unstack(<span class="st">'ticker'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="5">
@@ -611,7 +606,7 @@ Name: (AAPL, 2024-01-15 00:00:00), dtype: float64</code></pre>
 <section id="temporal-identifiers-and-datetimeindex" class="level3" data-number="14.1.4">
 <h3 data-number="14.1.4" class="anchored" data-anchor-id="temporal-identifiers-and-datetimeindex"><span class="header-section-number">14.1.4</span> Temporal Identifiers and DatetimeIndex</h3>
 <p>Time is special in financial data. Unlike categorical identifiers like ticker symbols, dates and timestamps have inherent ordering and spacing. A pandas DatetimeIndex (single-level index with datetime values) provides specialized functionality for time-series work:</p>
-<div id="3790beee" class="cell" data-execution_count="6">
+<div id="b86bf4f4" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Daily returns with date index</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>returns <span class="op">=</span> pd.Series(</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">0.012</span>, <span class="op">-</span><span class="fl">0.005</span>, <span class="fl">0.008</span>],</span>
@@ -631,7 +626,7 @@ Name: (AAPL, 2024-01-15 00:00:00), dtype: float64</code></pre>
 Name: AAPL, dtype: float64</code></pre>
 </div>
 </div>
-<div id="f291efae" class="cell" data-execution_count="7">
+<div id="308cfb8a" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-7-1"><a href="#annotated-cell-7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Resampling and frequency conversion</span></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-7" data-target-annotation="1">1</button><span id="annotated-cell-7-2" class="code-annotation-target"><a href="#annotated-cell-7-2" aria-hidden="true" tabindex="-1"></a>monthly_returns <span class="op">=</span> (<span class="dv">1</span> <span class="op">+</span> returns).resample(<span class="st">'ME'</span>).prod() <span class="op">-</span> <span class="dv">1</span></span>
 <span id="annotated-cell-7-3"><a href="#annotated-cell-7-3" aria-hidden="true" tabindex="-1"></a>monthly_returns</span><div class="code-annotation-gutter-bg"></div><div class="code-annotation-gutter"></div></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -648,7 +643,7 @@ Name: AAPL, dtype: float64</code></pre>
 Freq: ME, Name: AAPL, dtype: float64</code></pre>
 </div>
 </div>
-<div id="1fd605cb" class="cell" data-execution_count="8">
+<div id="f5ce8138" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-8"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-8-1"><a href="#annotated-cell-8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Time-aware operations</span></span>
 <span id="annotated-cell-8-2"><a href="#annotated-cell-8-2" aria-hidden="true" tabindex="-1"></a>pd.DataFrame({</span>
 <span id="annotated-cell-8-3"><a href="#annotated-cell-8-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'return'</span>: returns,</span>
@@ -706,7 +701,7 @@ Freq: ME, Name: AAPL, dtype: float64</code></pre>
 </div>
 </div>
 <p>This is one area where pandas indexing genuinely simplifies common operations. The alternative using regular columns requires more verbose syntax:</p>
-<div id="ab2ced2c" class="cell" data-execution_count="9">
+<div id="e38fa8de" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Polars equivalent for date filtering</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>df_polars.<span class="bu">filter</span>(</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    (pl.col(<span class="st">'date'</span>) <span class="op">&gt;=</span> pl.date(<span class="dv">2024</span>, <span class="dv">1</span>, <span class="dv">15</span>)) <span class="op">&amp;</span></span>
@@ -760,7 +755,7 @@ Freq: ME, Name: AAPL, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="f32bfec1" class="cell" data-execution_count="10">
+<div id="d37991ac" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-10"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-10-1"><a href="#annotated-cell-10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Polars rolling mean with explicit ordering</span></span>
 <span id="annotated-cell-10-2"><a href="#annotated-cell-10-2" aria-hidden="true" tabindex="-1"></a>(</span>
 <span id="annotated-cell-10-3"><a href="#annotated-cell-10-3" aria-hidden="true" tabindex="-1"></a>    df_polars</span>
@@ -825,7 +820,7 @@ Freq: ME, Name: AAPL, dtype: float64</code></pre>
 <p>Several practical considerations matter when choosing and working with identifiers:</p>
 <p><strong>Uniqueness and Validation</strong></p>
 <p>Always verify that your chosen keys actually uniquely identify observations:</p>
-<div id="0b7fdeaa" class="cell" data-execution_count="11">
+<div id="c9233809" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pandas: check for duplicates in composite key</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>duplicates <span class="op">=</span> df_pandas.duplicated(subset<span class="op">=</span>[<span class="st">'ticker'</span>, <span class="st">'date'</span>], keep<span class="op">=</span><span class="va">False</span>)</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> duplicates.<span class="bu">any</span>():</span>
@@ -837,7 +832,7 @@ Freq: ME, Name: AAPL, dtype: float64</code></pre>
 <pre><code>No duplicate ticker-date pairs</code></pre>
 </div>
 </div>
-<div id="3356f6b2" class="cell" data-execution_count="12">
+<div id="b3bc98c0" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-12"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-12-1"><a href="#annotated-cell-12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Polars: check for duplicates</span></span>
 <span id="annotated-cell-12-2"><a href="#annotated-cell-12-2" aria-hidden="true" tabindex="-1"></a>duplicate_count <span class="op">=</span> (</span>
 <span id="annotated-cell-12-3"><a href="#annotated-cell-12-3" aria-hidden="true" tabindex="-1"></a>    df_polars</span>
@@ -885,7 +880,7 @@ Freq: ME, Name: AAPL, dtype: float64</code></pre>
 <p>Duplicate keys often indicate data quality problems: double-counting trades, duplicate downloads, or errors in joins. Finding them early prevents subtle errors in aggregation and analysis.</p>
 <p><strong>Identifier Stability</strong></p>
 <p>Ticker symbols change. Companies get acquired or reorganize. CUSIP identifiers remain stable but aren’t always available. When working with long time-series, consider using permanent identifiers like PERMNO (from CRSP) or assigning your own stable internal IDs that you map to tickers.</p>
-<div id="bc754473" class="cell" data-execution_count="13">
+<div id="9f38a159" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-13"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-13-1"><a href="#annotated-cell-13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Maintaining a ticker-to-permno mapping</span></span>
 <span id="annotated-cell-13-2"><a href="#annotated-cell-13-2" aria-hidden="true" tabindex="-1"></a>ticker_map <span class="op">=</span> pd.DataFrame({</span>
 <span id="annotated-cell-13-3"><a href="#annotated-cell-13-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'permno'</span>: [<span class="dv">14593</span>, <span class="dv">10107</span>],</span>
@@ -972,7 +967,7 @@ Freq: ME, Name: AAPL, dtype: float64</code></pre>
 </div>
 <p><strong>Missing Identifiers</strong></p>
 <p>Financial data often has gaps. A stock might not trade on certain days. An option chain might lack certain strikes. Design your data structures to make missing data explicit rather than creating ambiguous rows:</p>
-<div id="a72be70e" class="cell" data-execution_count="14">
+<div id="c189fdfe" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Bad: using dummy values</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>df_bad <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ticker'</span>: [<span class="st">'AAPL'</span>, <span class="st">'NONE'</span>, <span class="st">'MSFT'</span>],  <span class="co"># 'NONE' for missing</span></span>
@@ -1019,7 +1014,7 @@ Freq: ME, Name: AAPL, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="bbf00312" class="cell" data-execution_count="15">
+<div id="ada54a13" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-15"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-15-1"><a href="#annotated-cell-15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Polars explicitly handles null</span></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-15" data-target-annotation="1">1</button><span id="annotated-cell-15-2" class="code-annotation-target"><a href="#annotated-cell-15-2" aria-hidden="true" tabindex="-1"></a>df_polars_nulls <span class="op">=</span> pl.DataFrame({</span>
 <span id="annotated-cell-15-3"><a href="#annotated-cell-15-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ticker'</span>: [<span class="st">'AAPL'</span>, <span class="va">None</span>, <span class="st">'MSFT'</span>],</span>
@@ -1083,7 +1078,7 @@ Freq: ME, Name: AAPL, dtype: float64</code></pre>
 <p>The core operation splits your dataset into groups based on one or more columns, applies a function to each group, and combines the results. Both pandas and Polars implement this pattern, though with different syntax and performance characteristics.</p>
 <p><strong>Basic GroupBy Example</strong></p>
 <p>Consider computing average returns by sector:</p>
-<div id="258ee965" class="cell" data-execution_count="16">
+<div id="5189156a" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sample data: daily returns for multiple stocks</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>data <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ticker'</span>: [<span class="st">'AAPL'</span>, <span class="st">'AAPL'</span>, <span class="st">'MSFT'</span>, <span class="st">'MSFT'</span>, <span class="st">'JPM'</span>, <span class="st">'JPM'</span>],</span>
@@ -1102,7 +1097,7 @@ Technology    0.0045
 Name: return, dtype: float64</code></pre>
 </div>
 </div>
-<div id="adb071f2" class="cell" data-execution_count="17">
+<div id="51190db8" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-17"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-17-1"><a href="#annotated-cell-17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Polars groupby</span></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-17" data-target-annotation="1">1</button><span id="annotated-cell-17-2" class="code-annotation-target"><a href="#annotated-cell-17-2" aria-hidden="true" tabindex="-1"></a>data_polars <span class="op">=</span> pl.from_pandas(data)</span>
 <span id="annotated-cell-17-3"><a href="#annotated-cell-17-3" aria-hidden="true" tabindex="-1"></a>sector_avg_polars <span class="op">=</span> (</span>
@@ -1158,7 +1153,7 @@ Name: return, dtype: float64</code></pre>
 <section id="multiple-aggregations" class="level3" data-number="14.2.2">
 <h3 data-number="14.2.2" class="anchored" data-anchor-id="multiple-aggregations"><span class="header-section-number">14.2.2</span> Multiple Aggregations</h3>
 <p>Real analysis rarely computes just one statistic. You typically want mean, standard deviation, count, and other metrics simultaneously:</p>
-<div id="00198dc0" class="cell" data-execution_count="18">
+<div id="196a21fc" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pandas: multiple aggregations</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>sector_stats_pandas <span class="op">=</span> data.groupby(<span class="st">'sector'</span>)[<span class="st">'return'</span>].agg([</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">'mean'</span>, <span class="st">'mean'</span>),</span>
@@ -1204,7 +1199,7 @@ Name: return, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="08c84908" class="cell" data-execution_count="19">
+<div id="dde421d0" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-19"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-19-1"><a href="#annotated-cell-19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternative pandas syntax using dictionary</span></span>
 <span id="annotated-cell-19-2"><a href="#annotated-cell-19-2" aria-hidden="true" tabindex="-1"></a>sector_stats_pandas_alt <span class="op">=</span> data.groupby(<span class="st">'sector'</span>).agg({</span>
 <span id="annotated-cell-19-3"><a href="#annotated-cell-19-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'return'</span>: [<span class="st">'mean'</span>, <span class="st">'std'</span>, <span class="st">'count'</span>]</span>
@@ -1260,7 +1255,7 @@ Name: return, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="7c3f1976" class="cell" data-execution_count="20">
+<div id="532a18b3" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Polars: explicit expression for each statistic</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>sector_stats_polars <span class="op">=</span> (</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    data_polars</span>
@@ -1298,16 +1293,16 @@ Name: return, dtype: float64</code></pre>
 </thead>
 <tbody>
 <tr class="odd">
-<td>"Financials"</td>
-<td>0.0065</td>
-<td>0.012021</td>
-<td>2</td>
-</tr>
-<tr class="even">
 <td>"Technology"</td>
 <td>0.0045</td>
 <td>0.007326</td>
 <td>4</td>
+</tr>
+<tr class="even">
+<td>"Financials"</td>
+<td>0.0065</td>
+<td>0.012021</td>
+<td>2</td>
 </tr>
 </tbody>
 </table>
@@ -1319,7 +1314,7 @@ Name: return, dtype: float64</code></pre>
 <section id="grouping-by-multiple-keys" class="level3" data-number="14.2.3">
 <h3 data-number="14.2.3" class="anchored" data-anchor-id="grouping-by-multiple-keys"><span class="header-section-number">14.2.3</span> Grouping by Multiple Keys</h3>
 <p>Financial data often requires grouping by multiple dimensions. For example, computing monthly returns by stock requires grouping by both ticker and month:</p>
-<div id="6d65634c" class="cell" data-execution_count="21">
+<div id="71f3f25c" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-21"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-21-1"><a href="#annotated-cell-21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Extended data with more dates</span></span>
 <span id="annotated-cell-21-2"><a href="#annotated-cell-21-2" aria-hidden="true" tabindex="-1"></a>np.random.seed(<span class="dv">42</span>)</span>
 <span id="annotated-cell-21-3"><a href="#annotated-cell-21-3" aria-hidden="true" tabindex="-1"></a>dates <span class="op">=</span> pd.date_range(<span class="st">'2024-01-01'</span>, <span class="st">'2024-03-31'</span>, freq<span class="op">=</span><span class="st">'D'</span>)</span>
@@ -1364,7 +1359,7 @@ Name: return, dtype: float64</code></pre>
 </div>
 </div>
 <p>The Polars version needs a little care. Polars has no equivalent of the pandas <code>Period</code> dtype, so a <code>period[M]</code> column does not survive the trip across libraries: it arrives as an opaque integer count of months since 1970 (January 2024 becomes <code>648</code>), accompanied by a warning about an unregistered extension type. Build the month with a Polars expression instead:</p>
-<div id="f9bc3b9f" class="cell" data-execution_count="22">
+<div id="275b51c9" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-22"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-22-1"><a href="#annotated-cell-22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Polars: explicit grouping</span></span>
 <span id="annotated-cell-22-2"><a href="#annotated-cell-22-2" aria-hidden="true" tabindex="-1"></a>data_panel_polars <span class="op">=</span> (</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-22" data-target-annotation="1">1</button><span id="annotated-cell-22-3" class="code-annotation-target"><a href="#annotated-cell-22-3" aria-hidden="true" tabindex="-1"></a>    pl.from_pandas(data_panel.drop(columns<span class="op">=</span><span class="st">'month'</span>))</span>
@@ -1474,7 +1469,7 @@ Name: return, dtype: float64</code></pre>
 <section id="custom-aggregation-functions" class="level3" data-number="14.2.4">
 <h3 data-number="14.2.4" class="anchored" data-anchor-id="custom-aggregation-functions"><span class="header-section-number">14.2.4</span> Custom Aggregation Functions</h3>
 <p>Sometimes built-in aggregations aren’t sufficient. You might need to compute Sharpe ratios, apply winsorization, or implement custom risk metrics:</p>
-<div id="9eba2b16" class="cell" data-execution_count="23">
+<div id="b85b1608" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-23"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-23-1"><a href="#annotated-cell-23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sharpe_ratio(returns, risk_free_rate<span class="op">=</span><span class="fl">0.0</span>):</span>
 <span id="annotated-cell-23-2"><a href="#annotated-cell-23-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Compute annualized Sharpe ratio from daily returns."""</span></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-23" data-target-annotation="1">1</button><span id="annotated-cell-23-3" class="code-annotation-target"><a href="#annotated-cell-23-3" aria-hidden="true" tabindex="-1"></a>    excess_returns <span class="op">=</span> returns <span class="op">-</span> risk_free_rate <span class="op">/</span> <span class="dv">252</span></span>
@@ -1507,7 +1502,7 @@ MSFT    1.649345
 Name: return, dtype: float64</code></pre>
 </div>
 </div>
-<div id="a2ed204e" class="cell" data-execution_count="24">
+<div id="0501ece4" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Polars: requires more explicit approach</span></span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Option 1: Convert to pandas for complex custom functions</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>sector_sharpe_polars_via_pandas <span class="op">=</span> (</span>
@@ -1525,7 +1520,7 @@ MSFT    1.649345
 Name: return, dtype: float64</code></pre>
 </div>
 </div>
-<div id="51fd5212" class="cell" data-execution_count="25">
+<div id="b0d69487" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Option 2: Use Polars expressions (more efficient)</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> sharpe_ratio_polars(returns_col, risk_free_rate<span class="op">=</span><span class="fl">0.0</span>):</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Sharpe ratio as Polars expression."""</span></span>
@@ -1583,7 +1578,7 @@ Name: return, dtype: float64</code></pre>
 <section id="time-based-aggregation-and-resampling" class="level3" data-number="14.2.5">
 <h3 data-number="14.2.5" class="anchored" data-anchor-id="time-based-aggregation-and-resampling"><span class="header-section-number">14.2.5</span> Time-Based Aggregation and Resampling</h3>
 <p>Financial data frequently needs aggregation at different time frequencies: daily data to monthly, tick data to minute bars, etc. Pandas provides convenient resampling functionality:</p>
-<div id="f5997c58" class="cell" data-execution_count="26">
+<div id="5866c2da" class="cell" data-execution_count="26">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-26"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-26-1"><a href="#annotated-cell-26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Single time series of daily returns</span></span>
 <span id="annotated-cell-26-2"><a href="#annotated-cell-26-2" aria-hidden="true" tabindex="-1"></a>aapl_returns <span class="op">=</span> (</span>
 <span id="annotated-cell-26-3"><a href="#annotated-cell-26-3" aria-hidden="true" tabindex="-1"></a>    data_panel[data_panel[<span class="st">'ticker'</span>] <span class="op">==</span> <span class="st">'AAPL'</span>]</span>
@@ -1613,7 +1608,7 @@ Name: return, dtype: float64</code></pre>
 Freq: ME, Name: return, dtype: float64</code></pre>
 </div>
 </div>
-<div id="8fb5fa2a" class="cell" data-execution_count="27">
+<div id="11a0f23f" class="cell" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-27"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-27-1"><a href="#annotated-cell-27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Multiple statistics at monthly frequency</span></span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-27" data-target-annotation="1">1</button><span id="annotated-cell-27-2" class="code-annotation-target"><a href="#annotated-cell-27-2" aria-hidden="true" tabindex="-1"></a>monthly_stats <span class="op">=</span> aapl_returns.resample(<span class="st">'ME'</span>).agg(</span>
 <span id="annotated-cell-27-3"><a href="#annotated-cell-27-3" aria-hidden="true" tabindex="-1"></a>    compound_return<span class="op">=</span><span class="kw">lambda</span> x: (<span class="dv">1</span> <span class="op">+</span> x).prod() <span class="op">-</span> <span class="dv">1</span>,</span>
@@ -1678,7 +1673,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 </div>
 </div>
 <p>For panel data (multiple securities), combine groupby with resampling:</p>
-<div id="95869457" class="cell" data-execution_count="28">
+<div id="ae67d391" class="cell" data-execution_count="28">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Panel data: group by ticker, then resample</span></span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>monthly_panel <span class="op">=</span> (</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    data_panel</span>
@@ -1764,7 +1759,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 </div>
 </div>
 <p>Polars handles time-based aggregation through explicit grouping by time periods:</p>
-<div id="3234b2f6" class="cell" data-execution_count="29">
+<div id="9be456d2" class="cell" data-execution_count="29">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Polars: group by ticker and month</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>monthly_panel_polars <span class="op">=</span> (</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    data_panel_polars</span>
@@ -1849,7 +1844,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 </div>
 </div>
 <p>A more sophisticated option groups by ticker and dynamic time windows:</p>
-<div id="c83e68d6" class="cell" data-execution_count="30">
+<div id="85f69520" class="cell" data-execution_count="30">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-30"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-30-1"><a href="#annotated-cell-30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># More sophisticated: group by ticker and dynamic time windows</span></span>
 <span id="annotated-cell-30-2"><a href="#annotated-cell-30-2" aria-hidden="true" tabindex="-1"></a>monthly_panel_polars_alt <span class="op">=</span> (</span>
 <span id="annotated-cell-30-3"><a href="#annotated-cell-30-3" aria-hidden="true" tabindex="-1"></a>    data_panel_polars</span>
@@ -1995,7 +1990,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 <li>Forward-filling missing data within securities</li>
 </ul>
 <p><strong>Pandas Transform</strong></p>
-<div id="73056cbc" class="cell" data-execution_count="31">
+<div id="635fa7a1" class="cell" data-execution_count="31">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Demean returns within each sector</span></span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>data[<span class="st">'excess_return'</span>] <span class="op">=</span> (</span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    data.groupby(<span class="st">'sector'</span>)[<span class="st">'return'</span>]</span>
@@ -2072,7 +2067,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="7fbc0376" class="cell" data-execution_count="32">
+<div id="4c6629ee" class="cell" data-execution_count="32">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-32"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-32-1"><a href="#annotated-cell-32-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardize returns within each ticker</span></span>
 <span id="annotated-cell-32-2"><a href="#annotated-cell-32-2" aria-hidden="true" tabindex="-1"></a>data_panel[<span class="st">'standardized_return'</span>] <span class="op">=</span> (</span>
 <span id="annotated-cell-32-3"><a href="#annotated-cell-32-3" aria-hidden="true" tabindex="-1"></a>    data_panel.groupby(<span class="st">'ticker'</span>)[<span class="st">'return'</span>]</span>
@@ -2164,7 +2159,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 <p>Transform operations return a Series with the same index as the original data, allowing direct assignment to new columns.</p>
 <p><strong>Polars Window Functions</strong></p>
 <p>Polars uses window functions (similar to SQL) for grouped transformations:</p>
-<div id="9a857e3c" class="cell" data-execution_count="33">
+<div id="a5ab18c9" class="cell" data-execution_count="33">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-33"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-33-1"><a href="#annotated-cell-33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Demean returns within each sector</span></span>
 <span id="annotated-cell-33-2"><a href="#annotated-cell-33-2" aria-hidden="true" tabindex="-1"></a>data_polars_with_excess <span class="op">=</span> data_polars.with_columns(</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-33" data-target-annotation="1">1</button><span id="annotated-cell-33-3" class="code-annotation-target"><a href="#annotated-cell-33-3" aria-hidden="true" tabindex="-1"></a>    (pl.col(<span class="st">'return'</span>) <span class="op">-</span> pl.col(<span class="st">'return'</span>).mean().over(<span class="st">'sector'</span>)).alias(<span class="st">'excess_return'</span>)</span>
@@ -2252,7 +2247,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 </div>
 </div>
 </div>
-<div id="1e148f7e" class="cell" data-execution_count="34">
+<div id="1e808918" class="cell" data-execution_count="34">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-34"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-34-1"><a href="#annotated-cell-34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Standardize returns within each ticker</span></span>
 <span id="annotated-cell-34-2"><a href="#annotated-cell-34-2" aria-hidden="true" tabindex="-1"></a>data_panel_polars_standardized <span class="op">=</span> data_panel_polars.with_columns(</span>
 <span id="annotated-cell-34-3"><a href="#annotated-cell-34-3" aria-hidden="true" tabindex="-1"></a>    (</span>
@@ -2363,7 +2358,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 <p>Look-ahead bias occurs when your analysis uses information that would not have been available at the time a decision would have been made. This is surprisingly easy to do accidentally, and it typically makes strategies appear more profitable than they actually would have been.</p>
 <p><strong>Example 1: Using Future Data for Current Decisions</strong></p>
 <p>Consider computing a moving average of returns to generate trading signals:</p>
-<div id="8398d25f" class="cell" data-execution_count="35">
+<div id="0c3cb07d" class="cell" data-execution_count="35">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-35"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-35-1"><a href="#annotated-cell-35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># WRONG: Look-ahead bias</span></span>
 <span id="annotated-cell-35-2"><a href="#annotated-cell-35-2" aria-hidden="true" tabindex="-1"></a>daily_returns <span class="op">=</span> pd.Series(</span>
 <span id="annotated-cell-35-3"><a href="#annotated-cell-35-3" aria-hidden="true" tabindex="-1"></a>    [<span class="fl">0.01</span>, <span class="op">-</span><span class="fl">0.02</span>, <span class="fl">0.03</span>, <span class="op">-</span><span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="fl">0.005</span>, <span class="op">-</span><span class="fl">0.015</span>, <span class="fl">0.01</span>, <span class="fl">0.02</span>, <span class="op">-</span><span class="fl">0.005</span>],</span>
@@ -2455,7 +2450,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 </div>
 </div>
 <p>The <code>center=True</code> parameter makes each moving average value include both past and future returns. A trading signal based on the 2024-01-03 moving average would use returns through 2024-01-05, which wouldn’t be known on 2024-01-03. The correct approach:</p>
-<div id="7a311df9" class="cell" data-execution_count="36">
+<div id="06236655" class="cell" data-execution_count="36">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-36"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-36-1"><a href="#annotated-cell-36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># CORRECT: Only use past data</span></span>
 <span id="annotated-cell-36-2"><a href="#annotated-cell-36-2" aria-hidden="true" tabindex="-1"></a>returns_with_ma <span class="op">=</span> pd.DataFrame({</span>
 <span id="annotated-cell-36-3"><a href="#annotated-cell-36-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'return'</span>: daily_returns,</span>
@@ -2562,7 +2557,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 <p>Compare the two <code>ma_5</code> columns. The centered version already reports a value on 2024-01-03, and it is the very same number the trailing version only produces two days later, on 2024-01-05—because it is the same five-day average. Backtesting on the centered column would let every trade see two days into the future.</p>
 <p><strong>Example 2: Point-in-Time Data Issues</strong></p>
 <p>Financial datasets are often revised. A company’s book value reported in 2024 financial statements might differ from what was reported in earlier vintages due to restatements. Academic databases like Compustat provide “point-in-time” datasets that preserve what was known at each historical date.</p>
-<div id="836f6f64" class="cell" data-execution_count="37">
+<div id="7b14c479" class="cell" data-execution_count="37">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Problematic: Using latest restated values</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>fundamentals <span class="op">=</span> pd.DataFrame({</span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">'ticker'</span>: [<span class="st">'AAPL'</span>, <span class="st">'AAPL'</span>, <span class="st">'AAPL'</span>],</span>
@@ -2617,7 +2612,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 <p>The safest approach is to use datasets explicitly designed to avoid this issue (CRSP/Compustat point-in-time, FactSet’s point-in-time fundamentals) or carefully verify that your data source doesn’t include retroactive revisions.</p>
 <p><strong>Example 3: Survivorship Bias in Filtering</strong></p>
 <p>Filtering data before creating historical samples can inadvertently create look-ahead bias:</p>
-<div id="f9acae11" class="cell" data-execution_count="38">
+<div id="1372b4e0" class="cell" data-execution_count="38">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># WRONG: Filtering on current characteristics</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Get list of large-cap stocks as of 2024</span></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>large_caps_2024 <span class="op">=</span> get_stocks_by_market_cap(min_cap<span class="op">=</span><span class="fl">10e9</span>, date<span class="op">=</span><span class="st">'2024-01-01'</span>)</span>
@@ -2671,7 +2666,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 <p>Survivorship bias occurs when your dataset includes only entities that survived until the sample endpoint, excluding those that disappeared (delisted stocks, defunct funds, closed portfolios). This creates artificially optimistic results because you’re analyzing a selected sample of winners.</p>
 <p><strong>Example 1: Stock Return Analysis</strong></p>
 <p>Consider analyzing stock returns from 2020-2024 using a current stock list:</p>
-<div id="cc0ad958" class="cell" data-execution_count="39">
+<div id="721914d8" class="cell" data-execution_count="39">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># WRONG: Current stock universe</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>current_stocks <span class="op">=</span> [<span class="st">'AAPL'</span>, <span class="st">'MSFT'</span>, <span class="st">'GOOGL'</span>, <span class="st">'AMZN'</span>, <span class="st">'NVDA'</span>]</span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>returns <span class="op">=</span> get_returns(tickers<span class="op">=</span>current_stocks, start<span class="op">=</span><span class="st">'2020-01-01'</span>, end<span class="op">=</span><span class="st">'2024-01-01'</span>)</span>
@@ -2682,7 +2677,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 </div>
 <p>These are all large, successful companies. Hundreds of stocks that existed in 2020 but delisted due to bankruptcy, acquisition, or poor performance are missing. The average return will be substantially higher than the true market average.</p>
 <p>The solution requires a database that includes delisted securities:</p>
-<div id="9f70599f" class="cell" data-execution_count="40">
+<div id="da42d7b9" class="cell" data-execution_count="40">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># CORRECT: Include delisted stocks</span></span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Using a complete database (e.g., CRSP with delisting codes)</span></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>all_stocks <span class="op">=</span> get_stocks(start<span class="op">=</span><span class="st">'2020-01-01'</span>, include_delisted<span class="op">=</span><span class="va">True</span>)</span>
@@ -2704,7 +2699,7 @@ Freq: ME, Name: return, dtype: float64</code></pre>
 <p>Academic databases like CRSP explicitly address survivorship bias by maintaining historical records of all listed stocks, including delisting codes and final returns.</p>
 <p><strong>Example 2: Fund Performance Analysis</strong></p>
 <p>Mutual fund and hedge fund databases are notorious for survivorship bias. Failed or poorly performing funds often stop reporting, creating databases that over-represent successful funds:</p>
-<div id="b0f4d98b" class="cell" data-execution_count="41">
+<div id="4559ca0e" class="cell" data-execution_count="41">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Analyzing fund performance with survivorship bias</span></span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>funds_database <span class="op">=</span> get_fund_returns(database<span class="op">=</span><span class="st">'current_funds'</span>)  <span class="co"># Only active funds</span></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>

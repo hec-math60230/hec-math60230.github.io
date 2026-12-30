@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>6&nbsp; Logging and Configuration – Empirical Finance</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -65,6 +59,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 div.csl-bib-body { }
 div.csl-entry {
   clear: both;
+  margin-bottom: 0em;
 }
 .hanging-indent div.csl-entry {
   margin-left:2em;
@@ -94,14 +89,15 @@ div.csl-indent {
 <link href="../../python/testing/index.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-2a1a1914d861ccdc16544b75d36f383a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-a074a9bc3144aa89f5d2a8631a82ff09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -435,7 +431,7 @@ div.csl-indent {
 <section id="basic-usage" class="level3" data-number="6.2.1">
 <h3 data-number="6.2.1" class="anchored" data-anchor-id="basic-usage"><span class="header-section-number">6.2.1</span> Basic Usage</h3>
 <p>The simplest way to use logging:</p>
-<div id="61384906" class="cell" data-execution_count="1">
+<div id="a0fb5448" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> logging</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Configure basic logging</span></span>
@@ -497,7 +493,7 @@ CRITICAL:__main__:Program may not be able to continue</code></pre>
 </tr>
 </tbody>
 </table>
-<div id="d850233f" class="cell" data-execution_count="2">
+<div id="bf9ac2aa" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-3"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-3-1"><a href="#annotated-cell-3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> logging</span>
 <span id="annotated-cell-3-2"><a href="#annotated-cell-3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="annotated-cell-3-3"><a href="#annotated-cell-3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Only show </span><span class="al">WARNING</span><span class="co"> and above</span></span>
@@ -530,7 +526,7 @@ ERROR:level_demo:This will definitely appear</code></pre>
 <section id="configuring-log-format" class="level3" data-number="6.2.3">
 <h3 data-number="6.2.3" class="anchored" data-anchor-id="configuring-log-format"><span class="header-section-number">6.2.3</span> Configuring Log Format</h3>
 <p>The default format is minimal. For research workflows, you typically want more information:</p>
-<div id="085a9597" class="cell" data-execution_count="3">
+<div id="124d3241" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> logging</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Configure with a custom format</span></span>
@@ -544,7 +540,7 @@ ERROR:level_demo:This will definitely appear</code></pre>
 <span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>logger <span class="op">=</span> logging.getLogger(<span class="st">"format_demo"</span>)</span>
 <span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>logger.info(<span class="st">"Now you can see when this happened"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
-<pre><code>2026-07-28 12:07:03 - format_demo - INFO - Now you can see when this happened</code></pre>
+<pre><code>2026-12-30 15:32:20 - format_demo - INFO - Now you can see when this happened</code></pre>
 </div>
 </div>
 <p>Common format fields:</p>
@@ -578,7 +574,7 @@ ERROR:level_demo:This will definitely appear</code></pre>
 <section id="logging-exceptions" class="level3" data-number="6.2.5">
 <h3 data-number="6.2.5" class="anchored" data-anchor-id="logging-exceptions"><span class="header-section-number">6.2.5</span> Logging Exceptions</h3>
 <p>When catching exceptions, use <code>logger.exception()</code> to automatically include the traceback:</p>
-<div id="b4901e6c" class="cell" data-execution_count="4">
+<div id="f3f237b3" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> logging</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>logging.basicConfig(level<span class="op">=</span>logging.INFO, force<span class="op">=</span><span class="va">True</span>)</span>
@@ -595,9 +591,9 @@ ERROR:level_demo:This will definitely appear</code></pre>
 <div class="cell-output cell-output-stderr">
 <pre><code>ERROR:exception_demo:Calculation failed
 Traceback (most recent call last):
-  File "/var/folders/jr/cn9h86ld68qb5rtvs9gsb1vr0000gn/T/ipykernel_49035/1524267329.py", line 10, in &lt;module&gt;
+  File "/var/folders/mh/qyg_wgmn29vf00zplhh8rlxm0000gp/T/ipykernel_73016/1524267329.py", line 10, in &lt;module&gt;
     result = risky_calculation(0)
-  File "/var/folders/jr/cn9h86ld68qb5rtvs9gsb1vr0000gn/T/ipykernel_49035/1524267329.py", line 7, in risky_calculation
+  File "/var/folders/mh/qyg_wgmn29vf00zplhh8rlxm0000gp/T/ipykernel_73016/1524267329.py", line 7, in risky_calculation
     return 1 / x
            ~~^~~
 ZeroDivisionError: division by zero</code></pre>
@@ -969,9 +965,9 @@ ZeroDivisionError: division by zero</code></pre>
 <p>These practices might seem like overhead for small scripts, but they pay dividends as projects grow. When you need to debug a failed run from last month or share code with collaborators, good logging and configuration management make the difference between hours of frustration and quickly finding the answer.</p>
 
 
-<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list" style="display: none">
 <div id="ref-Yadan2019Hydra" class="csl-entry" role="listitem">
-Yadan, Omry. 2019. <em>Hydra - a Framework for Elegantly Configuring Complex Applications</em>. Github. <a href="https://github.com/facebookresearch/hydra">https://github.com/facebookresearch/hydra</a>.
+Yadan, Omry. 2019. <span>“Hydra - a Framework for Elegantly Configuring Complex Applications.”</span> Github. <a href="https://github.com/facebookresearch/hydra">https://github.com/facebookresearch/hydra</a>.
 </div>
 </div>
 </section>

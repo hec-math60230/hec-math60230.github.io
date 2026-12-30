@@ -2,23 +2,17 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.8.27">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>3&nbsp; Object-Oriented Programming Basics – Empirical Finance</title>
 <style>
-/* Default styles provided by pandoc.
-** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
-*/
+code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: 1.5em;}
-div.column{flex: auto;}
-@media screen {
-div.columns{gap: min(4vw, 1.5em);}
-div.column{overflow-x: auto;}
-}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -75,14 +69,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../python/python-basics/index.html" rel="prev">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-2a1a1914d861ccdc16544b75d36f383a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-a074a9bc3144aa89f5d2a8631a82ff09.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/all.min.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/fontawesome6-1.2.0/latex-fontsize.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -401,7 +396,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 data-number="3.1.1" class="anchored" data-anchor-id="what-is-a-class"><span class="header-section-number">3.1.1</span> What is a Class?</h3>
 <p>A class is essentially a blueprint or template for creating objects. It defines what data an object will hold (attributes) and what operations can be performed on that data (methods). Think of a class as a cookie cutter and objects as the cookies made from that cutter.</p>
 <p>Let’s start with a simple example. Suppose you’re working on a project that involves tracking individual trades. Each trade has certain properties: a ticker symbol, a quantity, a price, and whether it’s a buy or sell. You could represent each trade as a dictionary:</p>
-<div id="ccfe03a1" class="cell" data-execution_count="1">
+<div id="ec5bfcdc" class="cell" data-execution_count="1">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>trade1 <span class="op">=</span> {</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="st">"ticker"</span>: <span class="st">"AAPL"</span>,</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="st">"quantity"</span>: <span class="dv">100</span>,</span>
@@ -418,7 +413,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <p>This works, but it has some limitations. There’s no guarantee that every trade dictionary has the same keys. You might accidentally misspell a key, or forget to include one. And if you want to calculate the total value of a trade, you need to write that logic separately.</p>
 <p>A class provides a better solution. Here’s how we might define a <code>Trade</code> class:</p>
-<div id="fa7c43db" class="cell" data-execution_count="2">
+<div id="542bfc67" class="cell" data-execution_count="2">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-2"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-2-1"><a href="#annotated-cell-2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Trade:</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="1">1</button><span id="annotated-cell-2-2" class="code-annotation-target"><a href="#annotated-cell-2-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, ticker: <span class="bu">str</span>, quantity: <span class="bu">int</span>, price: <span class="bu">float</span>, side: <span class="bu">str</span>):</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-2" data-target-annotation="2">2</button><span id="annotated-cell-2-3" class="code-annotation-target"><a href="#annotated-cell-2-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.ticker <span class="op">=</span> ticker</span>
@@ -455,7 +450,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 <p>Now we can create trades as objects:</p>
-<div id="25fe7520" class="cell" data-execution_count="3">
+<div id="da736717" class="cell" data-execution_count="3">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>trade1 <span class="op">=</span> Trade(<span class="st">"AAPL"</span>, <span class="dv">100</span>, <span class="fl">150.50</span>, <span class="st">"buy"</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>trade2 <span class="op">=</span> Trade(<span class="st">"MSFT"</span>, <span class="dv">50</span>, <span class="fl">280.25</span>, <span class="st">"sell"</span>)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -477,7 +472,7 @@ Trade value: $15050.00</code></pre>
 <li><p><strong>Instance</strong> refers to a specific object created from a class. <code>trade1</code> and <code>trade2</code> are instances of the <code>Trade</code> class.</p></li>
 </ul>
 <p>You access attributes and call methods using dot notation:</p>
-<div id="745965cc" class="cell" data-execution_count="4">
+<div id="d560e3cd" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(trade1.ticker)      <span class="co"># Accessing an attribute</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(trade1.value())     <span class="co"># Calling a method</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -489,7 +484,7 @@ Trade value: $15050.00</code></pre>
 <section id="adding-more-functionality" class="level3" data-number="3.1.3">
 <h3 data-number="3.1.3" class="anchored" data-anchor-id="adding-more-functionality"><span class="header-section-number">3.1.3</span> Adding More Functionality</h3>
 <p>Let’s expand our <code>Trade</code> class to include more useful functionality. Suppose we want to compare trades and calculate profit and loss:</p>
-<div id="e6af90d5" class="cell" data-execution_count="5">
+<div id="4e417296" class="cell" data-execution_count="5">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-5"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-5-1"><a href="#annotated-cell-5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Trade:</span>
 <span id="annotated-cell-5-2"><a href="#annotated-cell-5-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, ticker: <span class="bu">str</span>, quantity: <span class="bu">int</span>, price: <span class="bu">float</span>, side: <span class="bu">str</span>):</span>
 <span id="annotated-cell-5-3"><a href="#annotated-cell-5-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.ticker <span class="op">=</span> ticker</span>
@@ -534,7 +529,7 @@ Trade value: $15050.00</code></pre>
 </div>
 <p>The <code>__eq__</code> method is one of several special comparison methods Python supports. Others include <code>__ne__</code> (not equal, <code>!=</code>), <code>__lt__</code> (less than, <code>&lt;</code>), <code>__le__</code> (less than or equal, <code>&lt;=</code>), <code>__gt__</code> (greater than, <code>&gt;</code>), and <code>__ge__</code> (greater than or equal, <code>&gt;=</code>). For a complete list of these “rich comparison” methods and other special methods, see the <a href="https://docs.python.org/3/reference/datamodel.html#basic-customization">Python documentation on basic customization</a>.</p>
 <p>Now we can do more with our trades:</p>
-<div id="8c7cf7dc" class="cell" data-execution_count="6">
+<div id="0846711c" class="cell" data-execution_count="6">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>trade <span class="op">=</span> Trade(<span class="st">"AAPL"</span>, <span class="dv">100</span>, <span class="fl">150.50</span>, <span class="st">"buy"</span>)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Trade value: $</span><span class="sc">{</span>trade<span class="sc">.</span>value()<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -559,7 +554,7 @@ trade == trade3: False</code></pre>
 <section id="a-more-complex-example-portfolio-class" class="level3" data-number="3.1.4">
 <h3 data-number="3.1.4" class="anchored" data-anchor-id="a-more-complex-example-portfolio-class"><span class="header-section-number">3.1.4</span> A More Complex Example: Portfolio Class</h3>
 <p>Let’s build a more sophisticated example: a <code>Portfolio</code> class that manages a collection of trades. This demonstrates how objects can contain other objects:</p>
-<div id="f1fec213" class="cell" data-execution_count="7">
+<div id="81ba7205" class="cell" data-execution_count="7">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-7"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-7-1"><a href="#annotated-cell-7-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Portfolio:</span>
 <span id="annotated-cell-7-2"><a href="#annotated-cell-7-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, name):</span>
 <span id="annotated-cell-7-3"><a href="#annotated-cell-7-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.name <span class="op">=</span> name</span>
@@ -608,7 +603,7 @@ trade == trade3: False</code></pre>
 </div>
 </div>
 <p>Now we can use our <code>Portfolio</code> class:</p>
-<div id="e0e4a61a" class="cell" data-execution_count="8">
+<div id="4ff40cc2" class="cell" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Create a portfolio</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>portfolio <span class="op">=</span> Portfolio(<span class="st">"My Research Portfolio"</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -653,7 +648,7 @@ Positions:
 <li><p><code>__str__</code> is meant to produce a readable, user-friendly string. It’s what gets displayed when you use <code>print()</code> on an object.</p></li>
 </ul>
 <p>If you only implement one, implement <code>__repr__</code>. Python will use it as a fallback for <code>__str__</code> if <code>__str__</code> isn’t defined. Here’s an example showing both:</p>
-<div id="29c4c98a" class="cell" data-execution_count="9">
+<div id="9e98f6dd" class="cell" data-execution_count="9">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Trade:</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, ticker: <span class="bu">str</span>, quantity: <span class="bu">int</span>, price: <span class="bu">float</span>, side: <span class="bu">str</span>):</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.ticker <span class="op">=</span> ticker</span>
@@ -692,7 +687,7 @@ Trade('AAPL', 100, 150.5, 'buy')</code></pre>
 <li><code>_repr_latex_()</code> returns LaTeX for mathematical notation</li>
 </ul>
 <p>Here’s a simple example:</p>
-<div id="e97cc26b" class="cell" data-execution_count="10">
+<div id="c26d994d" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Trade:</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, ticker: <span class="bu">str</span>, quantity: <span class="bu">int</span>, price: <span class="bu">float</span>, side: <span class="bu">str</span>):</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.ticker <span class="op">=</span> ticker</span>
@@ -739,7 +734,7 @@ Trade('AAPL', 100, 150.5, 'buy')</code></pre>
 <section id="class-variables-vs.-instance-variables" class="level3" data-number="3.1.7">
 <h3 data-number="3.1.7" class="anchored" data-anchor-id="class-variables-vs.-instance-variables"><span class="header-section-number">3.1.7</span> Class Variables vs.&nbsp;Instance Variables</h3>
 <p>So far, we’ve been working with instance variables—attributes that are unique to each object. Python also supports class variables, which are shared by all instances of a class:</p>
-<div id="b4a82636" class="cell" data-execution_count="11">
+<div id="df3c7e00" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Trade:</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Class variable</span></span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    commission_rate <span class="op">=</span> <span class="fl">0.001</span>  <span class="co"># 0.1% commission</span></span>
@@ -785,7 +780,7 @@ Trade 1 net value (new rate): $15019.90</code></pre>
 <section id="property-decorators" class="level3" data-number="3.1.8">
 <h3 data-number="3.1.8" class="anchored" data-anchor-id="property-decorators"><span class="header-section-number">3.1.8</span> Property Decorators</h3>
 <p>Sometimes you want to compute a value on-the-fly rather than storing it as an attribute. Python’s <code>@property</code> decorator makes this look like a simple attribute access:</p>
-<div id="ee07c732" class="cell" data-execution_count="12">
+<div id="8a55f91e" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Trade:</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, ticker, quantity, price, side):</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>        <span class="va">self</span>.ticker <span class="op">=</span> ticker</span>
@@ -828,7 +823,7 @@ Is buy: True</code></pre>
 <h3 data-number="3.2.1" class="anchored" data-anchor-id="scenario-1-managing-complex-state"><span class="header-section-number">3.2.1</span> Scenario 1: Managing Complex State</h3>
 <p>If you find yourself passing around many related variables to multiple functions, a class might be appropriate. Consider a simulation configuration that needs to be loaded, validated, and used across multiple functions:</p>
 <p><strong>Without OOP:</strong></p>
-<div id="7ceb42cb" class="cell" data-execution_count="13">
+<div id="855890e6" class="cell" data-execution_count="13">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -867,7 +862,7 @@ Is buy: True</code></pre>
 <span id="cb17-36"><a href="#cb17-36" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(config[<span class="st">"results"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p><strong>With OOP:</strong></p>
-<div id="75d81be1" class="cell" data-execution_count="14">
+<div id="cd98e1d4" class="cell" data-execution_count="14">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="annotated-cell-14"><pre class="sourceCode python code-annotation-code code-with-copy code-annotated"><code class="sourceCode python"><span id="annotated-cell-14-1"><a href="#annotated-cell-14-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> json</span>
 <span id="annotated-cell-14-2"><a href="#annotated-cell-14-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
 <button class="code-annotation-anchor" data-target-cell="annotated-cell-14" data-target-annotation="1">1</button><span id="annotated-cell-14-3" class="code-annotation-target"><a href="#annotated-cell-14-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pprint</span>
@@ -936,7 +931,7 @@ Is buy: True</code></pre>
 </div>
 </div>
 <p>Now we can use the class:</p>
-<div id="458ece52" class="cell" data-execution_count="15">
+<div id="987f5d30" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load from file using the class method</span></span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>config <span class="op">=</span> SimulationConfig.from_json(<span class="st">"sim_config.json"</span>)</span>
 <span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -953,7 +948,7 @@ Is buy: True</code></pre>
 <span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>config.run()</span>
 <span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>pprint.pprint(config.results)  <span class="co"># Pretty print the results dictionary</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div id="b1126519" class="cell" data-execution_count="16">
+<div id="4b87538f" class="cell" data-execution_count="16">
 <div class="cell-output cell-output-stdout">
 <pre><code>{'mean': 105.2, 'std': 12.3}</code></pre>
 </div>
@@ -964,7 +959,7 @@ Is buy: True</code></pre>
 <section id="scenario-2-multiple-related-variants" class="level3" data-number="3.2.2">
 <h3 data-number="3.2.2" class="anchored" data-anchor-id="scenario-2-multiple-related-variants"><span class="header-section-number">3.2.2</span> Scenario 2: Multiple Related Variants</h3>
 <p>If you need to implement several variants of a similar concept, OOP with inheritance can reduce code duplication. For example, different return calculation methods:</p>
-<div id="991a234e" class="cell" data-execution_count="17">
+<div id="e23d7e82" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> math</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> Returns:</span>
@@ -1044,7 +1039,7 @@ Excess returns: ['0.0190', '-0.0108', '0.0386', '0.0276']</code></pre>
 <section id="scenario-3-encapsulating-complex-data-structures" class="level3" data-number="3.2.3">
 <h3 data-number="3.2.3" class="anchored" data-anchor-id="scenario-3-encapsulating-complex-data-structures"><span class="header-section-number">3.2.3</span> Scenario 3: Encapsulating Complex Data Structures</h3>
 <p>When working with complex data structures that need validation or computed properties, classes provide a clean way to manage this complexity:</p>
-<div id="b647a44e" class="cell" data-execution_count="18">
+<div id="de15015d" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> EventStudyWindow:</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Represents an event study window with validation."""</span></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1111,7 +1106,7 @@ Event window: 2 days</code></pre>
 <section id="scenario-4-building-reusable-components" class="level3" data-number="3.2.4">
 <h3 data-number="3.2.4" class="anchored" data-anchor-id="scenario-4-building-reusable-components"><span class="header-section-number">3.2.4</span> Scenario 4: Building Reusable Components</h3>
 <p>If you’re building functionality that will be reused across multiple projects, classes provide a clean interface:</p>
-<div id="277cce1d" class="cell" data-execution_count="19">
+<div id="423ce4be" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> statistics</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> random</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1198,7 +1193,7 @@ Mean rolling Sharpe: 0.1290</code></pre>
 <section id="basic-data-classes" class="level3" data-number="3.3.1">
 <h3 data-number="3.3.1" class="anchored" data-anchor-id="basic-data-classes"><span class="header-section-number">3.3.1</span> Basic Data Classes</h3>
 <p>Let’s revisit our <code>Trade</code> class, but this time using a data class:</p>
-<div id="ec11a8ff" class="cell" data-execution_count="20">
+<div id="70877485" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dataclasses <span class="im">import</span> dataclass</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="at">@dataclass</span></span>
@@ -1240,7 +1235,7 @@ trade1 == trade3: False</code></pre>
 <section id="default-values" class="level3" data-number="3.3.2">
 <h3 data-number="3.3.2" class="anchored" data-anchor-id="default-values"><span class="header-section-number">3.3.2</span> Default Values</h3>
 <p>Data classes make it easy to specify default values:</p>
-<div id="d7532dca" class="cell" data-execution_count="21">
+<div id="29be245d" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dataclasses <span class="im">import</span> dataclass</span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a><span class="at">@dataclass</span></span>
@@ -1278,7 +1273,7 @@ Net value: $13998.50</code></pre>
 <section id="immutable-data-classes" class="level3" data-number="3.3.3">
 <h3 data-number="3.3.3" class="anchored" data-anchor-id="immutable-data-classes"><span class="header-section-number">3.3.3</span> Immutable Data Classes</h3>
 <p>You can make a data class immutable by setting <code>frozen=True</code>. This means that once created, the attributes cannot be changed:</p>
-<div id="ed9b8ecd" class="cell" data-execution_count="22">
+<div id="d4365ee5" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dataclasses <span class="im">import</span> dataclass</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="at">@dataclass</span>(frozen<span class="op">=</span><span class="va">True</span>)</span>
@@ -1322,7 +1317,7 @@ Net value: $13998.50</code></pre>
 <section id="data-classes-and-type-checking" class="level3" data-number="3.3.5">
 <h3 data-number="3.3.5" class="anchored" data-anchor-id="data-classes-and-type-checking"><span class="header-section-number">3.3.5</span> Data Classes and Type Checking</h3>
 <p>Data classes work particularly well with static type checkers. The type annotations are not just documentation—they can be validated by tools like <code>ty</code> (a fast type checker from Astral, the creators of <code>uv</code> and <code>ruff</code>) or directly in VS Code.</p>
-<div id="0cd9393a" class="cell" data-execution_count="23">
+<div id="ff084def" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dataclasses <span class="im">import</span> dataclass</span>
 <span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a><span class="at">@dataclass</span></span>
