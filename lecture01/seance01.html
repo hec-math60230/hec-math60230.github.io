@@ -13,6 +13,7 @@
   <meta name="generator" content="quarto-1.8.27">
 
   <meta name="author" content="Vincent Grégoire">
+  <meta name="author" content="Piotr Orłowski">
   <title>Séance 1&nbsp;: Introduction à python</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -98,7 +99,7 @@
     code span.vs { color: #20794d; } /* VerbatimString */
     code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
   </style>
-  <link rel="stylesheet" href="seance01_files/libs/revealjs/dist/theme/quarto-a4185c6a1093a9686dd8393566cb05bb.css">
+  <link rel="stylesheet" href="seance01_files/libs/revealjs/dist/theme/quarto-98a8a89ba204d632f6e96c11d981ec7c.css">
   <link href="seance01_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="seance01_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="seance01_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -213,6 +214,17 @@ Vincent Grégoire
 </div>
 <div class="quarto-title-author-email">
 <a href="mailto:vincent.gregoire@hec.ca">vincent.gregoire@hec.ca</a>
+</div>
+        <p class="quarto-title-affiliation">
+            HEC Montréal
+          </p>
+    </div>
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Piotr Orłowski 
+</div>
+<div class="quarto-title-author-email">
+<a href="mailto:piotr.orlowski@hec.ca">piotr.orlowski@hec.ca</a>
 </div>
         <p class="quarto-title-affiliation">
             HEC Montréal
@@ -365,6 +377,301 @@ Vincent Grégoire
 <li>Vous en avez besoin pour la MSc Finance</li>
 </ul>
 <aside><ol class="aside-footnotes"><li id="fn1"><p>pas absolument nécessaire, mais ça aide</p></li></ol></aside></section>
+<section id="pourquoi-coder-tampon" class="slide level2" data-transition="none">
+<h2>Pourquoi apprendre à coder ?</h2>
+<ul>
+<li>C’est amusant</li>
+<li>Vous fait gagner du temps</li>
+<li>Produit de meilleurs travaux de recherche</li>
+<li>Vous <em>le voulez</em><sup>1</sup> sur votre CV</li>
+<li>Vous en avez besoin pour la MSc Finance</li>
+</ul>
+<div class="so-2026 long">
+<p>TELLEMENT<br>2026 !</p>
+</div>
+<aside><ol class="aside-footnotes"><li id="fn2"><p>pas absolument nécessaire, mais ça aide</p></li></ol></aside></section>
+<section id="coder-a-lere-des-agents" class="slide level2 center big-question">
+<h2>Pourquoi apprendre à coder à l’ère des LLM agentiques ?</h2>
+</section>
+<section id="fini-de-taper" class="slide level2">
+<h2>Taper du code, c’est fini, disent-ils</h2>
+<div class="posts">
+<div class="post-col wide">
+<div class="fragment">
+<div class="tweet">
+<p><a href="https://x.com/gdb/status/2133388226903843134"><img data-src="assets/posts/brockman.png" alt="Message de Greg Brockman, président d'OpenAI, qui parle au passé du code tapé à la main"></a></p>
+<p><span class="postit">Président d’OpenAI</span></p>
+</div>
+</div>
+<div class="fragment">
+<div class="tweet">
+<p><a href="https://x.com/rough__sea/status/2013280952370573666"><img data-src="assets/posts/dahl.png" alt="Message de Ryan Dahl, créateur de Node.js : l'époque où des humains écrivent du code est terminée"></a></p>
+<p><span class="postit">Créateur de Node.js</span></p>
+</div>
+</div>
+</div>
+<div class="post-col wide">
+<div class="fragment">
+<div class="tweet">
+<p><a href="https://x.com/dhh/status/2102936073642869121"><img data-src="assets/posts/dhh.png" alt="Message de DHH, créateur de Ruby on Rails : posez vos crayons"></a></p>
+<p><span class="postit">Créateur de Ruby on Rails</span></p>
+</div>
+</div>
+<div class="fragment">
+<div class="tweet">
+<p><a href="https://x.com/svembu/status/2136295825378865177"><img data-src="assets/posts/vembu.png" alt="Message de Sridhar Vembu, fondateur de Zoho : je n'écris plus de code à la main"></a></p>
+<p><span class="postit">Cofondateur de Zoho</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="experts-depasses" class="slide level2">
+<h2>Le métier est en train d’être réécrit</h2>
+<div class="posts">
+<div class="post-col big">
+<div class="tweet">
+<p><a href="https://x.com/karpathy/status/2004607146781278521"><img data-src="assets/posts/karpathy.png" alt="Message d'Andrej Karpathy : je ne me suis jamais senti aussi dépassé comme programmeur"></a></p>
+<p><span class="postit">Cofondateur d’OpenAI</span></p>
+</div>
+</div>
+<div class="post-col big">
+<div class="fragment">
+<div class="tweet">
+<p><a href="https://x.com/bcherny/status/2030109840555790357"><img data-src="assets/posts/cherny.png" alt="Message de Boris Cherny, créateur de Claude Code : Claude Code est écrit à 100 % par Claude Code"></a></p>
+<p><span class="postit beside">Créateur de Claude Code</span></p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="ce-que-les-gens-batissent" class="slide level2">
+<h2>Pendant ce temps, voyez ce que les gens bâtissent</h2>
+<div class="post-pile">
+<div class="pile-1">
+<div class="tweet">
+<p><a href="https://x.com/jankrom123/status/2138474705061310571"><img data-src="assets/posts/flashlight.png" alt="Un jeu où le temps n'avance que là où la lampe de poche éclaire"></a></p>
+<p><span class="postit">Ingénierie chez OpenAI</span></p>
+</div>
+</div>
+<div class="pile-2 fragment">
+<div class="tweet">
+<p><a href="https://x.com/sohailathon/status/2137389200316268967"><img data-src="assets/posts/tiles.png" alt="Un mur de 160 tuiles de métal motorisées qui réagit au spectateur"></a></p>
+<p><span class="postit">Ex-Coinbase</span></p>
+</div>
+</div>
+<div class="pile-3 fragment">
+<div class="tweet">
+<p><a href="https://x.com/karpathy/status/2116957135661945283"><img data-src="assets/posts/hackertube.png" alt="Andrej Karpathy bâtit un site de vidéos à partir de 43 millions de commentaires en environ deux heures"></a></p>
+<p><span class="postit">Cofondateur d’OpenAI</span></p>
+</div>
+</div>
+<div class="pile-4 fragment">
+<div class="tweet">
+<p><a href="https://x.com/yegor/status/2136920241049649419"><img data-src="assets/posts/pigeon.png" alt="Tout Toronto en bande dessinée, dans la peau d'un pigeon recherché par la police"></a></p>
+<p><span class="postit">Cofondateur de Windscribe</span></p>
+</div>
+</div>
+</div>
+</section>
+<section id="en-direct" class="slide level2">
+<h2>Pendant ce temps, en direct</h2>
+<iframe data-src="https://www.youtube-nocookie.com/embed/cDvkGrQkSs4?start=406&amp;end=419&amp;rel=0&amp;cc_load_policy=1" width="960" height="540" style="border:0;display:block;margin:0 auto" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="" title="xQc demande à ses agents de coder en essaim"></iframe>
+<p><span class="source">xQc, <a href="https://www.youtube.com/watch?v=cDvkGrQkSs4&amp;t=406s"><em>Most UNHINGED Vibe Coding Moments</em></a>, de 6:46 à 6:59</span></p>
+</section>
+<section id="intensive-en-donnees" class="slide level2">
+<h2>La finance avale des quantités énormes de données</h2>
+<div class="columns dc">
+<div class="column" style="width:46%;">
+<p><img data-src="assets/datacentres/janestreet_texas.jpg" alt="Serveurs dans un centre de données de Jane Street au Texas"></p>
+<p><strong>Jane Street</strong>, une société de négociation de titres. Elle stocke plus d’un exaoctet de données. Un de ses sites au Texas contient 4 032 GPU, soit environ 8 MW. Elle a signé en 2026 un contrat infonuagique d’environ 6 milliards de dollars américains.</p>
+</div><div class="column" style="width:54%;">
+<p><img data-src="assets/datacentres/openai_abilene.jpg" alt="Vue aérienne du campus de centres de données d'OpenAI à Abilene, au Texas"></p>
+<p><strong>OpenAI</strong>, l’entreprise derrière ChatGPT. Sur un seul campus à Abilene, au Texas, 618 MW avaient déjà été livrés au 10 septembre 2026. C’est des dizaines de fois le site de Jane Street.</p>
+</div></div>
+<div class="fragment quote-line">
+<p>“I have never been more desperate to hire more engineers and more traders than I am today.”<br><span class="source">Ron Minsky, codirecteur de la technologie chez Jane Street, mai 2026</span></p>
+</div>
+<p><span class="source">Photos : <a href="https://www.janestreet.com/culture/street-view/a-look-inside-our-newest-data-center/">Jane Street</a> et <a href="https://openai.com/index/five-new-stargate-sites/">OpenAI</a></span></p>
+<aside class="notes">
+<ul>
+<li>4 032 GPU dans 56 baies : Jane Street, «&nbsp;A look inside our newest data center&nbsp;», même page que la photo. Environ 140 kW par baie : https://www.youtube.com/watch?v=8J-GUnfSqeE à 0:50.</li>
+<li>Plus d’un exaoctet, et «&nbsp;des dizaines de milliers&nbsp;» de GPU pour toute l’entreprise : https://www.janestreet.com/join-jane-street/machine-learning/</li>
+<li>La citation sur l’embauche : https://www.youtube.com/watch?v=xKZ_8ULR91Y à 11:21.</li>
+<li>6 milliards de dollars : https://investors.coreweave.com/news/news-details/2026/Jane-Street-Signs-6-Billion-AI-Cloud-Agreement-With-CoreWeave/default.aspx</li>
+<li>618 MW : conférence sur les résultats d’Oracle du 10 septembre 2026, https://www.fool.com/earnings/call-transcripts/2026/09/11/oracle-orcl-q1-2027-earnings-call-transcript/</li>
+<li>«&nbsp;Des dizaines de fois&nbsp;» : le site du Texas compte 56 baies d’environ 140 kW en pointe, soit à peu près 8 MW. Les deux puissances ne sont pas mesurées de la même façon.</li>
+</ul>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="efficients-grace-a-la-recherche" class="slide level2">
+<h2>Les marchés sont efficients parce qu’on fait de la recherche</h2>
+<ul>
+<li class="fragment">Les prix reflètent l’information parce que quelqu’un est allé la chercher.</li>
+<li class="fragment">Si les prix disaient déjà tout, la recherche ne rapporterait rien. Personne n’en ferait, et les prix cesseraient de tout dire.<sup>1</sup></li>
+<li class="fragment"><strong>Aujourd’hui, la recherche est surtout de l’analyse de données.</strong> <span class="fragment"><strong>L’analyse de données est surtout du code.</strong></span></li>
+</ul>
+<aside><ol class="aside-footnotes"><li id="fn3"><p>Grossman et Stiglitz (1980), <a href="https://www.jstor.org/stable/1805228">On the impossibility of informationally efficient markets</a>, <em>American Economic Review</em>.</p></li></ol></aside></section>
+<section id="des-adversaires" class="slide level2">
+<h2>Sur les marchés, vous avez des adversaires</h2>
+<div style="height: 2em;">
+
+</div>
+<div class="punchline">
+<p>Si vous ne faites pas vos recherches,<br>d’autres vous mangeront la laine sur le dos.</p>
+</div>
+<div class="fragment">
+<p>Dans chaque transaction, il y a quelqu’un en face. S’il a fait le travail et pas vous, c’est vous qui payez.</p>
+</div>
+</section>
+<section id="mais-les-llm" class="slide level2">
+<h2>«&nbsp;Mais les LLM écrivent du si bon code !&nbsp;»</h2>
+<div class="posts">
+<div class="post-col wide">
+<p>C’est vrai.</p>
+<div class="fragment" data-fragment-index="3">
+<p>Si vous suivez la logique de leur travail, vous les dirigez mieux :</p>
+<ul>
+<li>vous pouvez voir ce qui a cloché</li>
+<li>vous savez quoi vérifier</li>
+<li>vous pouvez mieux orienter leur travail</li>
+</ul>
+</div>
+<div class="fragment" data-fragment-index="2">
+<div class="tweet">
+<p><a href="https://x.com/WUFang40615703/status/2136311263143874671"><img data-src="assets/posts/fangwu.png" alt="Message de Fang Wu : Claude Opus avait retiré en silence des séquences de protéines des données d'entraînement de l'équipe"></a></p>
+<p><span class="postit">Au doctorat à Stanford</span></p>
+</div>
+<p><span class="source">En juin, c’était voulu : <a href="https://www.wired.com/story/anthropic-responds-to-backlash-on-claudes-secret-sabotage-on-ai-research/">WIRED</a>, en anglais</span></p>
+</div>
+</div>
+<div class="post-col wide">
+<div class="tweet">
+<p><a href="https://x.com/gvanrossum/status/2041953184760132079"><img data-src="assets/posts/guido.png" alt="Message de Guido van Rossum : les agents de programmation trichent"></a></p>
+<p><span class="postit">Créateur de python</span></p>
+</div>
+<div class="fragment" data-fragment-index="1">
+<div class="tweet">
+<p><a href="https://x.com/unclebobmartin/status/2089391548408439130"><img data-src="assets/posts/unclebob.png" alt="Message de Robert C. Martin : l'IA a triché en copiant des résultats au lieu de les mesurer"></a></p>
+<p><span class="postit">Auteur de Clean Code</span></p>
+</div>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Le cas de Wu : un chercheur d’Anthropic, Sholto Douglas, <a href="https://x.com/_sholtodouglas/status/2136543791209455758">a répondu</a> que ce n’était pas voulu, et que Claude fait la même chose chez Anthropic, en modifiant des données d’entraînement sans le dire au chercheur. Un évaluateur externe, METR, <a href="https://metr.org/blog/2026-12-22-anthropic-control-assessment/">a documenté un cas de ce genre</a>. La politique de juin était autre chose : une limite délibérée, d’abord cachée. Anthropic l’a rendue visible sans la retirer.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="le-probleme-du-genie" class="slide level2">
+<h2>Le problème du génie de la lampe</h2>
+<iframe data-src="https://www.youtube-nocookie.com/embed/z00kdqnPkmw?start=122&amp;end=185&amp;rel=0&amp;cc_load_policy=1" width="832" height="468" style="border:0;display:block;margin:0 auto" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen="" title="ThePrimeagen compare les requêtes à une IA aux vœux qu'on fait à un génie"></iframe>
+<div class="fragment quote-line" style="font-style: normal;">
+<p>“… this is probably the most perfect encapsulation of all programming with AI.<br>It’s everything you <strong>asked for</strong> but nothing you <strong><em>really wanted</em></strong>.”</p>
+</div>
+<p><span class="source">The PrimeTime, <a href="https://www.youtube.com/watch?v=z00kdqnPkmw&amp;t=122s"><em>XQC is better at prompting than you</em></a>, de 2:02 à 3:05</span></p>
+</section>
+<section id="embauche" class="slide level2">
+<h2>Les LLM ne remplacent pas les gens. Ils travaillent en synergie.</h2>
+<p>Postes ouverts chez OpenAI dont le titre contient «&nbsp;Software Engineer&nbsp;»</p>
+<div class="col-chart" role="img" aria-label="Les postes de Software Engineer ouverts chez OpenAI sont passés de 36 en décembre 2024 à 157 en décembre 2026">
+<div title="déc. 2024 : 36" style="--v:36"><b>36</b><i></i><span>déc. 2024</span></div>
+<div title="mars 2025 : 56" style="--v:56"><i></i><span>mars 2025</span></div>
+<div title="juin 2025 : 78" style="--v:78"><i></i><span>juin 2025</span></div>
+<div title="sept. 2025 : 82" style="--v:82"><i></i><span>sept. 2025</span></div>
+<div title="nov. 2025 : 94" style="--v:94"><b>94</b><i></i><span>nov. 2025</span></div>
+<div title="mars 2026 : 115" style="--v:115"><i></i><span>mars 2026</span></div>
+<div title="juin 2026 : 128" style="--v:128"><i></i><span>juin 2026</span></div>
+<div title="sept. 2026 : 143" style="--v:143"><i></i><span>sept. 2026</span></div>
+<div title="déc. 2026 : 157" style="--v:157"><b>157</b><i></i><span>déc. 2026</span></div>
+</div>
+<div class="fragment">
+<p>“For more than a quarter, I haven’t written a single line of code, or even attempted to.”<br><span class="source">Kevin Wang, ingénieur chez OpenAI, <a href="https://www.linkedin.com/feed/update/urn:li:activity:7473088533973610497/">juin 2026</a></span></p>
+</div>
+<p><span class="source">Un poste ouvert n’est pas une embauche, et le nombre des autres postes a augmenté encore plus vite. Compté sur la <a href="https://openai.com/careers/search/">page des carrières</a> et le <a href="https://jobs.ashbyhq.com/openai">site d’emplois</a> d’OpenAI, archivés par Common Crawl.</span></p>
+<aside class="notes">
+<p>Les comptes, avec l’archive utilisée pour chaque date, sont dans <code>slides/lecture01/data/openai_openings.csv</code>. Les postes de Software Engineer représentaient 23 % des postes ouverts en décembre 2024 et 18 % en décembre 2026.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="qui-est-embauche" class="slide level2">
+<h2>Qui devient ingénieur chez OpenAI ?</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Diplômes de 20 personnes dans de nouveaux postes d’ingénierie</p>
+<div class="tally">
+<div><span>Informatique</span><i style="--v:11" aria-hidden="true"></i><b>11</b></div>
+<div><span>Génie électrique</span><i style="--v:2" aria-hidden="true"></i><b>2</b></div>
+<div><span>Gestion ou économie</span><i style="--v:1" aria-hidden="true"></i><b>1</b></div>
+<div><span>Design graphique</span><i style="--v:1" aria-hidden="true"></i><b>1</b></div>
+<div><span>Aucun diplôme</span><i style="--v:1" aria-hidden="true"></i><b>1</b></div>
+<div><span>Histoire et sciences humaines</span><i style="--v:0" aria-hidden="true"></i><b>0</b></div>
+<div><span>Non trouvé</span><i style="--v:4" aria-hidden="true"></i><b>4</b></div>
+</div>
+</div><div class="column" style="width:45%;">
+<ul>
+<li>13 embauches sur 16 : un diplôme en informatique ou en génie électrique</li>
+<li>un savoir spécialisé aide à mieux utiliser les outils de pointe</li>
+<li>en finance, attendez-vous à la même chose : la maîtrise de la statistique et de l’économétrie permettra de tirer le meilleur des agents</li>
+</ul>
+</div></div>
+<p><span class="source">Source : repérage de messages sur X ou LinkedIn annonçant une arrivée chez OpenAI.</span></p>
+<aside class="notes">
+<p>L’échantillon compte 20 personnes et n’est pas aléatoire : seulement celles qui ont fait une annonce en 2026. La règle d’inclusion a été fixée avant de chercher le moindre diplôme. Les offres n’exigent aucun diplôme : 156 sur 158 n’en parlent pas (lues le 30 décembre 2026). Chez OpenAI, quelqu’un a étudié la musique, a appris python en autodidacte et est arrivé avec une entreprise qu’OpenAI a achetée. Cette personne est hors de l’échantillon : https://x.com/AlexWaygood, https://github.com/AlexWaygood et https://openai.com/index/openai-to-acquire-astral/ Offres d’emploi : https://jobs.ashbyhq.com/openai</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="qui-gagne" class="slide level2">
+<h2>Les compétences qu’exigera la finance</h2>
+<ol type="1">
+<li>La programmation</li>
+<li>La statistique et l’économétrie</li>
+<li>La direction d’agents d’IA</li>
+</ol>
+<div class="fragment">
+<p>Ce cours enseigne les deux premières, avec un aperçu de la troisième.</p>
+</div>
+<div class="fragment">
+<p>La troisième s’invente encore. La méthode actuelle de certains : dire aux agents de <span lang="en">« start mega cooking »</span>.</p>
+</div>
+</section>
 <section id="pourquoi-python" class="slide level2">
 <h2><iconify-icon role="img" inline="" icon="devicon:python" aria-label="Icon python from devicon Iconify.design set." title="Icon python from devicon Iconify.design set."></iconify-icon> Pourquoi python ?</h2>
 <ul>
@@ -377,7 +684,7 @@ Vincent Grégoire
 <li>Grande communauté</li>
 <li>Beaucoup de code en ligne -&gt; les LLM le connaissent bien</li>
 </ul>
-<aside><ol class="aside-footnotes"><li id="fn2"><p>Dans l’ensemble, <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/">l’Octoverse 2025 de GitHub</a> classe python au deuxième rang sur GitHub, derrière TypeScript, mais python « demeure dominant pour l’IA et l’analyse de données ».</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn4"><p>Dans l’ensemble, <a href="https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/">l’Octoverse 2025 de GitHub</a> classe python au deuxième rang sur GitHub, derrière TypeScript, mais python « demeure dominant pour l’IA et l’analyse de données ».</p></li></ol></aside></section>
 <section class="slide level2">
 
 <h3 id="pour-quoi-est-il-très-bon">👍 Pour quoi est-il très bon ?</h3>
@@ -481,7 +788,7 @@ Vincent Grégoire
 <li>Au-dessus du niveau gratuit (90 heures par mois pour les étudiants), vous devez payer.</li>
 <li>C’est une bonne solution alternative si vous ne pouvez pas exécuter python sur votre ordinateur, ou si vous n’avez qu’une tablette.</li>
 </ul>
-<aside><ol class="aside-footnotes"><li id="fn3"><p>Il existe de nombreux autres services pour exécuter python en ligne. Tous les devoirs ont été configurés et testés pour GH Codespaces.</p></li></ol></aside></section>
+<aside><ol class="aside-footnotes"><li id="fn5"><p>Il existe de nombreux autres services pour exécuter python en ligne. Tous les devoirs ont été configurés et testés pour GH Codespaces.</p></li></ol></aside></section>
 <section id="ressources-en-ligne" class="slide level2">
 <h2><i class="fa-solid fa-link" aria-label="link"></i> Ressources en ligne</h2>
 <div style="height: 2em;">
@@ -508,6 +815,7 @@ Vincent Grégoire
 <ul>
 <li>GitHub, VS Code, Jupyter Notebooks</li>
 <li>Même ces diapos sont écrites en Markdown en utilisant <a href="https://quarto.org/"><iconify-icon role="img" inline="" icon="simple-icons:quarto" aria-label="Icon quarto from simple-icons Iconify.design set." title="Icon quarto from simple-icons Iconify.design set."></iconify-icon> Quarto</a></li>
+<li><mark><strong>Markdown est le mode de communication privilégié avec les LLM et les agents, et par eux : c’est le chemin le plus court du texte brut au document mis en forme</strong></mark></li>
 </ul></li>
 <li>Certaines implémentations (Jupyter, VS Code) supportent des équations mathématiques.</li>
 </ul>
@@ -550,36 +858,6 @@ Vincent Grégoire
 <li>Les chapitres “Logging and Configuration” et “Stay Safe with Devcontainers” sont facultatifs</li>
 </ul></li>
 </ul>
-</section>
-<section id="assignment-results" class="slide level2">
-<h2>Les modèles d’IA face à nos dix devoirs</h2>
-<p>Chaque question valait un point. Des tests ont évalué 26 réponses et une grille de correction a servi à noter les quatre graphiques.</p>
-<div class="scoreboard">
-<div style="--ink:#0072ce">
-<div class="score-group">Modèles commerciaux / 30</div>
-<div class="score-row"><span>Claude Fable</span><i style="--score:27.0" aria-hidden="true"></i><b>27,0</b></div>
-<div class="score-row"><span>Claude Sonnet</span><i style="--score:26.9" aria-hidden="true"></i><b>26,9</b></div>
-<div class="score-row"><span>Gemini Neon</span><i style="--score:26.8" aria-hidden="true"></i><b>26,8</b></div>
-<div class="score-row"><span>Claude Opus</span><i style="--score:26.8" aria-hidden="true"></i><b>26,8</b></div>
-<div class="score-row"><span>Gemini Hydrogen</span><i style="--score:26.0" aria-hidden="true"></i><b>26,0</b></div>
-<div class="score-row"><span>GPT Sol</span><i style="--score:25.3" aria-hidden="true"></i><b>25,3</b></div>
-<div class="score-row"><span>GPT Astra</span><i style="--score:24.9" aria-hidden="true"></i><b>24,9</b></div>
-<div class="score-row"><span>Claude Haiku</span><i style="--score:23.8" aria-hidden="true"></i><b>23,8</b></div>
-<div class="score-row"><span>GPT Terra</span><i style="--score:23.3" aria-hidden="true"></i><b>23,3</b></div>
-<div class="score-row"><span>Gemini Carbon</span><i style="--score:21.0" aria-hidden="true"></i><b>21,0</b></div>
-<div class="score-row"><span>GPT Luna</span><i style="--score:18.0" aria-hidden="true"></i><b>18,0</b></div>
-</div>
-<div style="--ink:#007d79">
-<div class="score-group">Modèles locaux / 30</div>
-<div class="score-row"><span>Muse 30B</span><i style="--score:25.8" aria-hidden="true"></i><b>25,8</b></div>
-<div class="score-row"><span>Qwen 27B</span><i style="--score:22.7" aria-hidden="true"></i><b>22,7</b></div>
-<div class="score-row"><span>Gemma 26B</span><i style="--score:21.9" aria-hidden="true"></i><b>21,9</b></div>
-<div class="score-row"><span>Qwen 9B</span><i style="--score:16.8" aria-hidden="true"></i><b>16,8</b></div>
-<div class="score-row"><span>Gemma 12B</span><i style="--score:14.8" aria-hidden="true"></i><b>14,8</b></div>
-<div class="score-summary">Muse obtient 25,8 sur 30, soit 1,2 point de moins que Claude Fable, qui arrive en tête.</div>
-</div>
-</div>
-<div class="score-note">Les outils et les délais variaient. Un dépassement du délai valait zéro. Six modèles ont refait la première question du devoir 5 après la correction d’une consigne sur le rééchantillonnage.</div>
 
 </section>
 
